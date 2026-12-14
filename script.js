@@ -390,30 +390,103 @@ eduCards('adam-grid', EDU.adam,
   ctl2.enableDamping=true; ctl2.dampingFactor=.06; ctl2.enablePan=false;
   ctl2.minDistance=6; ctl2.maxDistance=17; ctl2.autoRotate=true; ctl2.autoRotateSpeed=.7;
   ctl2.target.set(0,.1,0);
-  scene2.add(new THREE.AmbientLight(0xffffff,.6));
-  const pl=new THREE.PointLight(0xffffff,12,30); pl.position.set(0,3,6); scene2.add(pl);
-  const pl2=new THREE.PointLight(0xffffff,6,26); pl2.position.set(-5,-2,4); scene2.add(pl2);
+  scene2.add(new THREE.HemisphereLight(0xdfe8ff,0x2a1e14,.85));
+  const pl=new THREE.PointLight(0xffe6c4,16,32); pl.position.set(3.5,4.5,7); scene2.add(pl);
+  const pl2=new THREE.PointLight(0x9db8ff,9,28); pl2.position.set(-6,1,4); scene2.add(pl2);
+  const rim=new THREE.PointLight(0xd9b45c,7,26); rim.position.set(0,2,-7); scene2.add(rim);
   const adam=new THREE.Group(); scene2.add(adam);
-  const bodyMat=new THREE.MeshPhysicalMaterial({color:0x8fb6dd,transparent:true,opacity:.20,roughness:.25,metalness:.1,emissive:0x1c3555,emissiveIntensity:.7,side:THREE.DoubleSide});
-  const wireMat=new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.10,wireframe:true});
-  function part(geo,x,y,z,rz=0,rx=0){
-    const m=new THREE.Mesh(geo,bodyMat); m.position.set(x,y,z); m.rotation.z=rz; m.rotation.x=rx; adam.add(m);
-    const w=new THREE.Mesh(geo,wireMat); w.position.copy(m.position); w.rotation.copy(m.rotation); w.scale.setScalar(1.012); adam.add(w);
+  // Figura humana realista y vestida: proporciones anatómicas con primitivas
+  // refinadas (elipsoides, cápsulas y cilindros ahusados), túnica oscura con
+  // ribetes dorados. Sin desnudo: la túnica cubre torso, cadera y piernas.
+  const skinMat=new THREE.MeshPhysicalMaterial({color:0xc79b7d,roughness:.58,metalness:0,clearcoat:.18,clearcoatRoughness:.7,sheen:.35,sheenColor:new THREE.Color(0xe8c39a),emissive:0x2a160c,emissiveIntensity:.28});
+  const robeMat=new THREE.MeshPhysicalMaterial({color:0x1d2447,roughness:.84,metalness:.04,sheen:1,sheenRoughness:.55,sheenColor:new THREE.Color(0x8f7bd8),emissive:0x0a0d26,emissiveIntensity:.5,side:THREE.DoubleSide});
+  const robeMat2=new THREE.MeshPhysicalMaterial({color:0x2a3263,roughness:.8,metalness:.04,sheen:1,sheenRoughness:.5,sheenColor:new THREE.Color(0xb49ae0),emissive:0x0d1130,emissiveIntensity:.45,side:THREE.DoubleSide});
+  const goldMat=new THREE.MeshPhysicalMaterial({color:0xd9b45c,roughness:.3,metalness:.88,emissive:0x5a3d08,emissiveIntensity:.45});
+  const hairMat=new THREE.MeshPhysicalMaterial({color:0x2b1d16,roughness:.72,metalness:0,sheen:.7,sheenColor:new THREE.Color(0x7a5638)});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x241611,roughness:.5});
+  function mesh(geo,mat,x,y,z,o={}){
+    const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z);
+    if(o.rz)m.rotation.z=o.rz; if(o.rx)m.rotation.x=o.rx; if(o.ry)m.rotation.y=o.ry;
+    if(o.s)m.scale.set(...o.s); adam.add(m); return m;
+  }
+  const ell=(mat,x,y,z,sx,sy,sz,o={})=>mesh(new THREE.SphereGeometry(1,36,28),mat,x,y,z,{...o,s:[sx,sy,sz]});
+  // Miembro ahusado entre dos puntos, con articulaciones redondeadas
+  function limb(a,b,r1,r2,mat){
+    const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);
+    const d=B.clone().sub(A),len=d.length();
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,len,28,1),mat);
+    m.position.copy(A).add(B).multiplyScalar(.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+    adam.add(m);
+    ell(mat,...a,r1,r1,r1); ell(mat,...b,r2,r2,r2);
     return m;
   }
-  // Silueta cósmica elegante: cabeza, torso, brazos y piernas estilizados
-  part(new THREE.SphereGeometry(.62,40,32),0,3.05,0).scale.set(.86,1.08,.92);
-  part(new THREE.CapsuleGeometry(.30,.35,8,20),0,2.32,0);
-  part(new THREE.CapsuleGeometry(.78,1.55,10,28),0,.95,0).scale.set(1,1,.62);
-  part(new THREE.CapsuleGeometry(.62,1.05,10,26),0,-.75,0).scale.set(.92,1,.60);
-  part(new THREE.CapsuleGeometry(.24,1.85,8,18),-1.28,.95,0,.38);
-  part(new THREE.CapsuleGeometry(.24,1.85,8,18), 1.28,.95,0,-.38);
-  part(new THREE.CapsuleGeometry(.20,1.15,8,18),-1.82,-.55,.05,.16);
-  part(new THREE.CapsuleGeometry(.20,1.15,8,18), 1.82,-.55,.05,-.16);
-  part(new THREE.CapsuleGeometry(.30,2.05,8,20),-.48,-2.15,0,.07);
-  part(new THREE.CapsuleGeometry(.30,2.05,8,20), .48,-2.15,0,-.07);
-  part(new THREE.SphereGeometry(.30,24,18),-.62,-3.42,.18).scale.set(.8,.45,1.5);
-  part(new THREE.SphereGeometry(.30,24,18), .62,-3.42,.18).scale.set(.8,.45,1.5);
+  // Cabeza: cráneo, mandíbula, rasgos serenos y cabello largo
+  ell(skinMat,0,3.12,0,.50,.62,.54);
+  ell(skinMat,0,2.78,.10,.38,.34,.40);
+  ell(skinMat,0,3.02,.52,.09,.16,.12);                 // nariz
+  ell(skinMat,-.50,3.08,0,.09,.15,.07); ell(skinMat,.50,3.08,0,.09,.15,.07); // orejas
+  [-1,1].forEach(sd=>{
+    ell(darkMat,sd*.19,3.20,.50,.055,.035,.03);       // ojos
+    mesh(new THREE.CapsuleGeometry(.022,.16,4,10),hairMat,sd*.20,3.34,.50,{rz:Math.PI/2+sd*.14}); // cejas
+    ell(skinMat,sd*.30,2.96,.42,.13,.10,.08);         // pómulos
+  });
+  ell(new THREE.MeshPhysicalMaterial({color:0x9c5f52,roughness:.6}),0,2.76,.46,.13,.045,.05); // labios
+  ell(hairMat,0,3.30,-.14,.56,.60,.56);               // cabellera
+  ell(skinMat,0,3.10,.10,.48,.58,.48);                // rostro sobre el cabello
+  ell(skinMat,0,3.02,.52,.09,.16,.12);
+  [-1,1].forEach(sd=>{
+    ell(darkMat,sd*.19,3.20,.55,.055,.035,.03);
+    mesh(new THREE.CapsuleGeometry(.022,.16,4,10),hairMat,sd*.20,3.34,.55,{rz:Math.PI/2+sd*.14});
+    limb([sd*.50,3.30,-.10],[sd*.58,2.30,-.18],.17,.12,hairMat); // mechones laterales
+  });
+  ell(new THREE.MeshPhysicalMaterial({color:0x9c5f52,roughness:.6}),0,2.76,.51,.13,.045,.05);
+  mesh(new THREE.TorusGeometry(.72,.028,10,90),goldMat,0,3.18,-.30); // halo dorado
+  // Cuello y trapecios
+  limb([0,2.72,0],[0,2.38,0],.24,.28,skinMat);
+  ell(skinMat,0,2.42,-.02,.62,.26,.38);
+  // Túnica: perfil torneado (lathe) de hombros a tobillos, aplanado en z
+  const profile=[[.30,2.52],[.72,2.34],[.94,2.08],[.90,1.55],[.76,.95],[.68,.48],[.78,-.10],[.86,-.90],[.94,-1.90],[1.02,-2.80],[1.06,-3.08]]
+    .map(q=>new THREE.Vector2(q[0],q[1]));
+  const robe=mesh(new THREE.LatheGeometry(profile,56),robeMat,0,0,0); robe.scale.set(1,1,.66);
+  // Manto sobre los hombros y panel frontal
+  ell(robeMat2,0,2.18,-.14,1.02,.42,.62);
+  ell(robeMat2,0,.55,.34,.52,1.55,.30);
+  // Ribetes dorados: cuello en V, franja central, cinturón y dobladillo
+  limb([-.34,2.50,.40],[0,1.78,.56],.045,.045,goldMat);
+  limb([ .34,2.50,.40],[0,1.78,.56],.045,.045,goldMat);
+  limb([0,1.78,.62],[0,-2.95,.74],.035,.035,goldMat);
+  const belt=mesh(new THREE.TorusGeometry(.70,.075,14,72),goldMat,0,.48,0,{rx:Math.PI/2}); belt.scale.set(1,.68,1);
+  ell(goldMat,0,.48,.52,.17,.17,.09);
+  const hem=mesh(new THREE.TorusGeometry(1.05,.045,12,80),goldMat,0,-3.06,0,{rx:Math.PI/2}); hem.scale.set(1,.66,1);
+  const collar=mesh(new THREE.TorusGeometry(.36,.05,12,56),goldMat,0,2.50,.02,{rx:Math.PI/2.35}); collar.scale.set(1,.8,1);
+  // Pliegues suaves de la falda de la túnica
+  for(let i=-3;i<=3;i++){
+    if(!i) continue;
+    limb([i*.20,.30,.52-Math.abs(i)*.05],[i*.28,-2.95,.60-Math.abs(i)*.07],.028,.04,robeMat2);
+  }
+  // Brazos con mangas, puños dorados y manos con dedos
+  [-1,1].forEach(sd=>{
+    const sh=[sd*.88,2.08,0], el2=[sd*1.34,1.02,.06], wr=[sd*1.52,-.18,.16];
+    limb(sh,el2,.35,.27,robeMat);                    // manga superior
+    limb(el2,wr,.26,.20,robeMat2);                   // antebrazo con manga
+    const cuff=mesh(new THREE.TorusGeometry(.23,.05,12,40),goldMat,...wr,{rz:sd*.18}); cuff.rotation.x=.35;
+    ell(skinMat,sd*1.56,-.42,.20,.15,.24,.09,{rz:sd*.15}); // palma
+    for(let f=0;f<4;f++){
+      const fx=sd*1.56+(f-1.5)*.075;
+      limb([fx,-.60,.22],[fx+(f-1.5)*.02,-.60-.30+Math.abs(f-1.5)*.05,.24],.034,.027,skinMat);
+    }
+    limb([sd*1.44,-.48,.24],[sd*1.34,-.72,.28],.04,.032,skinMat); // pulgar
+  });
+  // Piernas bajo la túnica (solo asoman tobillos), pies con sandalias doradas
+  [-1,1].forEach(sd=>{
+    limb([sd*.42,-2.55,.05],[sd*.46,-3.22,.10],.20,.15,skinMat);
+    ell(skinMat,sd*.47,-3.38,.30,.17,.10,.34);       // pie
+    for(let tI=0;tI<4;tI++) ell(skinMat,sd*.47+(tI-1.5)*.08,-3.42,.62,.045,.04,.07); // dedos
+    ell(new THREE.MeshPhysicalMaterial({color:0x6b4a26,roughness:.7}),sd*.47,-3.50,.30,.22,.045,.42); // suela
+    limb([sd*.36,-3.34,.18],[sd*.58,-3.30,.40],.028,.028,goldMat);
+    limb([sd*.58,-3.34,.18],[sd*.36,-3.30,.40],.028,.028,goldMat);
+  });
   // Columna de luz y aura
   const spine=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,6.7,12),
     new THREE.MeshBasicMaterial({color:0xf0d69b,transparent:true,opacity:.85}));
@@ -439,7 +512,7 @@ eduCards('adam-grid', EDU.adam,
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
     s.scale.set(.62,.62,1); return s;
   }
-  const sephPos=[[0,3.78,0],[-.55,3.12,.18],[.55,3.12,.18],[-1.28,1.95,.15],[1.28,1.95,.15],[0,1.28,.42],[-.55,-.38,.25],[.55,-.38,.25],[0,-1.18,.30],[0,-3.28,.28]];
+  const sephPos=[[0,3.92,0],[-.55,3.22,.34],[.55,3.22,.34],[-1.30,1.98,.30],[1.30,1.98,.30],[0,1.30,.62],[-.58,-.40,.52],[.58,-.40,.52],[0,-1.20,.58],[0,-3.30,.48]];
   const clickables=[];
   sephPos.forEach((p,i)=>{
     const big=i===5;
@@ -476,7 +549,7 @@ eduCards('adam-grid', EDU.adam,
     spr.userData={kind:'zodiac',index:i}; adam.add(spr); clickables.push(spr);
     const dot=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),
       new THREE.MeshBasicMaterial({color:0xa9c8ee,transparent:true,opacity:.9}));
-    dot.position.set(side*.72,z[3],.38); dot.userData={kind:'zodiac',index:i}; adam.add(dot); clickables.push(dot);
+    dot.position.set(side*1.08,z[3],.38); dot.userData={kind:'zodiac',index:i}; adam.add(dot); clickables.push(dot);
   });
   const ray2=new THREE.Raycaster(), ptr2=new THREE.Vector2();
   let downAt=0;
