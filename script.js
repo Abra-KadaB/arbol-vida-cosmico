@@ -143,8 +143,8 @@ renderer.domElement.addEventListener('pointerup', (event) => {
   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects(nodeMeshes.map(o=>o.mesh));
-  if(hits.length) selectNode(hits[0].object.userData.node);
+  raycaster.params.Points={threshold:.5}; const hits=raycaster.intersectObjects(nodeMeshes.flatMap(o=>[o.mesh,o.halo]));
+  if(hits.length){const m=hits[0].object; const n=m.userData.node||nodeMeshes.find(o=>o.halo===m)?.node; if(n){selectNode(n); document.querySelector('.details').scrollIntoView({behavior:'smooth',block:'start'});}}
 });
 document.getElementById('reset-view').addEventListener('click',()=>{
   controls.reset(); camera.position.copy(defaultCamera); controls.target.set(0,0,0); resetSelection();
