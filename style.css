@@ -71,3 +71,14 @@ body{overflow-x:hidden;background:radial-gradient(ellipse at 57% 48%,#111a2a 0%,
 .swatch{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.5);vertical-align:-2px;margin-right:7px}
 .swatch-lg{width:20px;height:20px;vertical-align:-3px}
 @media(max-width:680px){.color-legend{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:14px;font-size:10px}}
+
+/* SOPH IA v18 · reserva de consulta en Tarot */
+.tarot-booking{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:24px 0 4px;padding:24px;border:1px solid rgba(212,175,55,.55);border-radius:8px;background:radial-gradient(ellipse at 12% 20%,rgba(124,58,237,.34),transparent 48%),linear-gradient(135deg,rgba(35,20,67,.88),rgba(13,17,27,.92));box-shadow:0 0 28px rgba(124,58,237,.18),inset 0 0 24px rgba(212,175,55,.05)}
+.tarot-booking::after{content:"✦";position:absolute;right:18px;top:8px;color:rgba(212,175,55,.18);font-size:54px;line-height:1;pointer-events:none}
+.tarot-booking-copy{position:relative;z-index:1;max-width:720px}
+.tarot-booking-kicker{margin:0 0 8px;color:var(--gold);font-size:10px;letter-spacing:2.4px}
+.tarot-booking h3{margin:0 0 8px;color:#f0d99a;font:500 clamp(25px,3vw,36px)/1.15 "Cinzel",serif}
+.tarot-booking-copy p:last-child{margin:0;color:#c9c2d6;font-size:14px;line-height:1.75}
+.tarot-booking-btn{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid #d4af37;border-radius:999px;background:linear-gradient(135deg,#d4af37,#a97f24);color:#171126;text-decoration:none;font:600 15px "Cinzel",serif;box-shadow:0 8px 24px rgba(212,175,55,.22);transition:transform .2s,box-shadow .2s,filter .2s}
+.tarot-booking-btn:hover,.tarot-booking-btn:focus-visible{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 30px rgba(212,175,55,.34);outline:none}
+@media(max-width:680px){.tarot-booking{align-items:stretch;flex-direction:column;padding:21px}.tarot-booking-btn{justify-content:center;width:100%}}
