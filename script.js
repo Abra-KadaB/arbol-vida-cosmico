@@ -303,3 +303,151 @@ eduCards('adam-grid', EDU.adam,
       <h4>Interpretación psicológica</h4><p>${esc(c.interpretaciónPsicológica)}</p></div></div>`);
   }));
 })();
+
+// ===== Adam Kadmon 3D · Homo Signorum =====
+(function(){
+  const el=document.getElementById('adam-scene'); if(!el) return;
+  const scene2=new THREE.Scene(); scene2.fog=new THREE.FogExp2(0x080d17,.028);
+  const cam2=new THREE.PerspectiveCamera(40,1,.1,100); cam2.position.set(0,.2,11.5);
+  const ren2=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  ren2.setPixelRatio(Math.min(window.devicePixelRatio,2)); ren2.setClearColor(0x000000,0);
+  el.appendChild(ren2.domElement);
+  const ctl2=new OrbitControls(cam2,ren2.domElement);
+  ctl2.enableDamping=true; ctl2.dampingFactor=.06; ctl2.enablePan=false;
+  ctl2.minDistance=6; ctl2.maxDistance=17; ctl2.autoRotate=true; ctl2.autoRotateSpeed=.7;
+  ctl2.target.set(0,.1,0);
+  scene2.add(new THREE.AmbientLight(0x9db4d6,1.5));
+  const pl=new THREE.PointLight(0xe8c987,42,30); pl.position.set(0,3,6); scene2.add(pl);
+  const pl2=new THREE.PointLight(0x6f9fd8,20,26); pl2.position.set(-5,-2,4); scene2.add(pl2);
+  const adam=new THREE.Group(); scene2.add(adam);
+  const bodyMat=new THREE.MeshPhysicalMaterial({color:0x8fb6dd,transparent:true,opacity:.20,roughness:.25,metalness:.1,emissive:0x1c3555,emissiveIntensity:.7,side:THREE.DoubleSide});
+  const wireMat=new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.10,wireframe:true});
+  function part(geo,x,y,z,rz=0,rx=0){
+    const m=new THREE.Mesh(geo,bodyMat); m.position.set(x,y,z); m.rotation.z=rz; m.rotation.x=rx; adam.add(m);
+    const w=new THREE.Mesh(geo,wireMat); w.position.copy(m.position); w.rotation.copy(m.rotation); w.scale.setScalar(1.012); adam.add(w);
+    return m;
+  }
+  // Silueta cósmica elegante: cabeza, torso, brazos y piernas estilizados
+  part(new THREE.SphereGeometry(.62,40,32),0,3.05,0).scale.set(.86,1.08,.92);
+  part(new THREE.CapsuleGeometry(.30,.35,8,20),0,2.32,0);
+  part(new THREE.CapsuleGeometry(.78,1.55,10,28),0,.95,0).scale.set(1,1,.62);
+  part(new THREE.CapsuleGeometry(.62,1.05,10,26),0,-.75,0).scale.set(.92,1,.60);
+  part(new THREE.CapsuleGeometry(.24,1.85,8,18),-1.28,.95,0,.38);
+  part(new THREE.CapsuleGeometry(.24,1.85,8,18), 1.28,.95,0,-.38);
+  part(new THREE.CapsuleGeometry(.20,1.15,8,18),-1.82,-.55,.05,.16);
+  part(new THREE.CapsuleGeometry(.20,1.15,8,18), 1.82,-.55,.05,-.16);
+  part(new THREE.CapsuleGeometry(.30,2.05,8,20),-.48,-2.15,0,.07);
+  part(new THREE.CapsuleGeometry(.30,2.05,8,20), .48,-2.15,0,-.07);
+  part(new THREE.SphereGeometry(.30,24,18),-.62,-3.42,.18).scale.set(.8,.45,1.5);
+  part(new THREE.SphereGeometry(.30,24,18), .62,-3.42,.18).scale.set(.8,.45,1.5);
+  // Columna de luz y aura
+  const spine=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,6.7,12),
+    new THREE.MeshBasicMaterial({color:0xf0d69b,transparent:true,opacity:.85}));
+  spine.position.set(0,.05,-.08); adam.add(spine);
+  const aura=new THREE.Mesh(new THREE.SphereGeometry(2.55,40,32),
+    new THREE.MeshBasicMaterial({color:0x7fa8d8,transparent:true,opacity:.055,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.BackSide}));
+  aura.scale.set(.92,1.45,.72); aura.position.y=.05; adam.add(aura);
+  [2.15,2.75].forEach((r,i)=>{
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.012,8,140),
+      new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.34-i*.1}));
+    ring.rotation.x=Math.PI/2.25; ring.position.y=.1; ring.userData.spin=i?-.12:.16; adam.add(ring); adam.userData['ring'+i]=ring;
+  });
+  // Estrellas
+  const sp=new Float32Array(700*3);
+  for(let i=0;i<700;i++){sp[i*3]=(Math.random()-.5)*22;sp[i*3+1]=(Math.random()-.5)*18;sp[i*3+2]=(Math.random()-.5)*12-4;}
+  const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  scene2.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xb7c2d2,size:.025,transparent:true,opacity:.75})));
+  function textSprite(txt,size=44,color='#e8c987'){
+    const c=document.createElement('canvas'); c.width=c.height=128;
+    const x=c.getContext('2d'); x.font=size+'px serif'; x.textAlign='center'; x.textBaseline='middle';
+    x.shadowColor='rgba(232,201,135,.9)'; x.shadowBlur=14; x.fillStyle=color; x.fillText(txt,64,66);
+    const t=new THREE.CanvasTexture(c);
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+    s.scale.set(.62,.62,1); return s;
+  }
+  const sephPos=[[0,3.78,0],[-.55,3.12,.18],[.55,3.12,.18],[-1.28,1.95,.15],[1.28,1.95,.15],[0,1.28,.42],[-.55,-.38,.25],[.55,-.38,.25],[0,-1.18,.30],[0,-3.28,.28]];
+  const clickables=[];
+  sephPos.forEach((p,i)=>{
+    const big=i===5;
+    const mesh=new THREE.Mesh(new THREE.SphereGeometry(big?.24:.19,32,32),
+      new THREE.MeshStandardMaterial({color:0xf0d69b,emissive:0x9a742f,emissiveIntensity:1.7,metalness:.4,roughness:.25}));
+    mesh.position.set(...p); mesh.userData={kind:'seph',index:i}; adam.add(mesh); clickables.push(mesh);
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(big?.46:.38,24,24),
+      new THREE.MeshBasicMaterial({color:0xe4bd72,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+    halo.position.copy(mesh.position); halo.userData={kind:'seph',index:i,halo:true}; adam.add(halo); clickables.push(halo);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(big?.38:.31,.009,8,64),
+      new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.75}));
+    ring.position.copy(mesh.position); ring.rotation.x=Math.PI/2; adam.add(ring);
+    mesh.userData.ring=ring; mesh.userData.haloMesh=halo;
+  });
+  // Senderos sobre el cuerpo
+  const lm=new THREE.LineBasicMaterial({color:0xd9bd82,transparent:true,opacity:.5});
+  edges.forEach(([a,b])=>{
+    const A=new THREE.Vector3(...sephPos[a-1]),B=new THREE.Vector3(...sephPos[b-1]);
+    const curve=new THREE.QuadraticBezierCurve3(A,new THREE.Vector3((A.x+B.x)/2,(A.y+B.y)/2,Math.max(A.z,B.z)+.16),B);
+    adam.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(28)),lm));
+  });
+  const zodiac=[
+    ['♈','Aries','Cabeza y rostro',3.18],['♉','Tauro','Cuello y garganta',2.42],
+    ['♊','Géminis','Brazos y manos',1.86],['♋','Cáncer','Pecho',1.42],
+    ['♌','Leo','Corazón y espalda',1.02],['♍','Virgo','Abdomen e intestinos',.42],
+    ['♎','Libra','Riñones y cadera',-.18],['♏','Escorpio','Genitales',-.82],
+    ['♐','Sagitario','Muslos',-1.55],['♑','Capricornio','Rodillas',-2.25],
+    ['♒','Acuario','Pantorrillas',-2.85],['♓','Piscis','Pies',-3.42]];
+  zodiac.forEach((z,i)=>{
+    const side=i%2?1:-1;
+    const spr=textSprite(z[0],58,'#a9c8ee'); spr.position.set(side*1.55,z[3],.25);
+    spr.userData={kind:'zodiac',index:i}; adam.add(spr); clickables.push(spr);
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),
+      new THREE.MeshBasicMaterial({color:0xa9c8ee,transparent:true,opacity:.9}));
+    dot.position.set(side*.72,z[3],.38); dot.userData={kind:'zodiac',index:i}; adam.add(dot); clickables.push(dot);
+  });
+  const ray2=new THREE.Raycaster(), ptr2=new THREE.Vector2();
+  let downAt=0;
+  ren2.domElement.addEventListener('pointerdown',()=>{downAt=Date.now(); ctl2.autoRotate=false;});
+  ren2.domElement.addEventListener('pointerup',e=>{
+    if(Date.now()-downAt>350) return;
+    const r=ren2.domElement.getBoundingClientRect();
+    ptr2.x=((e.clientX-r.left)/r.width)*2-1; ptr2.y=-((e.clientY-r.top)/r.height)*2+1;
+    ray2.setFromCamera(ptr2,cam2);
+    const hits=ray2.intersectObjects(clickables);
+    if(!hits.length) return;
+    const u=hits[0].object.userData;
+    if(u.kind==='seph'){
+      const s=EDU.sephirot[u.index];
+      if(s) showEdu('adam-detail',`<h3>${s.number}. ${esc(s.name)} <span class="hebrew-inline">${esc(s.hebrew)}</span></h3>
+        <p class="edu-sub">${esc(s.translation)} · ${esc(s.planetSymbol)} ${esc(s.planet)} · Arcángel: ${esc(s.archangel)}</p>
+        <h4>En el cuerpo</h4><p>${esc(s.bodyCorrespondence)}</p>
+        <h4>Significado espiritual</h4><p>${esc(s.spiritualMeaning)}</p>
+        <h4>Meditación</h4><p>${esc(s.meditation)}</p>
+        <h4>Práctica</h4><p>${esc(s.practice)}</p>`);
+    }else{
+      const z=zodiac[u.index];
+      const zone=EDU.adam.find(a=>a.zodiacSign===z[1]);
+      showEdu('adam-detail',`<h3>${z[0]} ${esc(z[1])} · Homo Signorum</h3>
+        <p class="edu-sub">Rige: ${esc(z[2])}${zone?` · Sephirah: ${esc(zone.sephirah)} · ${esc(zone.planetSymbol)} ${esc(zone.planet)}`:''}</p>
+        ${zone?`<h4>Significado espiritual</h4><p>${esc(zone.spiritualMeaning)}</p>
+        <h4>Significado psicológico</h4><p>${esc(zone.psychologicalMeaning)}</p>
+        <h4>Práctica energética</h4><p>${esc(zone.energeticPractice)}</p>
+        <h4>Meditación</h4><p>${esc(zone.meditation)}</p>`:'<p>Signo del cuerpo cósmico, de la cabeza a los pies.</p>'}`);
+    }
+  });
+  function resize2(){const w=el.clientWidth,h=el.clientHeight;cam2.aspect=w/h;cam2.updateProjectionMatrix();ren2.setSize(w,h);}
+  window.addEventListener('resize',resize2); resize2();
+  const clock2=new THREE.Clock(); let visible=true;
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;}).observe(el);
+  (function anim2(){
+    requestAnimationFrame(anim2);
+    if(!visible) return;
+    const t=clock2.getElapsedTime();
+    const breath=1+Math.sin(t*1.15)*.018;
+    adam.scale.set(breath,1+Math.sin(t*1.15)*.010,breath);
+    adam.position.y=Math.sin(t*.8)*.07;
+    aura.material.opacity=.045+Math.sin(t*1.15)*.018;
+    spine.material.opacity=.65+Math.sin(t*2.2)*.25;
+    if(adam.userData.ring0) adam.userData.ring0.rotation.z=t*.16;
+    if(adam.userData.ring1) adam.userData.ring1.rotation.z=-t*.11;
+    clickables.forEach(o=>{ if(o.userData.halo){const p=1+Math.sin(t*1.6+o.userData.index)*.10;o.scale.setScalar(p);} });
+    ctl2.update(); ren2.render(scene2,cam2);
+  })();
+})();
