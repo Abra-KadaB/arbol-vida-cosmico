@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="v6.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
 </head>
 <body>
   <div class="ambient ambient-a"></div>
@@ -23,7 +28,7 @@
   </header>
 
     <nav class="appnav" aria-label="Secciones del Atlas">
-    <a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#tiradas">Tiradas</a><a href="#adam">Adam Kadmon</a>
+    <a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#tiradas">Tiradas</a><a href="#adam">Adam Kadmon</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#biblioteca">Biblioteca</a>
   </nav>
   <main class="layout" id="arbol">
     <section class="intro">
@@ -106,8 +111,10 @@
     <div class="tirada-btns">
       <button id="btn-dia" type="button">☉ Carta del día</button>
       <button id="btn-tres" type="button">✦ Tirada de tres: raíz · presente · consejo</button>
+      <button id="btn-celtic" type="button">✚ Cruz Celta · 10 cartas</button>
     </div>
     <div id="tirada-out" class="tirada-grid" aria-live="polite"></div>
+    <div id="celtic-out" class="celtic-grid" aria-live="polite"></div>
   </section>
   <section class="edu" id="adam" aria-label="Adam Kadmon, anatomía oculta">
     <p class="eyebrow">ANATOMÍA OCULTA · HOMO SIGNORUM</p>
@@ -119,6 +126,69 @@
     <div id="adam-grid" class="edu-grid"></div>
     <article id="adam-detail" class="edu-detail" aria-live="polite">Elige una zona.</article>
   </section>
+  <section class="edu" id="menores" aria-label="Arcanos Menores">
+    <p class="eyebrow">TAROT ABRAKADAB 232 · 56 ARCANOS MENORES</p>
+    <h2>Los Arcanos Menores completos</h2>
+    <p class="section-copy">Bastos, Copas, Espadas y Oros con su Sephirah (As=Kether … Diez=Malkuth; Rey=Chokmah, Reina=Binah, Caballo=Tiphareth, Sota=Malkuth) y su decanato astrológico según la atribución Golden Dawn. Toca una carta para abrir su ficha y compartirla como imagen con logo.</p>
+    <div class="v6-filters">
+      <button data-palo="" class="active" type="button">Todos</button>
+      <button data-palo="bastos" type="button">🜂 Bastos</button>
+      <button data-palo="copas" type="button">🜄 Copas</button>
+      <button data-palo="espadas" type="button">🜁 Espadas</button>
+      <button data-palo="oros" type="button">🜃 Oros</button>
+    </div>
+    <div id="menores-grid" class="v6-grid"></div>
+    <article id="menores-detail" class="edu-detail" aria-live="polite">Elige un Arcano Menor.</article>
+  </section>
+  <section class="edu" id="cielo" aria-label="Calendario lunar y horas planetarias">
+    <p class="eyebrow">CIELO EN VIVO · TU ZONA HORARIA</p>
+    <h2>Luna y horas planetarias</h2>
+    <p class="section-copy">Fase lunar de hoy, próximas luna llena y luna nueva, y las horas planetarias desiguales según el amanecer y atardecer reales. Por defecto se calcula para Ciudad de México; usa tu ubicación para tu cielo exacto.</p>
+    <div id="moon-out"></div>
+    <p><button id="btn-geo" class="v6-btn" type="button">📍 Usar mi ubicación</button></p>
+    <div id="hours-out"></div>
+  </section>
+  <section class="edu" id="ruta" aria-label="Ruta de estudio MAAT, Diez Etapas">
+    <p class="eyebrow">ESCUELA DE MISTERIOS DE MAAT · RUTA DE ESTUDIO</p>
+    <h2>Las Diez Etapas</h2>
+    <p class="section-copy">Diez etapas. Diez sefirot. Un umbral: Da'ath. Cada etapa trae tema, práctica y autoexamen: uno mismo se da el resultado. Tu avance se guarda en este teléfono. Esto es estudio: no promete ni confiere iniciaciones, admisión ni etapas; las etapas no se venden ni se confieren.</p>
+    <div id="etapas-grid" class="v6-grid"></div>
+    <article id="etapas-detail" class="edu-detail" aria-live="polite">Elige una etapa.</article>
+  </section>
+  <section class="edu" id="practica" aria-label="Modo práctica">
+    <p class="eyebrow">MODO PRÁCTICA · DIARIA</p>
+    <h2>Meditación, respiración y diario</h2>
+    <p class="section-copy">Elige una Sephirah para meditar, respira con guía visual y escribe tu diario: todo queda guardado solo en tu teléfono.</p>
+    <label for="practica-seph">Sephirah de meditación</label>
+    <select id="practica-seph" class="v6-select"></select>
+    <article id="practica-out" class="edu-detail" aria-live="polite"></article>
+    <div id="breath-circle" class="breath-circle" aria-live="polite">Respiración</div>
+    <p style="text-align:center">
+      <button id="btn-breath-444" class="v6-btn" type="button">Respiración cuadrada 4·4·4·4</button>
+      <button id="btn-breath-478" class="v6-btn" type="button">Respiración 4·7·8</button>
+      <button id="btn-breath-stop" class="v6-btn" type="button">Detener</button>
+    </p>
+    <h3 style="font:500 22px Cinzel,serif;color:#e5d3a3">Diario de práctica</h3>
+    <textarea id="diary-text" class="v6-textarea" placeholder="¿Qué observaste hoy en tu práctica?"></textarea>
+    <button id="btn-diary-save" class="v6-btn" type="button">Guardar entrada</button>
+    <div id="diary-list"></div>
+  </section>
+  <section class="edu" id="biblioteca" aria-label="Donativos y biblioteca virtual">
+    <p class="eyebrow">DONATIVOS · BIBLIOTECA VIRTUAL</p>
+    <h2>Apoya el Atlas y abre la biblioteca</h2>
+    <p class="section-copy">El Atlas es de uso libre, sin cuota fija. Si te sirve, puedes apoyar con un donativo voluntario por GoFundMe: al verificarse tu donativo por correo, se activa tu acceso a las descargas en PDF de la biblioteca durante una semana; al pasar la semana el acceso se cierra y puedes volver a donar para abrirlo de nuevo. Las cuentas y el desbloqueo automático están en preparación.</p>
+    <p>
+      <a id="btn-donate" class="v6-btn" href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">💛 Donar por GoFundMe</a>
+      <button id="btn-install" class="v6-btn" type="button" style="display:none">📲 Instalar la app</button>
+    </p>
+    <div id="donate-msg" class="donate-msg" role="status">Gracias por tu donativo, en un maximo de 2hrs tendras acceso a los archivos pdf</div>
+    <div class="lock-grid">
+      <div class="lock-card"><span class="lock">🔒</span><strong>Libros de la Escuela</strong>PDF de estudio de la Escuela de Misterios de MAAT. Descarga semanal con donativo activo.<br><button class="v6-btn" data-lock type="button">Descargar</button></div>
+      <div class="lock-card"><span class="lock">🔒</span><strong>Tratados y láminas</strong>Tratados, láminas del Árbol y material gráfico F.232 en PDF. Descarga semanal con donativo activo.<br><button class="v6-btn" data-lock type="button">Descargar</button></div>
+      <div class="lock-card"><span class="lock">🔒</span><strong>Tarot y Cábala</strong>Guías del Tarot Abrakadab 232 y correspondencias cabalísticas en PDF. Descarga semanal con donativo activo.<br><button class="v6-btn" data-lock type="button">Descargar</button></div>
+    </div>
+    <p class="section-copy">Instala el Atlas en tu Android desde el menú del navegador («Instalar app» o «Añadir a pantalla de inicio») para abrirlo como app, con icono F.232 y uso sin conexión de lo ya visitado.</p>
+  </section>
   <footer class="footer">
     <span>ATLAS CÓSMICO · KABBALAH SOPH IA <b>©</b> 2026 · Frater Abrakadab</span>
     <span>UN MAPA PARA LA CONTEMPLACIÓN</span>
@@ -129,6 +199,8 @@
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
   <script src="data-edu.js"></script>
+  <script src="data-menores.js"></script>
+  <script src="v6.js"></script>
   <script type="module" src="script.js"></script>
 </body>
 </html>
