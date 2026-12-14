@@ -304,6 +304,35 @@ eduCards('adam-grid', EDU.adam,
   }));
 })();
 
+
+// ===== Tiradas Tarot Abrakadab 232 (v5) =====
+(function(){
+  const out=document.getElementById('tirada-out'); if(!out||!EDU.arcanos.length) return;
+  function tcard(c,pos){
+    return `<article class="tirada-card"><div class="tirada-pos">${pos}</div>
+    <img src="${TAROT_IMG[c.numero]}" alt="Arcano ${esc(c.nombre)} del Tarot Abrakadab">
+    <h3>${c.numero} · ${esc(c.nombre)} <span class="hebrew-inline">${esc(c.letraHebraica)}</span></h3>
+    <p class="edu-sub">${esc(c.correspondenciaHebraica)} · ${esc(c.correspondenciaAstrológica)} · ${esc(c.senderoÁrbol)}</p>
+    <p><strong>Simbólico:</strong> ${esc(c.significadoSimbólico)}</p>
+    <p><strong>Espiritual:</strong> ${esc(c.interpretaciónEspiritual)}</p>
+    <p><strong>Psicológico:</strong> ${esc(c.interpretaciónPsicológica)}</p>
+    <p><strong>Anatomía oculta:</strong> ${esc(c.anatomía)}</p></article>`;
+  }
+  function dia(){
+    const hoy=new Date(); const semilla=hoy.getFullYear()*10000+(hoy.getMonth()+1)*100+hoy.getDate();
+    const c=EDU.arcanos[semilla%EDU.arcanos.length];
+    out.innerHTML=tcard(c,'Carta del día · '+hoy.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
+  }
+  function tres(){
+    const m=[...EDU.arcanos].sort(()=>Math.random()-.5).slice(0,3);
+    const pos=['Raíz — de dónde viene','Presente — dónde estás','Consejo — hacia dónde mirar'];
+    out.innerHTML=m.map((c,i)=>tcard(c,pos[i])).join('');
+  }
+  document.getElementById('btn-dia').addEventListener('click',dia);
+  document.getElementById('btn-tres').addEventListener('click',tres);
+  dia();
+})();
+
 // ===== Adam Kadmon 3D · Homo Signorum =====
 (function(){
   const el=document.getElementById('adam-scene'); if(!el) return;
