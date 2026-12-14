@@ -1,4 +1,4 @@
-// ===== Atlas Cósmico v6 =====
+// ===== SOPH IA v6/v11 =====
 (function(){
 'use strict';
 const EDU=window.EDU||{sephirot:[],arcanos:[]};
@@ -272,14 +272,14 @@ async function shareFicha(title,sub,body,imgUrl){
     ctx.drawImage(logo,(1080-lw)/2,1350-lh-58,lw,lh);
   }catch(e){
     ctx.fillStyle='#c6a96b'; ctx.font='600 40px Cinzel, serif';
-    ctx.fillText('F.232 · ATLAS CÓSMICO',540,1280);
+    ctx.fillText('F.232 · SOPH IA',540,1280);
   }
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  const file=new File([blob],'atlas-cosmico-ficha.png',{type:'image/png'});
+  const file=new File([blob],'soph-ia-ficha.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:'Atlas Cósmico · F.232'});return;}catch(e){if(e.name==='AbortError')return;}
+    try{await navigator.share({files:[file],title:'SOPH IA · F.232'});return;}catch(e){if(e.name==='AbortError')return;}
   }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='atlas-cosmico-ficha.png'; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='soph-ia-ficha.png'; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 document.addEventListener('click',e=>{

@@ -1,4 +1,4 @@
-# Árbol de la Vida — Atlas Cósmico
+# SOPH IA — Árbol de la Vida
 
 Experiencia 3D interactiva del Árbol de la Vida, construida con HTML, CSS, JavaScript y Three.js.
 
@@ -31,7 +31,7 @@ Los datos de las diez Sephiroth y sus coordenadas se encuentran al inicio de `sc
 
 La visualización es una interpretación gráfica y educativa. No pretende imponer una única escuela de correspondencias cabalísticas.
 
-## Atlas Cósmico v4 · Kabbalah Soph IA
+## SOPH IA · Kabbalah
 
 Integración educativa del proyecto Kabbalah Soph IA de Frater Abrakadab:
 Árbol 3D, fichas completas de las diez Sephiroth (espiritual, psicológico,
