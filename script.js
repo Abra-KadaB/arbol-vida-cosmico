@@ -170,3 +170,77 @@ function animate(){
 }
 animate();
 window.setTimeout(()=>loading.classList.add('hidden'),650);
+
+// ===== Atlas Cósmico v3: Sephiroth, Qliphot, 22 senderos, letras madres =====
+const sephData = {
+1:{hebrew:'כתר',meaning:'Corona',astro:'Primum Mobile · Neptuno',color:'Blanco brillante',archangel:'Metatron',order:'Chayoth ha-Qadesh (Santas Criaturas Vivientes)',experience:'Unión con Dios',virtue:'Culminación / unidad',vice:'— (más allá de la dualidad)',qliphot:'Thaumiel',qdesc:'«Los Gemelos de Dios»: la unidad escindida en dos cabezas que se disputan el trono; dualidad en el origen.'},
+2:{hebrew:'חכמה',meaning:'Sabiduría',astro:'Zodíaco · Urano',color:'Gris',archangel:'Raziel',order:'Auphanim (Ruedas)',experience:'Visión de Dios cara a cara',virtue:'Devoción',vice:'—',qliphot:'Ghogiel',qdesc:'«Los que impiden»: la fuerza creadora bloqueada, energía sin dirección que obstruye la emanación.'},
+3:{hebrew:'בינה',meaning:'Entendimiento',astro:'Saturno ♄',color:'Negro',archangel:'Tzaphkiel',order:'Aralim (Tronos)',experience:'Visión de la tristeza',virtue:'Silencio',vice:'Avaricia',qliphot:'Satariel',qdesc:'«Los Ocultadores»: el entendimiento que vela y esconde la luz tras la forma muerta.'},
+4:{hebrew:'חסד',meaning:'Misericordia',astro:'Júpiter ♃',color:'Azul',archangel:'Tzadkiel',order:'Chasmalim (Brillantes)',experience:'Visión del amor',virtue:'Obediencia / misericordia',vice:'Tiranía, fanatismo',qliphot:'Gha’agsheblah',qdesc:'«Los que golpean»: la misericordia degradada en dominio y destrucción disfrazada de orden.'},
+5:{hebrew:'גבורה',meaning:'Severidad / Fuerza',astro:'Marte ♂',color:'Rojo',archangel:'Khamael',order:'Seraphim (Serpientes de Fuego)',experience:'Visión del poder',virtue:'Energía, coraje',vice:'Crueldad',qliphot:'Golachab',qdesc:'«Los Incendiarios»: la severidad convertida en fuego que arrasa sin discernimiento.'},
+6:{hebrew:'תפארת',meaning:'Belleza',astro:'Sol ☉',color:'Dorado / amarillo rosa',archangel:'Raphael',order:'Malachim (Reyes)',experience:'Visión de la armonía de las cosas',virtue:'Devoción a la Gran Obra',vice:'Orgullo',qliphot:'Tagirion',qdesc:'«Los Disputadores»: el centro solar caído en disputa y falso mesianismo.'},
+7:{hebrew:'נצח',meaning:'Victoria',astro:'Venus ♀',color:'Verde',archangel:'Haniel',order:'Elohim (Dioses)',experience:'Visión de la belleza triunfante',virtue:'Altruismo',vice:'Lujuria, impureza',qliphot:'Harab Serapel',qdesc:'«Cuervos de la muerte»: el deseo y el arte degradados en dispersión y decadencia.'},
+8:{hebrew:'הוד',meaning:'Esplendor',astro:'Mercurio ☿',color:'Naranja',archangel:'Michael',order:'Beni Elohim (Hijos de los Dioses)',experience:'Visión del esplendor',virtue:'Veracidad',vice:'Falsedad',qliphot:'Samael',qdesc:'«El Veneno de Dios»: la mente y la magia vueltas engaño, acusación y falsa luz.'},
+9:{hebrew:'יסוד',meaning:'Fundamento',astro:'Luna ☽',color:'Violeta / índigo',archangel:'Gabriel',order:'Kerubim (Querubines)',experience:'Visión de la maquinaria del universo',virtue:'Independencia',vice:'Pereza',qliphot:'Gamaliel',qdesc:'«Los Obscenos»: el fundamento astral corrompido, sueños e imágenes sin purificar.'},
+10:{hebrew:'מלכות',meaning:'Reino',astro:'Tierra · cuatro elementos',color:'Citrino, oliva, rojizo y negro',archangel:'Sandalphon',order:'Ashim (Almas de Fuego)',experience:'Visión del Reino manifestado',virtue:'Discernimiento',vice:'Inercia',qliphot:'Lilith',qdesc:'«La Reina de la Noche»: la materia sin luz, el reino separado de su fuente.'}
+};
+const paths = [
+{n:11,letter:'א',name:'Aleph',value:1,arcana:'0 · El Loco',astro:'Aire',from:1,to:2,mother:'Letra madre · Aire'},
+{n:12,letter:'ב',name:'Beth',value:2,arcana:'I · El Mago',astro:'Mercurio ☿',from:1,to:3},
+{n:13,letter:'ג',name:'Gimel',value:3,arcana:'II · La Sacerdotisa',astro:'Luna ☽',from:1,to:6},
+{n:14,letter:'ד',name:'Daleth',value:4,arcana:'III · La Emperatriz',astro:'Venus ♀',from:2,to:3},
+{n:15,letter:'ה',name:'He',value:5,arcana:'IV · El Emperador',astro:'Aries ♈',from:2,to:6,note:'En Thoth, He = La Estrella.'},
+{n:16,letter:'ו',name:'Vau',value:6,arcana:'V · El Hierofante',astro:'Tauro ♉',from:2,to:4},
+{n:17,letter:'ז',name:'Zayin',value:7,arcana:'VI · Los Enamorados',astro:'Géminis ♊',from:3,to:6},
+{n:18,letter:'ח',name:'Cheth',value:8,arcana:'VII · El Carro',astro:'Cáncer ♋',from:3,to:5},
+{n:19,letter:'ט',name:'Teth',value:9,arcana:'VIII · La Fuerza',astro:'Leo ♌',from:4,to:5},
+{n:20,letter:'י',name:'Yod',value:10,arcana:'IX · El Ermitaño',astro:'Virgo ♍',from:4,to:6},
+{n:21,letter:'כ',name:'Kaph',value:20,arcana:'X · La Rueda de la Fortuna',astro:'Júpiter ♃',from:4,to:7},
+{n:22,letter:'ל',name:'Lamed',value:30,arcana:'XI · La Justicia',astro:'Libra ♎',from:5,to:6},
+{n:23,letter:'מ',name:'Mem',value:40,arcana:'XII · El Colgado',astro:'Agua',from:5,to:8,mother:'Letra madre · Agua'},
+{n:24,letter:'נ',name:'Nun',value:50,arcana:'XIII · La Muerte',astro:'Escorpio ♏',from:6,to:7},
+{n:25,letter:'ס',name:'Samekh',value:60,arcana:'XIV · La Templanza / El Arte',astro:'Sagitario ♐',from:6,to:9},
+{n:26,letter:'ע',name:'Ayin',value:70,arcana:'XV · El Diablo',astro:'Capricornio ♑',from:6,to:8},
+{n:27,letter:'פ',name:'Pe',value:80,arcana:'XVI · La Torre',astro:'Marte ♂',from:7,to:8},
+{n:28,letter:'צ',name:'Tzaddi',value:90,arcana:'XVII · La Estrella',astro:'Acuario ♒',from:7,to:9,note:'En Thoth, Tzaddi = El Emperador.'},
+{n:29,letter:'ק',name:'Qoph',value:100,arcana:'XVIII · La Luna',astro:'Piscis ♓',from:7,to:10},
+{n:30,letter:'ר',name:'Resh',value:200,arcana:'XIX · El Sol',astro:'Sol ☉',from:8,to:9},
+{n:31,letter:'ש',name:'Shin',value:300,arcana:'XX · El Juicio / El Aeón',astro:'Fuego',from:8,to:10,mother:'Letra madre · Fuego'},
+{n:32,letter:'ת',name:'Tau',value:400,arcana:'XXI · El Mundo / El Universo',astro:'Saturno ♄ · Tierra',from:9,to:10}
+];
+const nodeName = id => nodes[id-1].name;
+function renderExtra(item){
+  const d = sephData[item.id]; const box = document.getElementById('detail-extra'); if(!box||!d) return;
+  const myPaths = paths.filter(p=>p.from===item.id||p.to===item.id)
+    .map(p=>`<button class="path-chip" data-path="${p.n}" style="margin:3px;padding:7px 10px;background:transparent;border:1px solid rgba(198,169,107,.4);color:#e5d3a3;border-radius:20px;cursor:pointer">${p.n} · ${p.letter} ${p.name} · ${p.arcana}</button>`).join('');
+  box.innerHTML = `<dl>
+    <dt>Hebreo</dt><dd>${d.hebrew} · ${d.meaning}</dd>
+    <dt>Astro</dt><dd>${d.astro}</dd><dt>Color</dt><dd>${d.color}</dd>
+    <dt>Arcángel</dt><dd>${d.archangel}</dd><dt>Orden</dt><dd>${d.order}</dd>
+    <dt>Experiencia</dt><dd>${d.experience}</dd>
+    <dt>Virtud</dt><dd>${d.virtue}</dd><dt>Vicio</dt><dd>${d.vice}</dd></dl>
+    <h3>Qliphot · ${d.qliphot}</h3><div class="qliphot">${d.qdesc}</div>
+    <h3>Senderos que la conectan</h3><div>${myPaths}</div>
+    <p style="color:#777f8c;font-size:10px">Atribución Golden Dawn estándar. En Thoth se intercambian He/Tzaddi: He = La Estrella, Tzaddi = El Emperador.</p>`;
+  box.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>showPath(+b.dataset.path,true)));
+}
+const _selectNode = selectNode;
+selectNode = function(item){ _selectNode(item); renderExtra(item); };
+// rebind pointer handler uses selectNode by name lookup at call time in module scope? function declaration is mutable binding, ok.
+
+function showPath(n, scroll){
+  const p = paths.find(x=>x.n===n); if(!p) return;
+  document.querySelectorAll('.path-card').forEach(c=>c.classList.toggle('active',+c.dataset.path===n));
+  const el = document.getElementById('path-detail');
+  el.innerHTML = `<h3>Sendero ${p.n} · ${p.letter} ${p.name} (${p.value})</h3>
+    <strong>Arcano Mayor:</strong> ${p.arcana}<br>
+    <strong>Correspondencia:</strong> ${p.astro}${p.mother?` · <strong>${p.mother}</strong>`:''}<br>
+    <strong>Une:</strong> ${nodeName(p.from)} ↔ ${nodeName(p.to)}${p.note?`<br><em>${p.note}</em>`:''}`;
+  if(scroll) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+const grid = document.getElementById('path-grid');
+if(grid){
+  grid.innerHTML = paths.map(p=>`<button class="path-card" data-path="${p.n}"><span class="hebrew">${p.letter}</span><strong>${p.n} · ${p.name} · ${p.value}</strong><small>${p.arcana}<br>${p.astro}<br>${nodeName(p.from)} ↔ ${nodeName(p.to)}</small></button>`).join('');
+  grid.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>showPath(+b.dataset.path,false)));
+}
+document.querySelectorAll('.mother-card').forEach(b=>b.addEventListener('click',()=>showPath(+b.dataset.path,true)));

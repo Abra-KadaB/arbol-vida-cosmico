@@ -50,11 +50,28 @@
       <p class="detail-subtitle" id="detail-subtitle">Las diez esferas aguardan.</p>
       <div class="detail-divider"></div>
       <p class="detail-description" id="detail-description">Selecciona cualquiera de los nodos luminosos para abrir su ficha simbólica. Puedes girar el mapa y acercarte para recorrer sus conexiones.</p>
-      <div class="detail-meta"><span>POSICIÓN</span><strong id="detail-position">—</strong></div>
+      <div class="detail-meta"><span>POSICIÓN</span><strong id="detail-position">—</strong></div><div id="detail-extra" class="detail-extra"></div>
       <button id="reset-view" class="reset-button" type="button">↺ <span>Restablecer perspectiva</span></button>
       <p class="disclaimer">Este mapa es una representación simbólica y educativa; las correspondencias pueden variar según la tradición.</p>
     </aside>
   </main>
+  <section class="mothers" aria-label="Las tres letras madres">
+    <p class="eyebrow">SEPHER YETZIRAH · ATRIBUCIÓN GOLDEN DAWN</p>
+    <h2>Las tres letras madres</h2>
+    <p class="section-copy">Aleph, Mem y Shin son las tres letras madres: Aire, Agua y Fuego. En el Árbol ocupan los tres senderos horizontales. Nota Thoth: Crowley intercambia Tzaddi y He —en Thoth Tzaddi es El Emperador y He es La Estrella—; aquí se usa la atribución Golden Dawn estándar.</p>
+    <div class="mother-grid">
+      <button class="mother-card" data-path="11"><span class="hebrew">א</span><strong>Aleph · 1</strong><small>Aire · El Loco (0)</small><em>Sendero 11 · Kether ↔ Chokmah</em></button>
+      <button class="mother-card" data-path="23"><span class="hebrew">מ</span><strong>Mem · 40</strong><small>Agua · El Colgado (XII)</small><em>Sendero 23 · Geburah ↔ Hod</em></button>
+      <button class="mother-card" data-path="31"><span class="hebrew">ש</span><strong>Shin · 300</strong><small>Fuego · El Juicio (XX)</small><em>Sendero 31 · Hod ↔ Malkuth</em></button>
+    </div>
+  </section>
+  <section class="paths" aria-label="Los veintidós senderos">
+    <p class="eyebrow">22 LETRAS · 22 ARCANOS MAYORES</p>
+    <h2>Los veintidós senderos</h2>
+    <p class="section-copy">Toca un sendero para ver su letra hebrea, valor, Arcano Mayor, correspondencia astrológica y las Sephiroth que une.</p>
+    <div id="path-grid" class="path-grid"></div>
+    <div id="path-detail" class="path-detail" aria-live="polite">Elige un sendero.</div>
+  </section>
 
   <footer class="footer">
     <span>ATLAS CÓSMICO <b>©</b> 2026</span>
