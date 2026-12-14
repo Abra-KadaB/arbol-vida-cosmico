@@ -527,3 +527,27 @@ eduCards('adam-grid', EDU.adam,
     ctl2.update(); ren2.render(scene2,cam2);
   })();
 })();
+
+// ===== Lección especial: cromática y planetas =====
+(function(){
+  const grid=document.getElementById('croma-grid'); if(!grid) return;
+  const L=[
+   ['Kether','Blanco brillante','Primum Mobile · Neptuno','Unidad y origen','Visualiza luz blanca sobre la coronilla antes de meditar: ordena todo el Árbol. En ritual abre y consagra; en lectura marca principio, potencial y lo aún no dividido.'],
+   ['Chokmah','Gris','Zodíaco · Urano','Impulso creador','Gris perla en el hemisferio derecho: úsalo para soltar ideas y romper bloqueos. En lectura es chispa, inicio dinámico y fuerza sin forma.'],
+   ['Binah','Negro','Saturno ♄','Forma y límite','Negro con borde claro en el hemisferio izquierdo: medita en silencio y estructura. En ritual da forma y cierre; en lectura, tiempo, límite y comprensión profunda.'],
+   ['Chesed','Azul','Júpiter ♃','Misericordia y expansión','Azul profundo en el hombro/brazo derecho: visualízalo para generosidad, orden benévolo y crecimiento. En lectura, apoyo, ley justa y abundancia ordenada.'],
+   ['Geburah','Rojo','Marte ♂','Severidad y coraje','Rojo vivo en el brazo izquierdo: úsalo para poner límites, cortar lo dañino y actuar con valor. En lectura, conflicto, defensa y discernimiento que duele pero sana.'],
+   ['Tiphareth','Amarillo dorado','Sol ☉','Armonía y centro','Dorado en el corazón: la práctica central de equilibrio e identidad. En ritual armoniza opuestos; en lectura, centro, verdad personal y curación.'],
+   ['Netzach','Verde','Venus ♀','Deseo y belleza','Verde en la cadera/pierna derecha: arte, placer, naturaleza y persistencia del deseo. En lectura, amor, creatividad y lo que te mueve de verdad.'],
+   ['Hod','Naranja','Mercurio ☿','Mente y lenguaje','Naranja en la cadera/pierna izquierda: estudio, palabra, magia mental y análisis. En lectura, comunicación, estrategia y también engaño si está desequilibrado.'],
+   ['Yesod','Violeta','Luna ☽','Fundamento astral','Violeta en el bajo vientre: sueños, imaginación y cuerpo astral. Medita antes de dormir; en lectura, lo inconsciente, hábitos y lo que se está gestando.'],
+   ['Malkuth','Citrino, oliva, rojizo y negro','Tierra · cuatro elementos','Reino y manifestación','Cuatro colores en los pies: arraigo y resultado concreto. Cierra toda práctica aquí; en lectura, cuerpo, dinero, casa y lo que ya se manifestó.']
+  ];
+  const det=document.getElementById('croma-detail');
+  L.forEach((r,i)=>{
+    const b=document.createElement('button'); b.className='edu-card'; b.type='button';
+    b.innerHTML=`<span class="edu-num">${i+1}</span> <span class="swatch" style="background:${QUEEN[i].css}"></span><strong>${r[0]}</strong><small>${r[1]} · ${r[2]}<br>${r[3]}</small>`;
+    b.onclick=()=>{ det.innerHTML=`<h3><span class="swatch swatch-lg" style="background:${QUEEN[i].css}"></span>${i+1}. ${r[0]} — ${r[1]}</h3><p class="edu-sub">${r[2]} · ${r[3]}</p><p>${r[4]}</p>`; det.scrollIntoView({behavior:'smooth',block:'nearest'}); };
+    grid.appendChild(b);
+  });
+})();
