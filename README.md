@@ -39,3 +39,9 @@ corporal, alma, meditación y práctica), Qliphoth con transformación,
 22 senderos con Arcanos Mayores y letras hebreas, 3 letras madres,
 Tarot Abrakadab 232 (22 ilustraciones originales optimizadas a WebP) y
 Adam Kadmon / anatomía oculta. Sitio estático para GitHub Pages.
+
+## Cuentas gratuitas v15
+
+Cliente Supabase preparado para Google/correo, perfil, sincronización de
+progreso y diario, actividad, descargas y panel admin. Sin llaves públicas
+funciona en modo local. Ver `CUENTAS-GRATIS.md` y `supabase-schema.sql`.

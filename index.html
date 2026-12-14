@@ -9,10 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14" />
-  <link rel="stylesheet" href="v6.css?v=14" />
-  <link rel="manifest" href="manifest.webmanifest?v=14" />
-  <link rel="icon" href="icon.svg?v=14" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="v6.css?v=15" />
+  <link rel="stylesheet" href="accounts.css?v=15" />
+  <link rel="manifest" href="manifest.webmanifest?v=15" />
+  <link rel="icon" href="icon.svg?v=15" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 </head>
@@ -21,14 +22,14 @@
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="icon.svg?v=14" alt="Logo SOPH IA" />
+      <img class="brand-logo" src="icon.svg?v=15" alt="Logo SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
   </header>
 
     <nav class="appnav" aria-label="Secciones de SOPH IA">
-    <a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#tiradas">Tiradas</a><a href="#adam">Adam Kadmon</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#biblioteca">Biblioteca</a>
+    <a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#tiradas">Tiradas</a><a href="#adam">Adam Kadmon</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#cuenta">Mi cuenta</a><a href="#biblioteca">Biblioteca</a>
   </nav>
   <main class="layout" id="arbol">
     <section class="intro">
@@ -179,14 +180,14 @@
   <section class="edu" id="ruta" aria-label="Ruta de estudio MAAT, Diez Etapas">
     <p class="eyebrow">ESCUELA DE MISTERIOS DE MAAT · RUTA DE ESTUDIO</p>
     <h2>Las Diez Etapas</h2>
-    <p class="section-copy">Diez etapas. Diez sefirot. Un umbral: Da'ath. Cada etapa trae tema, práctica y autoexamen: uno mismo se da el resultado. Tu avance se guarda en este teléfono. Esto es estudio: no promete ni confiere iniciaciones, admisión ni etapas; las etapas no se venden ni se confieren.</p>
+    <p class="section-copy">Diez etapas. Diez sefirot. Un umbral: Da'ath. Cada etapa trae tema, práctica y autoexamen: uno mismo se da el resultado. Tu avance se guarda en este dispositivo y, al entrar a tu cuenta, se sincroniza con tu perfil. Esto es estudio: no promete ni confiere iniciaciones, admisión ni etapas; las etapas no se venden ni se confieren.</p>
     <div id="etapas-grid" class="v6-grid"></div>
     <article id="etapas-detail" class="edu-detail" aria-live="polite">Elige una etapa.</article>
   </section>
   <section class="edu" id="practica" aria-label="Modo práctica">
     <p class="eyebrow">MODO PRÁCTICA · DIARIA</p>
     <h2>Meditación, respiración y diario</h2>
-    <p class="section-copy">Elige una Sephirah para meditar, respira con guía visual y escribe tu diario: todo queda guardado solo en tu teléfono.</p>
+    <p class="section-copy">Elige una Sephirah para meditar, respira con guía visual y escribe tu diario: queda en tu dispositivo y se sincroniza al entrar a tu cuenta.</p>
     <label for="practica-seph">Sephirah de meditación</label>
     <select id="practica-seph" class="v6-select"></select>
     <article id="practica-out" class="edu-detail" aria-live="polite"></article>
@@ -200,6 +201,73 @@
     <textarea id="diary-text" class="v6-textarea" placeholder="¿Qué observaste hoy en tu práctica?"></textarea>
     <button id="btn-diary-save" class="v6-btn" type="button">Guardar entrada</button>
     <div id="diary-list"></div>
+  </section>
+  <section class="edu" id="cuenta" aria-label="Mi cuenta SOPH IA">
+    <p class="eyebrow">SOPH IA · TU CAMINO GUARDADO</p>
+    <h2>Mi cuenta</h2>
+    <p class="section-copy">Entra para guardar tu avance en las Diez Etapas, tus prácticas, diario, actividad y descargas. Puedes seguir usando SOPH IA sin cuenta; al entrar, lo guardado en este dispositivo se sincroniza con tu perfil.</p>
+    <div id="account-status" class="account-status" role="status">Preparando tu cuenta…</div>
+    <div class="account-shell">
+      <div class="account-card" id="account-signed-out">
+        <h3>Entrar o crear cuenta</h3>
+        <p>La entrada principal es Google. También puedes usar correo y contraseña.</p>
+        <button id="btn-google-login" class="v6-btn" type="button">Entrar con Google</button>
+        <form id="account-email-form">
+          <label for="account-email">Correo</label>
+          <input id="account-email" type="email" autocomplete="email" required>
+          <label for="account-password">Contraseña</label>
+          <input id="account-password" type="password" autocomplete="current-password" minlength="8" required>
+          <div class="account-actions">
+            <button class="v6-btn" type="submit" data-mode="login">Entrar</button>
+            <button class="v6-btn" type="submit" data-mode="signup">Crear cuenta</button>
+          </div>
+        </form>
+        <p class="account-note">Nunca compartas tu contraseña. La cuenta registra estudio y práctica; no confiere iniciaciones, admisión ni etapas.</p>
+      </div>
+      <div class="account-card" id="account-signed-in" hidden>
+        <h3>Tu perfil</h3>
+        <div class="account-meta">
+          <div><small>Correo</small><strong id="profile-email">—</strong></div>
+          <div><small>Tipo de cuenta</small><strong id="profile-role">Estudiante</strong></div>
+          <div><small>Biblioteca PDF</small><strong id="profile-access">Sin acceso semanal activo</strong></div>
+        </div>
+        <form id="profile-form">
+          <label for="profile-name">Nombre visible</label>
+          <input id="profile-name" type="text" autocomplete="name" maxlength="80">
+          <label for="profile-age">Rango de edad (opcional)</label>
+          <select id="profile-age">
+            <option value="">Prefiero no decirlo</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option>
+          </select>
+          <label for="profile-gender">Género (opcional)</label>
+          <select id="profile-gender">
+            <option value="">Prefiero no decirlo</option><option value="mujer">Mujer</option><option value="hombre">Hombre</option><option value="no_binario">No binario</option><option value="prefiero_no_decir">Prefiero no decirlo</option>
+          </select>
+          <div class="account-actions">
+            <button class="v6-btn" type="submit">Guardar perfil</button>
+            <button id="btn-account-logout" class="v6-btn" type="button">Cerrar sesión</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="account-card admin-panel" id="admin-panel" hidden>
+      <h3>Panel de Frater</h3>
+      <p>Usuarios, actividad y descargas. Tras verificar por correo un donativo de GoFundMe, activa aquí la semana de biblioteca para el correo de la cuenta.</p>
+      <form id="admin-grant-form">
+        <label for="admin-grant-email">Correo del usuario</label>
+        <input id="admin-grant-email" type="email" required>
+        <label for="admin-grant-note">Nota de verificación</label>
+        <input id="admin-grant-note" type="text" maxlength="160" placeholder="Donativo GoFundMe verificado por correo">
+        <div class="account-actions">
+          <button class="v6-btn" type="submit">Activar 7 días de PDFs</button>
+          <button id="btn-admin-refresh" class="v6-btn" type="button">Actualizar panel</button>
+        </div>
+      </form>
+      <div class="admin-grid">
+        <div><h3>Usuarios</h3><div id="admin-users" class="admin-list"></div></div>
+        <div><h3>Actividad reciente</h3><div id="admin-activity" class="admin-list"></div></div>
+        <div><h3>Descargas recientes</h3><div id="admin-downloads" class="admin-list"></div></div>
+      </div>
+    </div>
   </section>
   <section class="edu" id="biblioteca" aria-label="Donativos y biblioteca virtual">
     <p class="eyebrow">DONATIVOS · BIBLIOTECA VIRTUAL</p>
@@ -238,10 +306,12 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=14"></script>
-  <script src="data-menores.js?v=14"></script>
-  <script src="v6.js?v=14"></script>
-  <script type="module" src="script.js?v=14"></script>
-<script src="analytics.js?v=14"></script>
+  <script src="data-edu.js?v=15"></script>
+  <script src="data-menores.js?v=15"></script>
+  <script src="v6.js?v=15"></script>
+  <script src="accounts-config.js?v=15"></script>
+  <script src="accounts.js?v=15"></script>
+  <script type="module" src="script.js?v=15"></script>
+<script src="analytics.js?v=15"></script>
 </body>
 </html>
