@@ -30,3 +30,12 @@ Los datos de las diez Sephiroth y sus coordenadas se encuentran al inicio de `sc
 ## Nota
 
 La visualización es una interpretación gráfica y educativa. No pretende imponer una única escuela de correspondencias cabalísticas.
+
+## Atlas Cósmico v4 · Kabbalah Soph IA
+
+Integración educativa del proyecto Kabbalah Soph IA de Frater Abrakadab:
+Árbol 3D, fichas completas de las diez Sephiroth (espiritual, psicológico,
+corporal, alma, meditación y práctica), Qliphoth con transformación,
+22 senderos con Arcanos Mayores y letras hebreas, 3 letras madres,
+Tarot Abrakadab 232 (22 ilustraciones originales optimizadas a WebP) y
+Adam Kadmon / anatomía oculta. Sitio estático para GitHub Pages.

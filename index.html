@@ -22,7 +22,10 @@
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
   </header>
 
-  <main class="layout">
+    <nav class="appnav" aria-label="Secciones del Atlas">
+    <a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#adam">Adam Kadmon</a>
+  </nav>
+  <main class="layout" id="arbol">
     <section class="intro">
       <p class="eyebrow">GEOMETRÍA DE LA CONCIENCIA</p>
       <h1>Árbol de la<br><em>Vida</em></h1>
@@ -55,6 +58,21 @@
       <p class="disclaimer">Este mapa es una representación simbólica y educativa; las correspondencias pueden variar según la tradición.</p>
     </aside>
   </main>
+  
+  <section class="edu" id="escuela" aria-label="Escuela de las Sephiroth">
+    <p class="eyebrow">KABBALAH SOPH IA · ESCUELA</p>
+    <h2>Las diez Sephiroth, en detalle</h2>
+    <p class="section-copy">Contenido educativo integrado del proyecto Kabbalah Soph IA: significado espiritual y psicológico, correspondencia corporal, aspecto del alma, desequilibrio, meditación y práctica de cada emanación. Toca una Sephirah para abrir su lección completa.</p>
+    <div id="seph-grid" class="edu-grid"></div>
+    <article id="seph-detail" class="edu-detail" aria-live="polite">Elige una Sephirah.</article>
+  </section>
+  <section class="edu" id="qliphoth" aria-label="Qliphoth, la sombra del Árbol">
+    <p class="eyebrow">LA SOMBRA DEL ÁRBOL</p>
+    <h2>Qliphoth: las cáscaras</h2>
+    <p class="section-copy">Cada Sephirah tiene su sombra. Aquí se estudia para reconocerla y transformarla, no para habitarla: descripción, aspecto psicológico y camino de transformación.</p>
+    <div id="qli-grid" class="edu-grid"></div>
+    <article id="qli-detail" class="edu-detail" aria-live="polite">Elige una Qliphah.</article>
+  </section>
   <section class="mothers" aria-label="Las tres letras madres">
     <p class="eyebrow">SEPHER YETZIRAH · ATRIBUCIÓN GOLDEN DAWN</p>
     <h2>Las tres letras madres</h2>
@@ -65,7 +83,7 @@
       <button class="mother-card" data-path="31"><span class="hebrew">ש</span><strong>Shin · 300</strong><small>Fuego · El Juicio (XX)</small><em>Sendero 31 · Hod ↔ Malkuth</em></button>
     </div>
   </section>
-  <section class="paths" aria-label="Los veintidós senderos">
+  <section class="paths" id="senderos" aria-label="Los veintidós senderos">
     <p class="eyebrow">22 LETRAS · 22 ARCANOS MAYORES</p>
     <h2>Los veintidós senderos</h2>
     <p class="section-copy">Toca un sendero para ver su letra hebrea, valor, Arcano Mayor, correspondencia astrológica y las Sephiroth que une.</p>
@@ -73,8 +91,23 @@
     <div id="path-detail" class="path-detail" aria-live="polite">Elige un sendero.</div>
   </section>
 
+  
+  <section class="edu" id="tarot" aria-label="Tarot Abrakadab 232">
+    <p class="eyebrow">TAROT ABRAKADAB 232 · ARCANOS MAYORES</p>
+    <h2>Los 22 Arcanos y sus senderos</h2>
+    <p class="section-copy">Ilustraciones originales del mazo de Frater Abrakadab, optimizadas para web. Toca una carta para ver su significado simbólico, interpretación espiritual y psicológica, correspondencias astrológica y hebraica, sendero y anatomía oculta.</p>
+    <div id="tarot-grid" class="tarot-grid"></div>
+    <article id="tarot-detail" class="edu-detail" aria-live="polite">Elige una carta.</article>
+  </section>
+  <section class="edu" id="adam" aria-label="Adam Kadmon, anatomía oculta">
+    <p class="eyebrow">ANATOMÍA OCULTA · HOMO SIGNORUM</p>
+    <h2>Adam Kadmon: el cuerpo como Árbol</h2>
+    <p class="section-copy">Zonas del cuerpo y sus correspondencias con signo, planeta y Sephirah, con significado psicológico y espiritual, práctica energética y meditación.</p>
+    <div id="adam-grid" class="edu-grid"></div>
+    <article id="adam-detail" class="edu-detail" aria-live="polite">Elige una zona.</article>
+  </section>
   <footer class="footer">
-    <span>ATLAS CÓSMICO <b>©</b> 2026</span>
+    <span>ATLAS CÓSMICO · KABBALAH SOPH IA <b>©</b> 2026 · Frater Abrakadab</span>
     <span>UN MAPA PARA LA CONTEMPLACIÓN</span>
     <span>HECHO PARA EXPLORAR</span>
   </footer>
@@ -82,6 +115,7 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
+  <script src="data-edu.js"></script>
   <script type="module" src="script.js"></script>
 </body>
 </html>

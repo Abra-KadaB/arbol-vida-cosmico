@@ -244,3 +244,62 @@ if(grid){
   grid.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>showPath(+b.dataset.path,false)));
 }
 document.querySelectorAll('.mother-card').forEach(b=>b.addEventListener('click',()=>showPath(+b.dataset.path,true)));
+
+// ===== Atlas v4: contenido educativo Kabbalah Soph IA =====
+const TAROT_IMG={"0": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-0_d8d3178b.png", "1": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-1_4dfdf96a.png", "2": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-2_d2bc03bd.png", "3": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-3_9e03ca25.png", "4": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-4_26483338.png", "5": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-5_09d31b0c.png", "6": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-6_403b0ce0.png", "7": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-7_9a62393f.png", "8": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-8_1515f5a2.png", "9": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-9_4e98ba59.png", "10": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-10_7a39f66a.png", "11": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-11_6c90fff0.png", "12": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-12_3e2ac7be.png", "13": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-13_e3f003ec.png", "14": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-14_aea54e71.png", "15": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-15_3dc11075.png", "16": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-16_b7f57c07.png", "17": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-17_04c2bec4.png", "18": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-18_7bbd59ac.png", "19": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-19_d25e950f.png", "20": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-20_aa847b7e.png", "21": "https://d2xsxph8kpxj0f.cloudfront.net/310519663427730772/KCTXMFnqrRofRi2y9Q8Edp/arcano-21_8a5259e0.png"};
+const EDU = window.EDU || {sephirot:[],qliphoth:[],arcanos:[],adam:[]};
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function eduCards(gridId, items, label, onPick){
+  const g=document.getElementById(gridId); if(!g) return;
+  g.innerHTML=items.map((it,i)=>`<button class="edu-card" data-i="${i}">${label(it)}</button>`).join('');
+  g.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{
+    g.querySelectorAll('.edu-card').forEach(c=>c.classList.toggle('active',c===b));
+    onPick(items[+b.dataset.i]);
+  }));
+}
+function showEdu(id, html){ const el=document.getElementById(id); if(el){el.innerHTML=html; el.scrollIntoView({behavior:'smooth',block:'start'});} }
+eduCards('seph-grid', EDU.sephirot,
+  s=>`<span class="edu-num">${s.number}</span><strong>${esc(s.name)}</strong><small>${esc(s.hebrew)} · ${esc(s.translation)}<br>${esc(s.planetSymbol)} ${esc(s.planet)} · ${esc(s.color)}</small>`,
+  s=>showEdu('seph-detail',`<h3>${s.number}. ${esc(s.name)} <span class="hebrew-inline">${esc(s.hebrew)}</span></h3>
+    <p class="edu-sub">${esc(s.translation)} · ${esc(s.planetSymbol)} ${esc(s.planet)} · Color: ${esc(s.color)} · Arcángel: ${esc(s.archangel)}</p>
+    <p><strong>Palabras clave:</strong> ${esc((s.keywords||[]).join(' · '))}</p>
+    <h4>Significado espiritual</h4><p>${esc(s.spiritualMeaning)}</p>
+    <h4>Significado psicológico</h4><p>${esc(s.psychologicalMeaning)}</p>
+    <h4>Correspondencia corporal</h4><p>${esc(s.bodyCorrespondence)}</p>
+    <h4>Aspecto del alma</h4><p>${esc(s.soulAspect)}</p>
+    <h4>Virtud y vicio</h4><p>${esc(s.virtue)} · ${esc(s.vice)}</p>
+    <h4>Desequilibrio</h4><p>${esc(s.imbalance)}</p>
+    <h4>Meditación</h4><p>${esc(s.meditation)}</p>
+    <h4>Práctica</h4><p>${esc(s.practice)}</p>`));
+eduCards('qli-grid', EDU.qliphoth,
+  q=>`<strong>${esc(q.name)}</strong><small>${esc(q.hebrew)} · ${esc(q.translation)}<br>Sombra de ${esc(q.sephirah)}</small>`,
+  q=>showEdu('qli-detail',`<h3>${esc(q.name)} <span class="hebrew-inline">${esc(q.hebrew)}</span></h3>
+    <p class="edu-sub">${esc(q.translation)} · Qliphah de ${esc(q.sephirah)}</p>
+    <p>${esc(q.description)}</p>
+    <h4>Aspecto psicológico</h4><p>${esc(q.psychologicalAspect)}</p>
+    <h4>Transformación</h4><p>${esc(q.transformation)}</p>`));
+eduCards('adam-grid', EDU.adam,
+  z=>`<strong>${esc(z.name)}</strong><small>${esc(z.organ)}<br>${esc(z.zodiacSymbol)} ${esc(z.zodiacSign)} · ${esc(z.planetSymbol)} ${esc(z.planet)} · ${esc(z.sephirah)}</small>`,
+  z=>showEdu('adam-detail',`<h3>${esc(z.name)}</h3>
+    <p class="edu-sub">${esc(z.organ)} · ${esc(z.zodiacSymbol)} ${esc(z.zodiacSign)} · ${esc(z.planetSymbol)} ${esc(z.planet)} · Sephirah: ${esc(z.sephirah)}</p>
+    <h4>Significado psicológico</h4><p>${esc(z.psychologicalMeaning)}</p>
+    <h4>Significado espiritual</h4><p>${esc(z.spiritualMeaning)}</p>
+    <h4>Práctica energética</h4><p>${esc(z.energeticPractice)}</p>
+    <h4>Meditación</h4><p>${esc(z.meditation)}</p>`));
+(function(){
+  const g=document.getElementById('tarot-grid'); if(!g) return;
+  g.innerHTML=EDU.arcanos.map((c,i)=>`<button class="tarot-card" data-i="${i}" aria-label="${esc(c.nombre)}">
+    <img loading="lazy" src="${TAROT_IMG[c.numero]}" alt="Arcano ${esc(c.nombre)} del Tarot Abrakadab">
+    <strong>${c.numero} · ${esc(c.nombre)}</strong><small>${esc(c.letraHebraica)} ${esc(c.correspondenciaHebraica)} · ${esc(c.senderoÁrbol)}</small></button>`).join('');
+  g.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{
+    const c=EDU.arcanos[+b.dataset.i];
+    showEdu('tarot-detail',`<div class="tarot-detail-flex">
+      <img src="${TAROT_IMG[c.numero]}" alt="Arcano ${esc(c.nombre)}">
+      <div><h3>${c.numero} · ${esc(c.nombre)} <span class="hebrew-inline">${esc(c.letraHebraica)}</span></h3>
+      <p class="edu-sub">${esc(c.senderoÁrbol)} · Letra: ${esc(c.correspondenciaHebraica)} · Astro: ${esc(c.correspondenciaAstrológica)} · Planeta: ${esc(c.planeta)} · Elemento: ${esc(c.elemento)}</p>
+      <p><strong>Relación con las Sephiroth:</strong> ${esc(c.relaciónSephirot)} · <strong>Anatomía:</strong> ${esc(c.anatomía)}</p>
+      <h4>Significado simbólico</h4><p>${esc(c.significadoSimbólico)}</p>
+      <h4>Interpretación espiritual</h4><p>${esc(c.interpretaciónEspiritual)}</p>
+      <h4>Interpretación psicológica</h4><p>${esc(c.interpretaciónPsicológica)}</p></div></div>`);
+  }));
+})();
