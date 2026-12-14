@@ -159,6 +159,32 @@ function renderEtapas(){
   g.innerHTML=ETAPAS.map((e,i)=>`<button class="v6-card" data-i="${i}"><strong>${e.n} · ${esc(e.name)}</strong><small>${esc(e.seph)}${done[i]?' · ✓ autoexamen hecho':''}</small></button>`).join('');
   g.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>showEtapa(+b.dataset.i)));
 }
+const MAAT_POST_URL='https://facebook.com/100063507356415/posts/pfbid0viLmyPGyKu6rPvfJMgg4YmJqXCRL1Dxbkw55AFDda7NL6AtyYg6rg6Y8uDcAYx7Vl/';
+function showMaatInvite(e){
+  document.querySelector('.maat-invite-overlay')?.remove();
+  const overlay=document.createElement('div');
+  overlay.className='maat-invite-overlay';
+  overlay.innerHTML=`<div class="maat-invite-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="maat-invite-card" role="dialog" aria-modal="true" aria-labelledby="maat-invite-title">
+      <button class="maat-invite-close" type="button" aria-label="Cerrar invitación">×</button>
+      <div class="maat-invite-halo" aria-hidden="true"><img src="icon.svg?v=14" alt=""></div>
+      <p class="maat-invite-eyebrow">AUTOEXAMEN COMPLETADO · ETAPA ${esc(e.n)}</p>
+      <h3 id="maat-invite-title">Continúa tu camino en la Escuela de Misterios de MAAT</h3>
+      <p>Has completado el autoexamen de <strong>${esc(e.name)}</strong>. Si deseas profundizar con estudio guiado, materiales y acompañamiento, te invitamos a conocer la Escuela y unirte a su próxima cohorte.</p>
+      <p class="maat-invite-note">No buscamos seguidores, buscamos hermanos. La inscripción es al estudio; no promete ni confiere iniciaciones ni etapas.</p>
+      <a class="maat-invite-cta" href="${MAAT_POST_URL}" target="_blank" rel="noopener noreferrer">Unirme a la Escuela de Misterios de MAAT</a>
+      <button class="maat-invite-later" type="button">Seguir explorando SOPH IA</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  requestAnimationFrame(()=>overlay.classList.add('show'));
+  const close=()=>{overlay.classList.remove('show');setTimeout(()=>overlay.remove(),350);document.removeEventListener('keydown',onKey);};
+  const onKey=ev=>{if(ev.key==='Escape')close();};
+  overlay.querySelector('.maat-invite-close').addEventListener('click',close);
+  overlay.querySelector('.maat-invite-later').addEventListener('click',close);
+  overlay.addEventListener('click',ev=>{if(ev.target===overlay)close();});
+  document.addEventListener('keydown',onKey);
+  overlay.querySelector('.maat-invite-cta').focus({preventScroll:true});
+}
 function showEtapa(i){
   const e=ETAPAS[i], done=store.get('atlas-etapas',{});
   const checks=store.get('atlas-etapa-checks-'+i,[false,false,false]);
@@ -171,9 +197,11 @@ function showEtapa(i){
   <p class="section-copy">${done[i]?'✓ Marcaste tu autoexamen de esta etapa.':'Marca las tres preguntas cuando tu respuesta honesta sea sí.'} Esto es estudio y autoexamen: no confiere iniciación, admisión ni etapa alguna; las etapas no se venden ni se confieren.</p>`;
   d.querySelectorAll('[data-q]').forEach(cb=>cb.addEventListener('change',()=>{
     const arr=[...d.querySelectorAll('[data-q]')].map(x=>x.checked);
+    const wasDone=!!store.get('atlas-etapas',{})[i];
     store.set('atlas-etapa-checks-'+i,arr);
     const all=store.get('atlas-etapas',{}); all[i]=arr.every(Boolean); store.set('atlas-etapas',all);
     renderEtapas(); showEtapa(i);
+    if(arr.every(Boolean)&&!wasDone)setTimeout(()=>showMaatInvite(e),450);
   }));
   d.scrollIntoView({behavior:'smooth',block:'start'});
 }
