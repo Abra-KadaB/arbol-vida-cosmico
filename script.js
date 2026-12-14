@@ -4,7 +4,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exampl
 const container = document.getElementById('scene');
 const loading = document.getElementById('loading');
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x080d17, 0.035);
+scene.fog = new THREE.FogExp2(0x080d17, 0.012);
 
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 camera.position.set(0, 0.4, 15.8);
@@ -24,8 +24,8 @@ controls.maxDistance = 23;
 controls.autoRotate = true;
 controls.autoRotateSpeed = 0.28;
 
-scene.add(new THREE.AmbientLight(0x8b9bb7, 1.25));
-const keyLight = new THREE.PointLight(0xd9bd82, 28, 30);
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const keyLight = new THREE.PointLight(0xffffff, 10, 30);
 keyLight.position.set(0, 4, 7);
 scene.add(keyLight);
 
@@ -50,14 +50,14 @@ const edges = [[1,2],[1,3],[2,3],[2,4],[2,6],[3,5],[3,6],[4,5],[4,6],[4,7],[5,6]
 // Cromática original Golden Dawn · Escala de la Reina (Briah)
 const QUEEN = [
   {hex:0xffffff, css:'#ffffff', label:'Blanco brillante', emissive:0xbfc7d4, halo:0xffffff, ring:0xffffff},
-  {hex:0x9aa3ad, css:'#9aa3ad', label:'Gris', emissive:0x4a525c, halo:0xc3ccd6, ring:0xd6dde6},
+  {hex:0xb8bec6, css:'#b8bec6', label:'Gris', emissive:0x4a525c, halo:0xc3ccd6, ring:0xd6dde6},
   {hex:0x14141c, css:'#14141c', label:'Negro', emissive:0x23232f, halo:0x8f9bb8, ring:0xd6dde6},
-  {hex:0x2563eb, css:'#2563eb', label:'Azul', emissive:0x123a8f, halo:0x5b8cff, ring:0x8fb2ff},
-  {hex:0xd92323, css:'#d92323', label:'Rojo', emissive:0x7a0f0f, halo:0xff5a4e, ring:0xff8a7a},
+  {hex:0x0057ff, css:'#0057ff', label:'Azul', emissive:0x123a8f, halo:0x5b8cff, ring:0x8fb2ff},
+  {hex:0xff1111, css:'#ff1111', label:'Rojo', emissive:0x7a0f0f, halo:0xff5a4e, ring:0xff8a7a},
   {hex:0xf2c230, css:'#f2c230', label:'Amarillo dorado', emissive:0x8c6508, halo:0xffd968, ring:0xffe08a},
-  {hex:0x1faa59, css:'#1faa59', label:'Verde', emissive:0x0d5c2e, halo:0x3fd67f, ring:0x7fe6a8},
-  {hex:0xf07d18, css:'#f07d18', label:'Naranja', emissive:0x8a4205, halo:0xffa04e, ring:0xffc07a},
-  {hex:0x7c3aed, css:'#7c3aed', label:'Violeta', emissive:0x421a8a, halo:0xa878ff, ring:0xc4a3ff},
+  {hex:0x00c853, css:'#00c853', label:'Verde', emissive:0x0d5c2e, halo:0x3fd67f, ring:0x7fe6a8},
+  {hex:0xff7a00, css:'#ff7a00', label:'Naranja', emissive:0x8a4205, halo:0xffa04e, ring:0xffc07a},
+  {hex:0x8b2bff, css:'#8b2bff', label:'Violeta', emissive:0x421a8a, halo:0xa878ff, ring:0xc4a3ff},
   {hex:0x8a7a2e, css:'conic-gradient(#c9b458 0 25%,#6b7c2a 25% 50%,#8a4a2b 50% 75%,#14141c 75% 100%)', label:'Citrino, oliva, rojizo y negro (cuartos)', emissive:0x3d3410, halo:0xc9b458, ring:0xd9c98a, quarters:[0xc9b458,0x6b7c2a,0x8a4a2b,0x14141c]}
 ];
 function sephSphere(radius, idx, emissiveIntensity=1.15){
@@ -66,13 +66,14 @@ function sephSphere(radius, idx, emissiveIntensity=1.15){
     const group = new THREE.Group();
     q.quarters.forEach((c,i)=>{
       const geo = new THREE.SphereGeometry(radius, 20, 28, i*Math.PI/2, Math.PI/2);
-      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:emissiveIntensity*.45, metalness:.35, roughness:.32}));
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:emissiveIntensity*.75, metalness:0, roughness:.55}));
       group.add(m);
     });
     return group;
   }
+  const ei = idx===2 ? 0.06 : emissiveIntensity*.72;
   return new THREE.Mesh(new THREE.SphereGeometry(radius,32,32),
-    new THREE.MeshStandardMaterial({color:q.hex, emissive:q.emissive, emissiveIntensity, metalness:.38, roughness:.28}));
+    new THREE.MeshStandardMaterial({color:q.hex, emissive:q.hex, emissiveIntensity:ei, metalness:0, roughness:.55}));
 }
 function setEmissive(obj, v){ obj.traverse(o=>{ if(o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity=v; }); }
 
@@ -89,17 +90,17 @@ function makeGlow(color, opacity) {
 nodes.forEach((n, i) => {
   const p = new THREE.Vector3(...n.pos);
   const q = QUEEN[i];
-  const mesh = sephSphere(i===5 ? .27 : .22, i);
+  const mesh = sephSphere(i===5 ? .34 : .29, i);
   mesh.position.copy(p);
   mesh.userData.node = n;
   mesh.traverse(o=>{ o.userData.node = n; });
   tree.add(mesh);
-  const halo = makeGlow(q.halo, i===5 ? .20 : .15);
+  const halo = makeGlow(q.halo, i===5 ? .10 : .08);
   halo.position.copy(p);
   halo.userData.baseScale = i===5 ? 1.2 : 1;
-  halo.userData.baseOpacity = i===5 ? .20 : .15;
+  halo.userData.baseOpacity = i===5 ? .10 : .08;
   tree.add(halo);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(i===5?.39:.32, .01, 8, 64), new THREE.MeshBasicMaterial({color:q.ring,transparent:true,opacity:.72}));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(i===5?.46:.40, i===2?.022:.012, 8, 64), new THREE.MeshBasicMaterial({color:q.ring,transparent:true,opacity:.72}));
   ring.position.copy(p);
   ring.rotation.x = Math.PI/2;
   tree.add(ring);
@@ -389,9 +390,9 @@ eduCards('adam-grid', EDU.adam,
   ctl2.enableDamping=true; ctl2.dampingFactor=.06; ctl2.enablePan=false;
   ctl2.minDistance=6; ctl2.maxDistance=17; ctl2.autoRotate=true; ctl2.autoRotateSpeed=.7;
   ctl2.target.set(0,.1,0);
-  scene2.add(new THREE.AmbientLight(0x9db4d6,1.5));
-  const pl=new THREE.PointLight(0xe8c987,42,30); pl.position.set(0,3,6); scene2.add(pl);
-  const pl2=new THREE.PointLight(0x6f9fd8,20,26); pl2.position.set(-5,-2,4); scene2.add(pl2);
+  scene2.add(new THREE.AmbientLight(0xffffff,.6));
+  const pl=new THREE.PointLight(0xffffff,12,30); pl.position.set(0,3,6); scene2.add(pl);
+  const pl2=new THREE.PointLight(0xffffff,6,26); pl2.position.set(-5,-2,4); scene2.add(pl2);
   const adam=new THREE.Group(); scene2.add(adam);
   const bodyMat=new THREE.MeshPhysicalMaterial({color:0x8fb6dd,transparent:true,opacity:.20,roughness:.25,metalness:.1,emissive:0x1c3555,emissiveIntensity:.7,side:THREE.DoubleSide});
   const wireMat=new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.10,wireframe:true});
@@ -443,12 +444,12 @@ eduCards('adam-grid', EDU.adam,
   sephPos.forEach((p,i)=>{
     const big=i===5;
     const q=QUEEN[i];
-    const mesh=sephSphere(big?.24:.19, i, 1.55);
+    const mesh=sephSphere(big?.30:.25, i, 1.55);
     mesh.position.set(...p); mesh.userData={kind:'seph',index:i};
     mesh.traverse(o=>{ o.userData={kind:'seph',index:i}; });
     adam.add(mesh); clickables.push(mesh);
     const halo=new THREE.Mesh(new THREE.SphereGeometry(big?.46:.38,24,24),
-      new THREE.MeshBasicMaterial({color:q.halo,transparent:true,opacity:.20,blending:THREE.AdditiveBlending,depthWrite:false}));
+      new THREE.MeshBasicMaterial({color:q.halo,transparent:true,opacity:.09,blending:THREE.AdditiveBlending,depthWrite:false}));
     halo.position.copy(mesh.position); halo.userData={kind:'seph',index:i,halo:true}; adam.add(halo); clickables.push(halo);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(big?.38:.31,.01,8,64),
       new THREE.MeshBasicMaterial({color:q.ring,transparent:true,opacity:.85}));
