@@ -62,3 +62,12 @@ body{overflow-x:hidden;background:radial-gradient(ellipse at 57% 48%,#111a2a 0%,
 .tirada-pos{letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:12px;margin-bottom:12px}
 .tirada-card h3{font:500 22px "Cinzel",serif;color:#e5d3a3;margin:12px 0 4px}
 .tirada-card p{text-align:left;line-height:1.7;color:#b7bbc5;font-size:14px}
+
+/* Atlas v8 · cromática Golden Dawn escala de la Reina */
+.color-legend{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:10px;color:#a7abb6}
+.legend-title{grid-column:1/-1;margin:0 0 4px;font-size:8px;letter-spacing:2px;color:var(--gold)}
+.color-legend span{display:flex;align-items:center;gap:8px;line-height:1.35}
+.color-legend i{flex:0 0 auto;width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.45);box-shadow:0 0 8px rgba(255,255,255,.14)}
+.swatch{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.5);vertical-align:-2px;margin-right:7px}
+.swatch-lg{width:20px;height:20px;vertical-align:-3px}
+@media(max-width:680px){.color-legend{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:14px;font-size:10px}}

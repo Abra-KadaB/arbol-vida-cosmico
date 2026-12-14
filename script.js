@@ -46,6 +46,36 @@ const nodes = [
 ];
 const edges = [[1,2],[1,3],[2,3],[2,4],[2,6],[3,5],[3,6],[4,5],[4,6],[4,7],[5,6],[5,8],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9],[9,10],[7,10],[8,10],[6,10]];
 
+
+// Cromática original Golden Dawn · Escala de la Reina (Briah)
+const QUEEN = [
+  {hex:0xffffff, css:'#ffffff', label:'Blanco brillante', emissive:0xbfc7d4, halo:0xffffff, ring:0xffffff},
+  {hex:0x9aa3ad, css:'#9aa3ad', label:'Gris', emissive:0x4a525c, halo:0xc3ccd6, ring:0xd6dde6},
+  {hex:0x14141c, css:'#14141c', label:'Negro', emissive:0x23232f, halo:0x8f9bb8, ring:0xd6dde6},
+  {hex:0x2563eb, css:'#2563eb', label:'Azul', emissive:0x123a8f, halo:0x5b8cff, ring:0x8fb2ff},
+  {hex:0xd92323, css:'#d92323', label:'Rojo', emissive:0x7a0f0f, halo:0xff5a4e, ring:0xff8a7a},
+  {hex:0xf2c230, css:'#f2c230', label:'Amarillo dorado', emissive:0x8c6508, halo:0xffd968, ring:0xffe08a},
+  {hex:0x1faa59, css:'#1faa59', label:'Verde', emissive:0x0d5c2e, halo:0x3fd67f, ring:0x7fe6a8},
+  {hex:0xf07d18, css:'#f07d18', label:'Naranja', emissive:0x8a4205, halo:0xffa04e, ring:0xffc07a},
+  {hex:0x7c3aed, css:'#7c3aed', label:'Violeta', emissive:0x421a8a, halo:0xa878ff, ring:0xc4a3ff},
+  {hex:0x8a7a2e, css:'conic-gradient(#c9b458 0 25%,#6b7c2a 25% 50%,#8a4a2b 50% 75%,#14141c 75% 100%)', label:'Citrino, oliva, rojizo y negro (cuartos)', emissive:0x3d3410, halo:0xc9b458, ring:0xd9c98a, quarters:[0xc9b458,0x6b7c2a,0x8a4a2b,0x14141c]}
+];
+function sephSphere(radius, idx, emissiveIntensity=1.15){
+  const q = QUEEN[idx];
+  if(q.quarters){
+    const group = new THREE.Group();
+    q.quarters.forEach((c,i)=>{
+      const geo = new THREE.SphereGeometry(radius, 20, 28, i*Math.PI/2, Math.PI/2);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:emissiveIntensity*.45, metalness:.35, roughness:.32}));
+      group.add(m);
+    });
+    return group;
+  }
+  return new THREE.Mesh(new THREE.SphereGeometry(radius,32,32),
+    new THREE.MeshStandardMaterial({color:q.hex, emissive:q.emissive, emissiveIntensity, metalness:.38, roughness:.28}));
+}
+function setEmissive(obj, v){ obj.traverse(o=>{ if(o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity=v; }); }
+
 const nodeMeshes = [];
 const gold = new THREE.Color(0xc6a96b);
 const blue = new THREE.Color(0x8ba9c7);
@@ -58,16 +88,18 @@ function makeGlow(color, opacity) {
 }
 nodes.forEach((n, i) => {
   const p = new THREE.Vector3(...n.pos);
-  const material = new THREE.MeshStandardMaterial({ color: i===5 ? 0xf0d69b : 0xc6a96b, emissive: i===5 ? 0x8c682f : 0x60451f, emissiveIntensity: 1.15, metalness:.42, roughness:.28 });
-  const mesh = new THREE.Mesh(sphereGeo, material);
+  const q = QUEEN[i];
+  const mesh = sephSphere(i===5 ? .27 : .22, i);
   mesh.position.copy(p);
   mesh.userData.node = n;
+  mesh.traverse(o=>{ o.userData.node = n; });
   tree.add(mesh);
-  const halo = makeGlow(i===5 ? 0xe4bd72 : 0x9e875d, i===5 ? .16 : .105);
+  const halo = makeGlow(q.halo, i===5 ? .20 : .15);
   halo.position.copy(p);
   halo.userData.baseScale = i===5 ? 1.2 : 1;
+  halo.userData.baseOpacity = i===5 ? .20 : .15;
   tree.add(halo);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(i===5?.39:.32, .008, 8, 64), new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.58}));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(i===5?.39:.32, .01, 8, 64), new THREE.MeshBasicMaterial({color:q.ring,transparent:true,opacity:.72}));
   ring.position.copy(p);
   ring.rotation.x = Math.PI/2;
   tree.add(ring);
@@ -75,12 +107,17 @@ nodes.forEach((n, i) => {
 });
 
 // Fine connector lines, gently luminous.
-const lineMaterial = new THREE.LineBasicMaterial({color:0x8294aa,transparent:true,opacity:.39});
 edges.forEach(([a,b]) => {
   const A = new THREE.Vector3(...nodes[a-1].pos);
   const B = new THREE.Vector3(...nodes[b-1].pos);
   const curve = new THREE.QuadraticBezierCurve3(A, new THREE.Vector3((A.x+B.x)/2, (A.y+B.y)/2, .13), B);
-  tree.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(32)), lineMaterial));
+  const pts = curve.getPoints(32);
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const ca = new THREE.Color(QUEEN[a-1].halo), cb = new THREE.Color(QUEEN[b-1].halo);
+  const cols = new Float32Array(pts.length*3);
+  pts.forEach((_,i)=>{ const c = ca.clone().lerp(cb, i/(pts.length-1)); cols.set([c.r,c.g,c.b], i*3); });
+  geo.setAttribute('color', new THREE.BufferAttribute(cols,3));
+  tree.add(new THREE.Line(geo, new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.55})));
 });
 
 // A subtle vertical axis and outer geometry.
@@ -114,9 +151,9 @@ function selectNode(item) {
   nodeMeshes.forEach(({mesh,halo,ring,node}) => {
     const active = node.id === item.id;
     mesh.scale.setScalar(active ? 1.38 : 1);
-    mesh.material.emissiveIntensity = active ? 2.2 : 1.15;
-    halo.material.opacity = active ? .32 : (node.id===6?.16:.105);
-    ring.material.opacity = active ? .95 : .58;
+    setEmissive(mesh, active ? 2.0 : 1.15);
+    halo.material.opacity = active ? .38 : halo.userData.baseOpacity;
+    ring.material.opacity = active ? 1 : .72;
     ring.scale.setScalar(active ? 1.3 : 1);
   });
   document.getElementById('node-number').textContent = String(item.id).padStart(2,'0');
@@ -126,10 +163,15 @@ function selectNode(item) {
   document.getElementById('detail-subtitle').textContent = item.title + ' · ' + item.subtitle;
   document.getElementById('detail-description').textContent = item.desc;
   document.getElementById('detail-position').textContent = `EJE ${item.pos[1] > 0 ? '+' : ''}${item.pos[1].toFixed(2)}`;
+  const q = QUEEN[item.id-1];
+  const sym = document.getElementById('detail-symbol');
+  sym.style.color = item.id===3 ? '#d6dde6' : (q.quarters ? '#c9b458' : q.css);
+  sym.style.textShadow = `0 0 26px ${q.quarters ? '#c9b458' : q.css}`;
+  document.getElementById('detail-kicker').style.color = item.id===3 ? '#aeb8ca' : (q.quarters ? '#c9b458' : q.css);
 }
 function resetSelection(){
   selected=null;
-  nodeMeshes.forEach(({mesh,halo,ring,node})=>{mesh.scale.setScalar(1);mesh.material.emissiveIntensity=1.15;halo.material.opacity=node.id===6?.16:.105;ring.material.opacity=.58;ring.scale.setScalar(1);});
+  nodeMeshes.forEach(({mesh,halo,ring,node})=>{mesh.scale.setScalar(1);setEmissive(mesh,1.15);halo.material.opacity=halo.userData.baseOpacity;ring.material.opacity=.72;ring.scale.setScalar(1);});
   document.getElementById('node-number').textContent='00';
   document.getElementById('detail-symbol').textContent='✧';
   document.getElementById('detail-kicker').textContent='UMBRAL DEL MAPA';
@@ -137,13 +179,15 @@ function resetSelection(){
   document.getElementById('detail-subtitle').textContent='Las diez esferas aguardan.';
   document.getElementById('detail-description').textContent='Selecciona cualquiera de los nodos luminosos para abrir su ficha simbólica. Puedes girar el mapa y acercarte para recorrer sus conexiones.';
   document.getElementById('detail-position').textContent='—';
+  document.getElementById('detail-symbol').style.color='';document.getElementById('detail-symbol').style.textShadow='';
+  document.getElementById('detail-kicker').style.color='';
 }
 renderer.domElement.addEventListener('pointerup', (event) => {
   const rect = renderer.domElement.getBoundingClientRect();
   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointer,camera);
-  raycaster.params.Points={threshold:.5}; const hits=raycaster.intersectObjects(nodeMeshes.flatMap(o=>[o.mesh,o.halo]));
+  raycaster.params.Points={threshold:.5}; const hits=raycaster.intersectObjects(nodeMeshes.flatMap(o=>[o.mesh,o.halo]), true);
   if(hits.length){const m=hits[0].object; const n=m.userData.node||nodeMeshes.find(o=>o.halo===m)?.node; if(n){selectNode(n); document.querySelector('.details').scrollIntoView({behavior:'smooth',block:'start'});}}
 });
 document.getElementById('reset-view').addEventListener('click',()=>{
@@ -215,7 +259,7 @@ function renderExtra(item){
     .map(p=>`<button class="path-chip" data-path="${p.n}" style="margin:3px;padding:7px 10px;background:transparent;border:1px solid rgba(198,169,107,.4);color:#e5d3a3;border-radius:20px;cursor:pointer">${p.n} · ${p.letter} ${p.name} · ${p.arcana}</button>`).join('');
   box.innerHTML = `<dl>
     <dt>Hebreo</dt><dd>${d.hebrew} · ${d.meaning}</dd>
-    <dt>Astro</dt><dd>${d.astro}</dd><dt>Color</dt><dd>${d.color}</dd>
+    <dt>Astro</dt><dd>${d.astro}</dd><dt>Color</dt><dd><span class="swatch" style="background:${QUEEN[item.id-1].css}"></span>${QUEEN[item.id-1].label} · Escala de la Reina</dd>
     <dt>Arcángel</dt><dd>${d.archangel}</dd><dt>Orden</dt><dd>${d.order}</dd>
     <dt>Experiencia</dt><dd>${d.experience}</dd>
     <dt>Virtud</dt><dd>${d.virtue}</dd><dt>Vicio</dt><dd>${d.vice}</dd></dl>
@@ -259,9 +303,9 @@ function eduCards(gridId, items, label, onPick){
 }
 function showEdu(id, html){ const el=document.getElementById(id); if(el){el.innerHTML=html; el.scrollIntoView({behavior:'smooth',block:'start'});} }
 eduCards('seph-grid', EDU.sephirot,
-  s=>`<span class="edu-num">${s.number}</span><strong>${esc(s.name)}</strong><small>${esc(s.hebrew)} · ${esc(s.translation)}<br>${esc(s.planetSymbol)} ${esc(s.planet)} · ${esc(s.color)}</small>`,
-  s=>showEdu('seph-detail',`<h3>${s.number}. ${esc(s.name)} <span class="hebrew-inline">${esc(s.hebrew)}</span></h3>
-    <p class="edu-sub">${esc(s.translation)} · ${esc(s.planetSymbol)} ${esc(s.planet)} · Color: ${esc(s.color)} · Arcángel: ${esc(s.archangel)}</p>
+  s=>`<span class="edu-num">${s.number}</span> <span class="swatch" style="background:${QUEEN[s.number-1].css}"></span><strong>${esc(s.name)}</strong><small>${esc(s.hebrew)} · ${esc(s.translation)}<br>${esc(s.planetSymbol)} ${esc(s.planet)} · ${esc(s.color)}</small>`,
+  s=>showEdu('seph-detail',`<h3><span class="swatch swatch-lg" style="background:${QUEEN[s.number-1].css}"></span>${s.number}. ${esc(s.name)} <span class="hebrew-inline">${esc(s.hebrew)}</span></h3>
+    <p class="edu-sub">${esc(s.translation)} · ${esc(s.planetSymbol)} ${esc(s.planet)} · Color: ${QUEEN[s.number-1].label} (Escala de la Reina) · Arcángel: ${esc(s.archangel)}</p>
     <p><strong>Palabras clave:</strong> ${esc((s.keywords||[]).join(' · '))}</p>
     <h4>Significado espiritual</h4><p>${esc(s.spiritualMeaning)}</p>
     <h4>Significado psicológico</h4><p>${esc(s.psychologicalMeaning)}</p>
@@ -398,14 +442,16 @@ eduCards('adam-grid', EDU.adam,
   const clickables=[];
   sephPos.forEach((p,i)=>{
     const big=i===5;
-    const mesh=new THREE.Mesh(new THREE.SphereGeometry(big?.24:.19,32,32),
-      new THREE.MeshStandardMaterial({color:0xf0d69b,emissive:0x9a742f,emissiveIntensity:1.7,metalness:.4,roughness:.25}));
-    mesh.position.set(...p); mesh.userData={kind:'seph',index:i}; adam.add(mesh); clickables.push(mesh);
+    const q=QUEEN[i];
+    const mesh=sephSphere(big?.24:.19, i, 1.55);
+    mesh.position.set(...p); mesh.userData={kind:'seph',index:i};
+    mesh.traverse(o=>{ o.userData={kind:'seph',index:i}; });
+    adam.add(mesh); clickables.push(mesh);
     const halo=new THREE.Mesh(new THREE.SphereGeometry(big?.46:.38,24,24),
-      new THREE.MeshBasicMaterial({color:0xe4bd72,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+      new THREE.MeshBasicMaterial({color:q.halo,transparent:true,opacity:.20,blending:THREE.AdditiveBlending,depthWrite:false}));
     halo.position.copy(mesh.position); halo.userData={kind:'seph',index:i,halo:true}; adam.add(halo); clickables.push(halo);
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(big?.38:.31,.009,8,64),
-      new THREE.MeshBasicMaterial({color:0xc6a96b,transparent:true,opacity:.75}));
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(big?.38:.31,.01,8,64),
+      new THREE.MeshBasicMaterial({color:q.ring,transparent:true,opacity:.85}));
     ring.position.copy(mesh.position); ring.rotation.x=Math.PI/2; adam.add(ring);
     mesh.userData.ring=ring; mesh.userData.haloMesh=halo;
   });
@@ -439,12 +485,12 @@ eduCards('adam-grid', EDU.adam,
     const r=ren2.domElement.getBoundingClientRect();
     ptr2.x=((e.clientX-r.left)/r.width)*2-1; ptr2.y=-((e.clientY-r.top)/r.height)*2+1;
     ray2.setFromCamera(ptr2,cam2);
-    const hits=ray2.intersectObjects(clickables);
+    const hits=ray2.intersectObjects(clickables,true);
     if(!hits.length) return;
     const u=hits[0].object.userData;
     if(u.kind==='seph'){
       const s=EDU.sephirot[u.index];
-      if(s) showEdu('adam-detail',`<h3>${s.number}. ${esc(s.name)} <span class="hebrew-inline">${esc(s.hebrew)}</span></h3>
+      if(s) showEdu('adam-detail',`<h3><span class="swatch swatch-lg" style="background:${QUEEN[s.number-1].css}"></span>${s.number}. ${esc(s.name)} <span class="hebrew-inline">${esc(s.hebrew)}</span></h3>
         <p class="edu-sub">${esc(s.translation)} · ${esc(s.planetSymbol)} ${esc(s.planet)} · Arcángel: ${esc(s.archangel)}</p>
         <h4>En el cuerpo</h4><p>${esc(s.bodyCorrespondence)}</p>
         <h4>Significado espiritual</h4><p>${esc(s.spiritualMeaning)}</p>
