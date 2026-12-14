@@ -1,6 +1,6 @@
 // SOPH IA — Analíticas GA4 (listo para activar)
 // Pega aquí el ID de medición G-XXXXXXXXXX de Frater y se activa solo.
-window.SOPH_IA_GA_ID = "";
+window.SOPH_IA_GA_ID = "G-7D67P5F0YR";
 (function(){
   var id = window.SOPH_IA_GA_ID;
   if(!/^G-[A-Z0-9]+$/.test(id)) return;
