@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b12" />
+  <meta name="description" content="Una exploración tridimensional e interactiva del Árbol de la Vida." />
+  <title>Árbol de la Vida — Atlas Cósmico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Atlas Cósmico, inicio">
+      <span class="brand-mark">✧</span>
+      <span><strong>ATLAS CÓSMICO</strong><small>MAPA DEL UNIVERSO INTERIOR</small></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">GEOMETRÍA DE LA CONCIENCIA</p>
+      <h1>Árbol de la<br><em>Vida</em></h1>
+      <p class="intro-copy">Diez emanaciones. Veintidós senderos.<br>Un mapa simbólico para contemplar el universo interior.</p>
+      <div class="rule"></div>
+      <div class="instruction"><span class="mouse-icon">◎</span><span>Arrastra para orbitar<br>Selecciona una esfera para explorar</span></div>
+      <div class="mini-legend">
+        <span><i class="legend-node"></i> Sephiroth</span>
+        <span><i class="legend-line"></i> Senderos</span>
+      </div>
+    </section>
+
+    <section class="universe" aria-label="Mapa tridimensional del Árbol de la Vida">
+      <div class="scene-label"><span>01</span> ÁRBOL DE LA VIDA <b>·</b> VISTA GENERAL</div>
+      <div id="scene"></div>
+      <div class="scene-bottom"><span>DRAG · ORBITAR</span><span>SCROLL · ACERCAR</span><span>CLICK · CONTEMPLAR</span></div>
+      <div class="compass">N<br><span>✧</span></div>
+    </section>
+
+    <aside class="details" aria-live="polite">
+      <div class="detail-index">NODO SELECCIONADO <span id="node-number">00</span></div>
+      <div class="detail-symbol" id="detail-symbol">✧</div>
+      <p class="detail-kicker" id="detail-kicker">UMBRAL DEL MAPA</p>
+      <h2 id="detail-title">Elige una<br>emanación</h2>
+      <p class="detail-subtitle" id="detail-subtitle">Las diez esferas aguardan.</p>
+      <div class="detail-divider"></div>
+      <p class="detail-description" id="detail-description">Selecciona cualquiera de los nodos luminosos para abrir su ficha simbólica. Puedes girar el mapa y acercarte para recorrer sus conexiones.</p>
+      <div class="detail-meta"><span>POSICIÓN</span><strong id="detail-position">—</strong></div>
+      <button id="reset-view" class="reset-button" type="button">↺ <span>Restablecer perspectiva</span></button>
+      <p class="disclaimer">Este mapa es una representación simbólica y educativa; las correspondencias pueden variar según la tradición.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>ATLAS CÓSMICO <b>©</b> 2026</span>
+    <span>UN MAPA PARA LA CONTEMPLACIÓN</span>
+    <span>HECHO PARA EXPLORAR</span>
+  </footer>
+  <div id="loading" class="loading"><span class="loader"></span><span>TRAZANDO EL MAPA</span></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
