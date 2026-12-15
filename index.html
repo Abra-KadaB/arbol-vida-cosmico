@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=27" />
-  <link rel="stylesheet" href="v6.css?v=27" />
-  <link rel="stylesheet" href="accounts.css?v=27" />
-  <link rel="manifest" href="manifest.webmanifest?v=27" />
-  <link rel="icon" href="icon.svg?v=27" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="v6.css?v=28" />
+  <link rel="stylesheet" href="accounts.css?v=28" />
+  <link rel="stylesheet" href="horoscopos.css?v=28" />
+  <link rel="manifest" href="manifest.webmanifest?v=28" />
+  <link rel="icon" href="icon.svg?v=28" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style>
@@ -38,14 +39,14 @@
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="icon.svg?v=27" alt="Logo SOPH IA" />
+      <img class="brand-logo" src="icon.svg?v=28" alt="Logo SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
   </header>
 
     <nav class="appnav" aria-label="Secciones de SOPH IA">
-    <a href="#tiradas">☉ Tiradas · Carta del Día</a><a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#adam">Adam Kadmon</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#cuenta">Mi cuenta</a><a href="#biblioteca">Biblioteca</a>
+    <a href="#tiradas">☉ Tiradas · Carta del Día</a><a href="#horoscopos">♈ Horóscopos</a><a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#adam">Adam Kadmon</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#cuenta">Mi cuenta</a><a href="#biblioteca">Biblioteca</a>
   </nav>
   <section class="edu" id="tiradas" aria-label="Tiradas del Tarot Abrakadab 232">
     <p class="eyebrow">TAROT ABRAKADAB 232 · PRÁCTICA DIARIA</p>
@@ -58,6 +59,14 @@
     </div>
     <div id="tirada-out" class="tirada-grid" aria-live="polite"></div>
     <div id="celtic-out" class="celtic-grid" aria-live="polite"></div>
+  </section>
+  <section class="edu" id="horoscopos" aria-label="Horóscopos diarios de los doce signos">
+    <p class="eyebrow">ASTROLOGÍA · PRÁCTICA DIARIA</p>
+    <h2>Horóscopos diarios</h2>
+    <p class="section-copy" id="horoscopo-fecha">Horóscopo de hoy. Cambia a medianoche.</p>
+    <p class="section-copy">Elige tu signo y lee tu día: lo que juega a tu favor, lo que conviene cuidar, salud, dinero, amor y un consejo. Es una lectura simbólica de estudio y reflexión, sin predicciones absolutas.</p>
+    <div id="horoscopo-grid" class="v6-grid" aria-label="Elige tu signo"></div>
+    <article id="horoscopo-detail" class="edu-detail" aria-live="polite">Elige tu signo.</article>
   </section>
   <main class="layout" id="arbol">
     <section class="intro">
@@ -330,14 +339,15 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=27"></script>
-  <script src="data-menores.js?v=27"></script>
-  <script src="v6.js?v=27"></script>
-  <script src="accounts-config.js?v=27"></script>
-  <script src="accounts.js?v=27"></script>
-  <script type="module" src="script.js?v=27"></script>
-<script src="analytics.js?v=27"></script>
-<script src="intro-data.js?v=27"></script>
+  <script src="data-edu.js?v=28"></script>
+  <script src="data-menores.js?v=28"></script>
+  <script src="v6.js?v=28"></script>
+  <script src="horoscopos.js?v=28"></script>
+  <script src="accounts-config.js?v=28"></script>
+  <script src="accounts.js?v=28"></script>
+  <script type="module" src="script.js?v=28"></script>
+<script src="analytics.js?v=28"></script>
+<script src="intro-data.js?v=28"></script>
 <script>
 (function(){var o=document.getElementById('intro-overlay'),v=document.getElementById('intro-video'),e=document.getElementById('intro-enter'),k=document.getElementById('intro-skip'),snd=document.getElementById('intro-sound');
 if(new URLSearchParams(location.search).has('nointro')){o.remove();return;}
