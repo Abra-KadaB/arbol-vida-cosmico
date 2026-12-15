@@ -93,18 +93,18 @@ function reflectionHTML(chars,total,gadol,kolel){
     reflection='Suma '+total+' en Mispar Hechrachi'+(gadol!==total?' y '+gadol+' en Mispar Gadol':'')+'. Léela como un camino: '+first.sym+' En el centro del recorrido, '+letters[Math.floor(letters.length/2)].name+' aporta: '+letters[Math.floor(letters.length/2)].sym+' Y al cerrar, '+last.sym+' Pregunta de reflexión: ¿qué parte de este recorrido estás viviendo hoy, la apertura, el centro o el sello?';
   }
   const comp=[];
-  if(mothers.length)comp.push(mothers.length+' letra(s) madre ('+mothers.map(x=>x.ch+' '+x.name).join(', ')+'): raíz elemental del mensaje');
-  if(doubles.length)comp.push(doubles.length+' doble(s) ('+doubles.map(x=>x.ch+' '+x.name).join(', ')+'): polaridades y planetas en juego');
-  if(simples.length)comp.push(simples.length+' simple(s) ('+simples.map(x=>x.ch+' '+x.name).join(', ')+'): signos y cualidades concretas');
+  if(mothers.length)comp.push(mothers.length+' letras madres ('+mothers.map(x=>x.ch+' '+x.name).join(', ')+'): raíz elemental del mensaje');
+  if(doubles.length)comp.push(doubles.length+' letras dobles ('+doubles.map(x=>x.ch+' '+x.name).join(', ')+'): polaridades y planetas en juego');
+  if(simples.length)comp.push(simples.length+' letras simples ('+simples.map(x=>x.ch+' '+x.name).join(', ')+'): signos y cualidades concretas');
   return `<article class="gem-reflection" aria-label="Correspondencias, mensaje y reflexión de la palabra">
     <p class="gem-reflection-kicker">✦ CORRESPONDENCIAS · MENSAJE Y REFLEXIÓN</p>
     <h3><span class="heb">${word}</span> = ${total} <small>${title}</small></h3>
     <p><strong>Mensaje:</strong> ${message}</p>
     <p><strong>Reflexión especial:</strong> ${reflection}</p>
-    <p><strong>Correspondencias de la suma:</strong> total estándar ${total}${gadol!==total?`, Gadol ${gadol}`:''}, Kolel ${kolel} (la palabra como unidad viva), raíz digital secundaria ${digital(total)}.${resonance?` Resonancia conocida del valor ${total}: <strong>${resonance}</strong>. Igual valor no significa identidad automática: es una invitación a contemplar el puente simbólico.`:' Sin resonancia clásica registrada para este total en la tabla breve de SOPH IA; el mensaje nace entonces de sus letras y de su recorrido.'}</p>
+    <p><strong>Correspondencias de la suma:</strong> total estándar ${total}${gadol!==total?`, Gadol ${gadol}`:''}, Kolel ${kolel} (la palabra como unidad viva), raíz digital secundaria ${digital(total)}.${resonance?` Resonancia conocida del valor ${total}: <strong>${resonance}</strong>. Igual valor no significa identidad automática: es una invitación a contemplar el puente simbólico.`:' No hay una resonancia clásica registrada para este total en la tabla breve de SOPH IA; el mensaje nace, entonces, de sus letras y de su recorrido.'}</p>
     <p><strong>Composición:</strong> ${comp.join('; ')}.</p>
     ${pathList?`<p><strong>Senderos que toca:</strong> ${pathList}.</p>`:''}
-    <p class="gem-note">Cada palabra guarda un mensaje según sus letras y su suma; úsalo como estudio y reflexión, no como sentencia cerrada sobre tu vida.</p>
+    <p class="gem-note">Cada palabra guarda un mensaje según sus letras y su suma; recíbelo como materia de estudio y reflexión, no como sentencia cerrada sobre tu vida.</p>
   </article>`;
 }
 
@@ -122,13 +122,13 @@ function transliterate(raw){
     while(i<w.length){
       const two=w.slice(i,i+2), c=w[i], next=w[i+1]||'';
       if(two==='sh'){push('sh','ש','sh = Shin');i+=2;continue;}
-      if(two==='ch'){push('ch','צ','ch española se aproxima con Tzaddi; el hebreo no tiene ese fonema exacto');i+=2;continue;}
+      if(two==='ch'){push('ch','צ','ch castellana se aproxima con Tzaddi; el hebreo no tiene ese fonema exacto');i+=2;continue;}
       if(two==='tz'||two==='ts'){push(two,'צ','tz/ts = Tzaddi');i+=2;continue;}
       if(two==='qu'){push('qu','כ','qu = Kaf');i+=2;continue;}
       if(two==='gu'&&'ei'.includes(w[i+2]||'')){push('gu','ג','gu ante e/i = Gimel, u muda');i+=2;continue;}
       if(two==='ll'){push('ll','י','ll = Yod');i+=2;continue;}
       if(two==='rr'){push('rr','ר','rr = Resh');i+=2;continue;}
-      if(c==='h'){trace.push('h → (omitida, muda en español)');i++;continue;}
+      if(c==='h'){trace.push('h → (omitida, muda en castellano)');i++;continue;}
       if('aeiou'.includes(c)){
         if(c==='a') push('a', i===w.length-1?'ה':'א', i===w.length-1?'a final = He':'a = Aleph (mater lectionis)');
         else if(c==='e'){ if(i===w.length-1)push('e','ה','e final = He'); else trace.push('e → (vocal breve interna, sin letra)'); }
@@ -174,9 +174,9 @@ function calc(){
   let chars=clean(input.value); let latinHTML='';
   if(!chars.length && /[A-Za-z\u00c0-\u00ff]/.test(input.value)){
     const tr=transliterate(input.value); chars=clean(tr.hebrew);
-    if(chars.length) latinHTML=`<article class="gem-reflection"><p class="gem-reflection-kicker">✦ DEL LATINO AL HEBREO</p><h3>${input.value.trim()} → <span class="heb">${tr.hebrew}</span></h3><p>Transliteración fonética consonántica (no traducción): se escriben las consonantes y las vocales largas como <em>matres lectionis</em> —a=א, i=י, o/u=ו, vocal final=ה—; la e breve interna y la h muda no llevan letra. Es una escritura posible del nombre en hebreo, no la única: otra ortografía daría otro valor, y eso se declara en vez de ocultarse.</p><p><strong>Reglas aplicadas:</strong> ${tr.trace.join(' · ')}</p></article>`;
+    if(chars.length) latinHTML=`<article class="gem-reflection"><p class="gem-reflection-kicker">✦ DEL CASTELLANO AL HEBREO</p><h3>${input.value.trim()} → <span class="heb">${tr.hebrew}</span></h3><p>Transliteración fonética consonántica (no traducción): se escriben las consonantes y las vocales largas como <em>matres lectionis</em> —a=א, i=י, o/u=ו, vocal final=ה—; la e breve interna y la h muda no llevan letra. Es una escritura posible del nombre en hebreo, no la única: otra ortografía daría otro valor, y eso se declara en vez de ocultarse.</p><p><strong>Reglas aplicadas:</strong> ${tr.trace.join(' · ')}</p></article>`;
   }
-  if(!chars.length){out.innerHTML='<p class="gem-note">Escribe tu nombre en abecedario latino (ej. Amor) o una palabra en hebreo, o toca las letras del teclado.</p>';return;}
+  if(!chars.length){out.innerHTML='<p class="gem-note">Escribe tu nombre en castellano —por ejemplo, Amor— o una palabra en hebreo; también puedes tocar las letras del teclado.</p>';return;}
   const hechrachi=stdValue(chars);
   const gadol=chars.reduce((a,c)=>a+(byChar[c].gadol||byChar[c].val),0);
   const katan=chars.reduce((a,c)=>a+katanVal(byChar[c].val),0);
@@ -197,7 +197,7 @@ function calc(){
   </div>
   ${latinHTML}${reflectionHTML(chars,hechrachi,gadol,kolel)}${shemHTML(chars,hechrachi)}
   <table class="gem-table"><thead><tr><th>Letra</th><th>Nombre y significado</th><th>Valor</th><th>Correspondencia y simbolismo</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="gem-note"><strong>Precisión:</strong> esto no es numerología clásica ni reducción pitagórica de nombres latinos. La Gematría Hebraica suma las consonantes hebreas con sus valores tradicionales; dos palabras con igual valor se estudian como resonancia simbólica, no como identidad automática. La raíz digital se muestra solo como dato secundario (Mispar Katan Mispari), nunca sustituye al total.</p>`;
+  <p class="gem-note"><strong>Precisión:</strong> esto no es numerología clásica ni reducción pitagórica de nombres escritos en castellano. La Gematría Hebraica suma las consonantes hebreas con sus valores tradicionales; dos palabras con igual valor se estudian como resonancia simbólica, no como identidad automática. La raíz digital se muestra solo como dato secundario (Mispar Katan Mispari), nunca sustituye al total.</p>`;
 }
 function init(){
   const kb=$('gem-keyboard'), input=$('gem-input'); if(!kb||!input)return;

@@ -224,7 +224,7 @@
         if (!active && profile?.role !== 'admin') {
           const msg = $('donate-msg');
           if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-          status('Tu acceso semanal aún no está activo. Tras verificar tu donativo por correo, Frater lo activa por 7 días.', true);
+          status('Tu acceso semanal aún no está activo. Tras verificar tu donativo por correo, Frater lo activará durante siete días.', true);
           return;
         }
         button.disabled = true;

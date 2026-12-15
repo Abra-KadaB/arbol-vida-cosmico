@@ -38,7 +38,7 @@ function renderMenores(palo){
     const c=MENORES.find(x=>x.id===+b.dataset.id);
     const d=$('menores-detail');
     d.innerHTML=`<h3>${esc(c.nombre)}</h3>
-    <p class="edu-sub">${esc(PALOS[c.palo])} · Elemento ${esc(c.elemento)} · Sephirah: ${esc(c.sephirah)} · Decanato: ${esc(c.decanato)} · Astro: ${esc(c.correspondenciaAstrológica)}</p>
+    <p class="edu-sub">${esc(PALOS[c.palo])} · Elemento ${esc(c.elemento)} · Sephirah: ${esc(c.sephirah)} · Decanato: ${esc(c.decanato)} · Correspondencia astrológica: ${esc(c.correspondenciaAstrológica)}</p>
     <h4>Significado simbólico</h4><p>${esc(c.significadoSimbólico)}</p>
     <h4>Interpretación espiritual</h4><p>${esc(c.interpretaciónEspiritual)}</p>
     <h4>Interpretación psicológica</h4><p>${esc(c.interpretaciónPsicológica)}</p>
@@ -131,7 +131,7 @@ renderMoon();
 renderHours(19.4326,-99.1332,'Ciudad de México (predeterminada)');
 const btnGeo=$('btn-geo');
 if(btnGeo)btnGeo.addEventListener('click',()=>{
-  if(!navigator.geolocation){btnGeo.textContent='Tu dispositivo no da ubicación';return;}
+  if(!navigator.geolocation){btnGeo.textContent='Tu dispositivo no comparte la ubicación';return;}
   btnGeo.textContent='Buscando ubicación…';
   navigator.geolocation.getCurrentPosition(p=>{
     renderHours(p.coords.latitude,p.coords.longitude,'tu ubicación');
@@ -244,7 +244,7 @@ if(bStop)bStop.addEventListener('click',stopBreath);
 function renderDiary(){
   const el=$('diary-list'); if(!el)return;
   const entries=store.get('atlas-diario',[]);
-  el.innerHTML=entries.length?entries.map((e,i)=>`<div class="diary-entry"><button data-del="${i}" aria-label="Borrar entrada">✕</button><small>${esc(e.fecha)}</small>${esc(e.texto)}</div>`).join(''):'<p class="section-copy">Tu diario vive solo en este teléfono. Escribe tu primera entrada.</p>';
+  el.innerHTML=entries.length?entries.map((e,i)=>`<div class="diary-entry"><button data-del="${i}" aria-label="Borrar entrada">✕</button><small>${esc(e.fecha)}</small>${esc(e.texto)}</div>`).join(''):'<p class="section-copy">Tu diario se guarda solo en este dispositivo. Escribe tu primera entrada.</p>';
   el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
     const arr=store.get('atlas-diario',[]); arr.splice(+b.dataset.del,1); store.set('atlas-diario',arr); renderDiary();
   }));

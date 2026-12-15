@@ -115,16 +115,16 @@ function init(){
     detail.innerHTML=
       '<div class="horo-head"><span class="horo-big" aria-hidden="true">'+s.g+'</span><div><h3>'+esc(s.n)+' · hoy</h3>'+
       '<p class="horo-meta">'+esc(s.d)+' · '+esc(s.e)+' '+esc(s.m.toLowerCase())+' · regido por '+esc(s.r)+' · Homo Signorum: '+esc(s.b)+'</p>'+
-      '<p>Tema de reflexión del día: <strong>'+esc(r.focus)+'</strong>. Lectura simbólica para estudiarte, no una sentencia: observa qué resuena y qué no.</p></div></div>'+
+      '<p>Tema de reflexión del día: <strong>'+esc(r.focus)+'</strong>. Es una lectura simbólica para conocerte mejor, no una sentencia: observa qué resuena contigo y qué no.</p></div></div>'+
       '<div class="horo-cols">'+
-      '<div class="horo-box pros"><h4>✦ A favor · pros</h4><ul><li>'+esc(r.pros[0])+'</li><li>'+esc(r.pros[1])+'</li></ul></div>'+
-      '<div class="horo-box contras"><h4>☽ A cuidar · contras</h4><ul><li>'+esc(r.contras[0])+'</li><li>'+esc(r.contras[1])+'</li></ul></div>'+
+      '<div class="horo-box pros"><h4>✦ A favor</h4><ul><li>'+esc(r.pros[0])+'</li><li>'+esc(r.pros[1])+'</li></ul></div>'+
+      '<div class="horo-box contras"><h4>☽ A cuidar</h4><ul><li>'+esc(r.contras[0])+'</li><li>'+esc(r.contras[1])+'</li></ul></div>'+
       '<div class="horo-box"><h4>♡ Salud</h4><p>'+esc(r.salud)+'</p></div>'+
       '<div class="horo-box"><h4>◉ Dinero</h4><p>'+esc(r.dinero)+'</p></div>'+
       '<div class="horo-box"><h4>♥ Amor</h4><p>'+esc(r.amor)+'</p></div>'+
       '<div class="horo-box consejo"><h4>✧ Consejo del día</h4><p>'+esc(r.consejo)+'</p></div>'+
       '</div>'+
-      '<p class="horo-note">Horóscopo diario de estudio y reflexión de SOPH IA. No sustituye consejo médico, financiero ni terapéutico, y ninguna lectura decide por ti.</p>';
+      '<p class="horo-note">Horóscopo diario de estudio y reflexión de SOPH IA. No sustituye consejo médico, financiero ni terapéutico, y ninguna lectura puede decidir por ti.</p>';
   }
   grid.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-sign]');if(!b)return;show(+b.dataset.sign);

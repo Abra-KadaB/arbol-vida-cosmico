@@ -341,7 +341,7 @@ eduCards('adam-grid', EDU.adam,
     showEdu('tarot-detail',`<div class="tarot-detail-flex">
       <img src="${TAROT_IMG[c.numero]}" alt="Arcano ${esc(c.nombre)}">
       <div><h3>${c.numero} · ${esc(c.nombre)} <span class="hebrew-inline">${esc(c.letraHebraica)}</span></h3>
-      <p class="edu-sub">${esc(c.senderoÁrbol)} · Letra: ${esc(c.correspondenciaHebraica)} · Astro: ${esc(c.correspondenciaAstrológica)} · Planeta: ${esc(c.planeta)} · Elemento: ${esc(c.elemento)}</p>
+      <p class="edu-sub">${esc(c.senderoÁrbol)} · Letra: ${esc(c.correspondenciaHebraica)} · Correspondencia astrológica: ${esc(c.correspondenciaAstrológica)} · Planeta: ${esc(c.planeta)} · Elemento: ${esc(c.elemento)}</p>
       <p><strong>Relación con las Sephiroth:</strong> ${esc(c.relaciónSephirot)} · <strong>Anatomía:</strong> ${esc(c.anatomía)}</p>
       <h4>Significado simbólico</h4><p>${esc(c.significadoSimbólico)}</p>
       <h4>Interpretación espiritual</h4><p>${esc(c.interpretaciónEspiritual)}</p>
