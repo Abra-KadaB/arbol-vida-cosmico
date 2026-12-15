@@ -1,0 +1,3 @@
+Contact: mailto:misteriosmaat@gmail.com
+Preferred-Languages: es
+Canonical: https://abra-kadab.github.io/arbol-vida-cosmico/.well-known/security.txt

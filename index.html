@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vnXqA6cVjZVO5hNromGRg9sH8MtuXzrL4muHwBurjF0=' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://d2xsxph8kpxj0f.cloudfront.net https://www.google-analytics.com; media-src 'self' data: blob:; connect-src 'self' https://ciruxhxezfejmpmbwmfs.supabase.co wss://ciruxhxezfejmpmbwmfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self), payment=(), usb=()" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080b12" />
   <meta name="description" content="SOPH IA: exploración tridimensional e interactiva del Árbol de la Vida, Tarot Abrakadab 232 y Adam Kadmon." />
@@ -9,13 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=33" />
-  <link rel="stylesheet" href="v6.css?v=33" />
-  <link rel="stylesheet" href="accounts.css?v=33" />
-  <link rel="stylesheet" href="horoscopos.css?v=33" />
-  <link rel="stylesheet" href="gematria.css?v=33" />
-  <link rel="manifest" href="manifest.webmanifest?v=33" />
-  <link rel="icon" href="icon.svg?v=33" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=34" />
+  <link rel="stylesheet" href="v6.css?v=34" />
+  <link rel="stylesheet" href="accounts.css?v=34" />
+  <link rel="stylesheet" href="horoscopos.css?v=34" />
+  <link rel="stylesheet" href="gematria.css?v=34" />
+  <link rel="manifest" href="manifest.webmanifest?v=34" />
+  <link rel="icon" href="icon.svg?v=34" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style>
@@ -40,7 +44,7 @@
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="icon.svg?v=33" alt="Logo SOPH IA" />
+      <img class="brand-logo" src="icon.svg?v=34" alt="Logo SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
@@ -232,7 +236,7 @@
       <button id="btn-breath-stop" class="v6-btn" type="button">Detener</button>
     </p>
     <h3 style="font:500 22px Cinzel,serif;color:#e5d3a3">Diario de práctica</h3>
-    <textarea id="diary-text" class="v6-textarea" placeholder="¿Qué observaste hoy en tu práctica?"></textarea>
+    <textarea id="diary-text" maxlength="2000" class="v6-textarea" placeholder="¿Qué observaste hoy en tu práctica?"></textarea>
     <button id="btn-diary-save" class="v6-btn" type="button">Guardar entrada</button>
     <div id="diary-list"></div>
   </section>
@@ -241,7 +245,7 @@
     <h2>Gematría Hebraica</h2>
     <p class="section-copy">Escribe tu nombre en castellano y SOPH IA lo transcribirá a letras hebreas con reglas claras; también puedes escribir directamente en hebreo. Es una calculadora auténtica, fundada en las consonantes hebreas y sin numerología clásica: valores tradicionales 1–400, formas finales, Mispar Gadol, Mispar Katan, Mispar Siduri, Atbash, Albam y Kolel, con significado, correspondencia y simbolismo de cada letra.</p>
     <label for="gem-input">Tu nombre en castellano o una palabra en hebreo</label>
-    <input id="gem-input" class="gem-input" type="text" dir="auto" value="Amor" autocomplete="off" placeholder="Amor · María · שלום">
+    <input id="gem-input" maxlength="80" class="gem-input" type="text" dir="auto" value="Amor" autocomplete="off" placeholder="Amor · María · שלום">
     <div id="gem-keyboard" class="gem-keyboard" aria-label="Teclado hebreo"></div>
     <div class="gem-actions"><button id="gem-back" class="v6-btn" type="button">⌫ Borrar letra</button><button id="gem-clear" class="v6-btn" type="button">Limpiar</button></div>
     <div class="gem-examples" aria-label="Ejemplos">
@@ -275,9 +279,9 @@
         <button id="btn-google-login" class="v6-btn" type="button">Entrar con Google</button>
         <form id="account-email-form">
           <label for="account-email">Correo</label>
-          <input id="account-email" type="email" autocomplete="email" required>
+          <input id="account-email" maxlength="254" type="email" autocomplete="email" required>
           <label for="account-password">Contraseña</label>
-          <input id="account-password" type="password" autocomplete="current-password" minlength="8" required>
+          <input id="account-password" maxlength="128" type="password" autocomplete="current-password" minlength="8" required>
           <div class="account-actions">
             <button class="v6-btn" type="submit" data-mode="login">Entrar</button>
             <button class="v6-btn" type="submit" data-mode="signup">Crear cuenta</button>
@@ -315,7 +319,7 @@
       <p>Usuarios, actividad y descargas. Tras verificar por correo un donativo de GoFundMe, activa aquí la semana de biblioteca para el correo de la cuenta.</p>
       <form id="admin-grant-form">
         <label for="admin-grant-email">Correo del usuario</label>
-        <input id="admin-grant-email" type="email" required>
+        <input id="admin-grant-email" maxlength="254" type="email" required>
         <label for="admin-grant-note">Nota de verificación</label>
         <input id="admin-grant-note" type="text" maxlength="160" placeholder="Donativo GoFundMe verificado por correo">
         <div class="account-actions">
@@ -335,7 +339,7 @@
     <h2>Apoya SOPH IA y abre la biblioteca</h2>
     <p class="section-copy">SOPH IA es de uso libre, sin cuota fija. Si te sirve, puedes apoyar con un donativo voluntario por GoFundMe: al verificarse tu donativo por correo, se activa tu acceso a las descargas en PDF de la biblioteca durante una semana; transcurrida esa semana, el acceso se cierra y puedes volver a donar para abrirlo de nuevo. La activación es manual: tras tu donativo, Frater lo confirma por correo y se activa tu acceso semanal.</p>
     <p>
-      <a id="btn-donate" class="v6-btn" href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">💛 Donar por GoFundMe</a>
+      <a id="btn-donate" class="v6-btn" href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">💛 Donar por GoFundMe</a>
       <button id="btn-install" class="v6-btn" type="button" style="display:none">📲 Instalar la app</button>
     </p>
     <div id="donate-msg" class="donate-msg" role="status">Gracias por tu donativo. En un máximo de dos horas tendrás acceso a los archivos en PDF.</div>
@@ -358,6 +362,12 @@
     </div>
     <p class="section-copy">Instala SOPH IA en tu Android desde el menú del navegador («Instalar app» o «Añadir a pantalla de inicio») para abrirla como aplicación, con el logotipo de SOPH IA y con acceso sin conexión a lo ya visitado.</p>
   </section>
+  <section class="edu security-notice" aria-label="Aviso de seguridad y uso autorizado">
+    <p class="eyebrow">🔒 SITIO PROTEGIDO · USO AUTORIZADO</p>
+    <h2>Este sitio está protegido, así como sus datos</h2>
+    <p class="section-copy">SOPH IA cuenta con medidas de seguridad para proteger la aplicación y la información de sus usuarios: conexión cifrada, política de seguridad de contenido, entradas sanitizadas, sin llaves secretas en el navegador y acceso a los datos personales restringido por cuenta. Tu diario y tu avance son tuyos: no se venden ni se comparten con terceros.</p>
+    <p class="section-copy">El acceso está autorizado únicamente para el uso personal, de estudio y contemplación de la aplicación. Queda prohibido intentar vulnerar, alterar, extraer datos, suplantar cuentas o interferir con el funcionamiento de este sitio. Todo intento de acceso no autorizado podrá ser registrado y bloqueado.</p>
+  </section>
   <footer class="footer">
     <span>SOPH IA · KABBALAH <b>©</b> 2026 · Frater Abrakadab</span>
     <span>UN MAPA PARA LA CONTEMPLACIÓN</span>
@@ -367,32 +377,17 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=33"></script>
-  <script src="data-menores.js?v=33"></script>
-  <script src="v6.js?v=33"></script>
-  <script src="horoscopos.js?v=33"></script>
-  <script src="gematria.js?v=33"></script>
-  <script src="accounts-config.js?v=33"></script>
-  <script src="accounts.js?v=33"></script>
-  <script type="module" src="script.js?v=33"></script>
-<script src="analytics.js?v=33"></script>
-<script src="intro-data.js?v=33"></script>
-<script>
-(function(){var o=document.getElementById('intro-overlay'),v=document.getElementById('intro-video'),e=document.getElementById('intro-enter'),k=document.getElementById('intro-skip'),snd=document.getElementById('intro-sound');
-if(new URLSearchParams(location.search).has('nointro')){o.remove();return;}
-document.body.style.overflow='hidden';
-function showEnter(){e.classList.add('show');k.style.display='none';snd.style.display='none';}
-function enter(){try{v.pause();}catch(_){} o.classList.add('gone');document.body.style.overflow='';setTimeout(function(){o.remove();var t=document.getElementById('tiradas');if(t)t.scrollIntoView();},650);}
-v.src=window.SOPH_INTRO_SRC||'intro.mp4';
-v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(showEnter);});
-function soundOn(){v.muted=false;v.volume=1;snd.style.display='none';var q=v.play();if(q&&q.catch)q.catch(function(){});}
-snd.addEventListener('click',function(ev){ev.stopPropagation();soundOn();});
-v.addEventListener('ended',showEnter);
-v.addEventListener('error',showEnter);
-v.addEventListener('click',function(){if(v.muted){soundOn();return;} try{v.currentTime=Math.max(0,v.duration-0.05);}catch(_){} v.pause();showEnter();});
-setTimeout(showEnter,17000);
-k.addEventListener('click',enter);
-e.addEventListener('click',enter);})();
-</script>
+  <script src="data-edu.js?v=34"></script>
+  <script src="data-menores.js?v=34"></script>
+  <script src="v6.js?v=34"></script>
+  <script src="horoscopos.js?v=34"></script>
+  <script src="gematria.js?v=34"></script>
+  <script src="accounts-config.js?v=34"></script>
+  <script src="accounts.js?v=34"></script>
+  <script type="module" src="script.js?v=34"></script>
+<script src="security.js?v=34"></script>
+<script src="analytics.js?v=34"></script>
+<script src="intro-data.js?v=34"></script>
+<script src="intro.js?v=34"></script>
 </body>
 </html>
