@@ -1,4 +1,4 @@
-/* SOPH IA v45 · Instalar app (Android/Windows: beforeinstallprompt; iOS: Safari) */
+/* SOPH IA v46 · Instalar app (Android/Windows: beforeinstallprompt; iOS: Safari) */
 (function(){
   var block=document.getElementById('install-app');
   var btn=document.getElementById('btn-install-app');
@@ -7,9 +7,15 @@
   var deferred=null;
   var ua=navigator.userAgent||'';
   var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(standalone){block.style.display='none';return;}
-  block.style.display='block';
+  // v46: el botón permanece siempre visible, también en modo standalone.
+  block.removeAttribute('hidden');
+  block.style.setProperty('display','block','important');
+  block.style.setProperty('visibility','visible','important');
+  block.style.setProperty('opacity','1','important');
+  btn.removeAttribute('hidden');
+  btn.style.setProperty('display','inline-block','important');
+  btn.style.setProperty('visibility','visible','important');
+  btn.style.setProperty('opacity','1','important');
   function showHelp(html){help.innerHTML=html;help.hidden=false;}
   if(isIOS){
     showHelp('En iPhone o iPad: abre SOPH IA en <strong>Safari</strong>, toca <strong>Compartir</strong> <span aria-hidden="true">⬆</span> y elige <strong>«Añadir a pantalla de inicio»</strong>.');
@@ -20,14 +26,15 @@
     if(!isIOS)help.hidden=true;
   });
   window.addEventListener('appinstalled',function(){
-    deferred=null;block.style.display='none';
+    deferred=null;
+    showHelp('SOPH IA ya está instalada en tu dispositivo. El botón permanece visible por si necesitas volver a añadirla.');
   });
   btn.addEventListener('click',function(){
     if(deferred){
       var p=deferred;deferred=null;
       p.prompt();
       if(p.userChoice)p.userChoice.then(function(choice){
-        if(choice&&choice.outcome==='accepted'){block.style.display='none';}
+        if(choice&&choice.outcome==='accepted'){showHelp('SOPH IA ya está instalada en tu dispositivo. El botón permanece visible por si necesitas volver a añadirla.');}
         else{showHelp('Cuando quieras, toca de nuevo <strong>Instalar app</strong> para añadir SOPH IA a tu dispositivo.');}
       }).catch(function(){});
       return;

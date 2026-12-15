@@ -2,7 +2,7 @@
 <html lang="es" style="background:#000">
 <head>
   <meta charset="UTF-8" />
-  <link rel="preload" as="script" href="intro-data.js?v=45" fetchpriority="high" />
+  <link rel="preload" as="script" href="intro-data.js?v=46" fetchpriority="high" />
 <style>
 #intro-overlay{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
 #intro-overlay.gone{opacity:0;pointer-events:none}
@@ -26,18 +26,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=45" />
-  <link rel="stylesheet" href="v6.css?v=45" />
-  <link rel="stylesheet" href="accounts.css?v=45" />
-  <link rel="stylesheet" href="horoscopos.css?v=45" />
-  <link rel="stylesheet" href="gematria.css?v=45" />
-  <link rel="stylesheet" href="tabs.css?v=45" />
-  <link rel="stylesheet" href="responsive.css?v=45" />
-  <link rel="stylesheet" href="biblioteca.css?v=45" />
-  <link rel="manifest" href="manifest.webmanifest?v=45" />
-  <link rel="icon" href="logo-soph-ia.svg?v=45" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="logo-soph-ia.svg?v=45" />
-  <meta property="og:image" content="logo-soph-ia.svg?v=45" />
+  <link rel="stylesheet" href="style.css?v=46" />
+  <link rel="stylesheet" href="v6.css?v=46" />
+  <link rel="stylesheet" href="accounts.css?v=46" />
+  <link rel="stylesheet" href="horoscopos.css?v=46" />
+  <link rel="stylesheet" href="gematria.css?v=46" />
+  <link rel="stylesheet" href="tabs.css?v=46" />
+  <link rel="stylesheet" href="responsive.css?v=46" />
+  <link rel="stylesheet" href="biblioteca.css?v=46" />
+  <link rel="manifest" href="manifest.webmanifest?v=46" />
+  <link rel="icon" href="logo-soph-ia.svg?v=46" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="logo-soph-ia.svg?v=46" />
+  <meta property="og:image" content="logo-soph-ia.svg?v=46" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style id="biblioteca-v42">
@@ -51,11 +51,12 @@
 @media(max-width:900px){#biblioteca .lock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#biblioteca .book-cover{width:min(100%,240px)}}
 @media(max-width:640px){#biblioteca .lock-grid{grid-template-columns:minmax(0,1fr);gap:16px}#biblioteca .lock-card{padding:20px 16px}#biblioteca .book-cover{width:min(74vw,300px)}}
 </style>
-<style id="install-v45">
-#install-app{display:block;margin:22px auto 6px;text-align:center}
-#btn-install-app{background:linear-gradient(180deg,rgba(240,205,110,.96),rgba(199,154,46,.96));color:#241239;border:1px solid rgba(255,236,170,.8);border-radius:999px;padding:13px 34px;font:600 16px Cinzel,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 20px rgba(212,175,55,.4)}
-#btn-install-app:hover{filter:brightness(1.06)}
-#install-help{max-width:560px;margin:12px auto 0;color:#e9d9a8;font:400 15px 'DM Sans',sans-serif;line-height:1.55}
+<style id="install-v46">
+#install-app{display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:0!important;z-index:50!important;margin:0 auto 20px!important;padding:14px 10px!important;text-align:center!important;background:linear-gradient(180deg,rgba(8,11,24,.97),rgba(8,11,24,.90))!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:18px!important;box-shadow:0 12px 34px rgba(0,0,0,.45)!important}
+#btn-install-app{display:inline-block!important;visibility:visible!important;opacity:1!important;width:min(92vw,440px)!important;min-height:62px!important;background:linear-gradient(180deg,#ffe89a,#e7bd4d 55%,#c9972f)!important;color:#241239!important;border:2px solid #fff0b3!important;border-radius:999px!important;padding:17px 28px!important;font:700 20px Cinzel,serif!important;letter-spacing:.06em!important;cursor:pointer!important;box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 28px rgba(240,205,110,.65)!important}
+#btn-install-app:hover,#btn-install-app:focus-visible{filter:brightness(1.07);outline:3px solid rgba(255,240,179,.85);outline-offset:3px}
+#install-help{max-width:560px;margin:12px auto 0;color:#f3e3ae;font:400 15px 'DM Sans',sans-serif;line-height:1.55}
+#install-help[hidden]{display:none!important}
 </style>
 </head>
 <body style="background:#000">
@@ -65,13 +66,13 @@
   <button id="intro-skip" type="button">Saltar ›</button>
   <button id="intro-enter" type="button">ENTRAR</button>
 </div>
-<script src="intro-data.js?v=45"></script>
-<script src="intro.js?v=45"></script>
+<script src="intro-data.js?v=46"></script>
+<script src="intro.js?v=46"></script>
   <div class="ambient ambient-a"></div>
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="logo-soph-ia.svg?v=45" alt="Logo original SOPH IA" />
+      <img class="brand-logo" src="logo-soph-ia.svg?v=46" alt="Logo original SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN EDUCATIVA <i>·</i> 01 / 10</div>
@@ -81,6 +82,10 @@
     <a href="#tiradas">☉ Tiradas · Carta del Día</a><a href="#adam">Adam Kadmon</a><a href="#horoscopos">♈ Horóscopos</a><a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#gematria">Gematría Hebraica</a><a href="#cuenta">Mi cuenta</a><a href="#biblioteca">Biblioteca</a>
   </nav>
   <section class="edu" id="tiradas" aria-label="Tiradas del Tarot Abrakadab 232">
+    <div id="install-app" style="display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:0!important;z-index:50!important;margin:0 auto 20px!important;padding:14px 10px!important;text-align:center!important;background:linear-gradient(180deg,rgba(8,11,24,.97),rgba(8,11,24,.90))!important;border:1px solid rgba(212,175,55,.55)!important;border-radius:18px!important;box-shadow:0 12px 34px rgba(0,0,0,.45)!important">
+      <button id="btn-install-app" type="button" style="display:inline-block!important;visibility:visible!important;opacity:1!important;width:min(92vw,440px)!important;min-height:62px!important;background:linear-gradient(180deg,#ffe89a,#e7bd4d 55%,#c9972f)!important;color:#241239!important;border:2px solid #fff0b3!important;border-radius:999px!important;padding:17px 28px!important;font:700 20px Cinzel,serif!important;letter-spacing:.06em!important;cursor:pointer!important;box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 28px rgba(240,205,110,.65)!important">📲 Instalar app</button>
+      <p id="install-help" hidden style="max-width:560px;margin:12px auto 0;color:#f3e3ae;font:400 15px 'DM Sans',sans-serif;line-height:1.55"></p>
+    </div>
     <p class="eyebrow">TAROT ABRAKADAB 232 · PRÁCTICA DIARIA</p>
     <h2>Tiradas</h2>
     <p class="section-copy">Cada Arcano Mayor es un símbolo para contemplar la jornada. La carta del día ofrece un tema de reflexión que acompaña hasta la medianoche; la tirada de tres lee la raíz, el presente y el consejo, y la Cruz Celta despliega la situación en diez posiciones.</p>
@@ -90,10 +95,6 @@
       <button id="btn-celtic" type="button">✚ Cruz Celta · 10 cartas</button>
     </div>
     <div id="tirada-out" class="tirada-grid" aria-live="polite"></div>
-    <div id="install-app">
-      <button id="btn-install-app" type="button">📲 Instalar app</button>
-      <p id="install-help" hidden></p>
-    </div>
     <div id="celtic-out" class="celtic-grid" aria-live="polite"></div>
   </section>
   <main class="layout" id="arbol">
@@ -410,17 +411,17 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=45"></script>
-  <script src="data-menores.js?v=45"></script>
-  <script src="v6.js?v=45"></script>
-  <script src="horoscopos.js?v=45"></script>
-  <script src="gematria.js?v=45"></script>
-  <script src="accounts-config.js?v=45"></script>
-  <script src="accounts.js?v=45"></script>
-  <script type="module" src="script.js?v=45"></script>
-<script src="security.js?v=45"></script>
-<script src="analytics.js?v=45"></script>
-<script src="tabs.js?v=45"></script>
-<script src="install.js?v=45"></script>
+  <script src="data-edu.js?v=46"></script>
+  <script src="data-menores.js?v=46"></script>
+  <script src="v6.js?v=46"></script>
+  <script src="horoscopos.js?v=46"></script>
+  <script src="gematria.js?v=46"></script>
+  <script src="accounts-config.js?v=46"></script>
+  <script src="accounts.js?v=46"></script>
+  <script type="module" src="script.js?v=46"></script>
+<script src="security.js?v=46"></script>
+<script src="analytics.js?v=46"></script>
+<script src="tabs.js?v=46"></script>
+<script src="install.js?v=46"></script>
 </body>
 </html>
