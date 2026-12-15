@@ -108,10 +108,75 @@ function reflectionHTML(chars,total,gadol,kolel){
   </article>`;
 }
 
+
+// --- Latino -> hebreo + 72 Nombres (Shem HaMephorash) ---
+const SHEM=[['והו','Vehuiah'],['ילי','Yeliel'],['סיט','Sitael'],['עלמ','Elemiah'],['מהש','Mahasiah'],['ללה','Lelahel'],['אכא','Achaiah'],['כהת','Cahetel'],['הזי','Haziel'],['אלד','Aladiah'],['לאו','Lauviah'],['ההע','Hahaiah'],['יזל','Yezalel'],['מבה','Mebahel'],['הרי','Hariel'],['הקמ','Hakamiah'],['לאו','Lauviah'],['כלי','Caliel'],['לוו','Leuviah'],['פהל','Pahaliah'],['נלכ','Nelchael'],['ייי','Yeiayel'],['מלה','Melahel'],['חהו','Chahuiah'],['נתה','Nithhaiah'],['האא','Haaiah'],['ירת','Yerathel'],['שאה','Seheiah'],['ריי','Reiyel'],['אומ','Omael'],['לכב','Lecabel'],['ושר','Vasariah'],['יחו','Yehuiah'],['להח','Lehahiah'],['כוק','Chavakiah'],['מנד','Menadel'],['אני','Aniel'],['חעמ','Chaamiah'],['רהע','Rehael'],['ייז','Yeiazel'],['ההה','Hahahel'],['מיכ','Mikael'],['וול','Veuliah'],['ילה','Yelahiah'],['סאל','Sealiah'],['ערי','Ariel'],['עשל','Asaliah'],['מיה','Mihael'],['והו','Vehuel'],['דני','Daniel'],['החש','Hahasiah'],['עממ','Imamiah'],['ננא','Nanael'],['נית','Nithael'],['מבה','Mebahiah'],['פוי','Poyel'],['נממ','Nemamiah'],['ייל','Yeialel'],['הרח','Harahel'],['מצר','Mitzrael'],['ומב','Umabel'],['יהה','Iahhel'],['ענו','Anauel'],['מחי','Mehiel'],['דמב','Damabiah'],['מנק','Manakel'],['איע','Eyael'],['חבו','Chabuiah'],['ראה','Rochel'],['יבמ','Yabamiah'],['היי','Haiaiel'],['מומ','Mumiah']];
+// corrección raíz 20 (פההל -> פהל, trilítera)
+
+function transliterate(raw){
+  let s=(raw||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ñ/g,'\u00f1');
+  const words=s.split(/[^a-z\u00f1]+/).filter(Boolean); const outWords=[]; const trace=[];
+  for(const w0 of words){
+    let w=w0, out='', i=0;
+    const push=(lat,heb,rule)=>{out+=heb;trace.push(lat+' → '+heb+' ('+rule+')');};
+    while(i<w.length){
+      const two=w.slice(i,i+2), c=w[i], next=w[i+1]||'';
+      if(two==='sh'){push('sh','ש','sh = Shin');i+=2;continue;}
+      if(two==='ch'){push('ch','צ','ch española se aproxima con Tzaddi; el hebreo no tiene ese fonema exacto');i+=2;continue;}
+      if(two==='tz'||two==='ts'){push(two,'צ','tz/ts = Tzaddi');i+=2;continue;}
+      if(two==='qu'){push('qu','כ','qu = Kaf');i+=2;continue;}
+      if(two==='gu'&&'ei'.includes(w[i+2]||'')){push('gu','ג','gu ante e/i = Gimel, u muda');i+=2;continue;}
+      if(two==='ll'){push('ll','י','ll = Yod');i+=2;continue;}
+      if(two==='rr'){push('rr','ר','rr = Resh');i+=2;continue;}
+      if(c==='h'){trace.push('h → (omitida, muda en español)');i++;continue;}
+      if('aeiou'.includes(c)){
+        if(c==='a') push('a', i===w.length-1?'ה':'א', i===w.length-1?'a final = He':'a = Aleph (mater lectionis)');
+        else if(c==='e'){ if(i===w.length-1)push('e','ה','e final = He'); else trace.push('e → (vocal breve interna, sin letra)'); }
+        else if(c==='i') push('i','י','i = Yod');
+        else push(c,'ו',c+' = Vav (mater lectionis)');
+        i++;continue;
+      }
+      const map={b:'ב',v:'ב',d:'ד',f:'פ',g:'ג',j:'ח',k:'כ',l:'ל',m:'מ',n:'נ',p:'פ',r:'ר',s:'ס',t:'ת',y:'י',z:'ז','\u00f1':'ני'};
+      if(c==='c'){push('c','ei'.includes(next)?'ס':'כ','ei'.includes(next)?'c ante e/i = Samekh':'c ante a/o/u = Kaf');i++;continue;}
+      if(c==='q'){push('q','ק','q = Qof');i++;continue;}
+      if(c==='x'){push('x','כס','x = Kaf+Samekh (ks)');i++;continue;}
+      if(c==='w'){push('w','ו','w = Vav');i++;continue;}
+      if(map[c]){push(c,map[c],c+' = '+byChar[map[c][0]].name);i++;continue;}
+      i++;
+    }
+    // formas finales
+    const fin={'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
+    if(out && fin[out[out.length-1]]){trace.push(out[out.length-1]+' → '+fin[out[out.length-1]]+' (forma final al cerrar palabra)');out=out.slice(0,-1)+fin[out[out.length-1]];}
+    if(out)outWords.push(out);
+  }
+  return {hebrew:outWords.join(' '), trace};
+}
+function shemHTML(chars,total){
+  const word=chars.join(''); const plain=word.replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ');
+  const exact=SHEM.map((s,i)=>[s,i+1]).filter(([s])=>plain.includes(s[0]));
+  const byValue=SHEM.map((s,i)=>[s,i+1]).filter(([s])=>stdValue(clean(s[0]))===total);
+  const idx=((total-1)%72)+1; const assoc=SHEM[idx-1];
+  const fmt=([s,n])=>`<strong>${n}. <span class="heb">${s[0]}</span> ${s[1]}</strong> (raíz = ${stdValue(clean(s[0]))})`;
+  return `<article class="gem-reflection" aria-label="Conexión con los 72 Nombres Divinos">
+   <p class="gem-reflection-kicker">✦ LOS 72 NOMBRES DIVINOS · SHEM HAMEPHORASH</p>
+   <h3>Cómo se conecta «<span class="heb">${word}</span>»</h3>
+   <p>Los 72 Nombres son 72 raíces trilíteras que la tradición lee entretejiendo Éxodo 14:19-21: el versículo 19 en orden, el 20 invertido y el 21 en orden; cada columna de tres letras forma un Nombre. Al añadirles la terminación divina <strong>-iah</strong> (יה) o <strong>-el</strong> (אל) se forman los nombres de los 72 ángeles en las listas clásicas (las grafías varían según el autor).</p>
+   ${exact.length?`<p><strong>Raíz contenida en tu palabra:</strong> ${exact.map(fmt).join(' · ')}. Es una conexión directa de letras: esa raíz trilítera vive dentro de tu nombre.</p>`:`<p><strong>Raíz contenida:</strong> ninguna raíz trilítera de los 72 aparece completa dentro de esta palabra; la conexión siguiente es por valor, no por letras contenidas.</p>`}
+   ${byValue.length?`<p><strong>Resonancia por valor exacto:</strong> tu total ${total} coincide con el valor de la raíz de ${byValue.map(fmt).join(' · ')}.</p>`:''}
+   <p><strong>Nombre asociado por el ciclo de 72:</strong> ${fmt([assoc,idx])}. Se obtiene llevando tu total ${total} al ciclo de 72 (${total} → posición ${idx}). Es una correspondencia de estudio propuesta por SOPH IA para meditar tu nombre junto a ese Nombre; no es una asignación tradicional cerrada ni significa que ese sea «tu ángel» por obligación.</p>
+   <p class="gem-note">Lee el Nombre asociado por sus tres letras: ${assoc[0].split('').map(c=>byChar[c].name+' ('+byChar[c].meaning.toLowerCase()+')').join(' · ')}. Ahí está el puente: las mismas letras que forman tu nombre participan del tejido de los 72.</p>
+  </article>`;
+}
+
 function calc(){
   const input=$('gem-input'); if(!input)return;
-  const chars=clean(input.value); const out=$('gem-out');
-  if(!chars.length){out.innerHTML='<p class="gem-note">Escribe una palabra en hebreo o toca las letras del teclado. Se ignoran vocales (niqqud), espacios y puntuación, como en el cálculo tradicional sobre las consonantes.</p>';return;}
+  const out=$('gem-out');
+  let chars=clean(input.value); let latinHTML='';
+  if(!chars.length && /[A-Za-z\u00c0-\u00ff]/.test(input.value)){
+    const tr=transliterate(input.value); chars=clean(tr.hebrew);
+    if(chars.length) latinHTML=`<article class="gem-reflection"><p class="gem-reflection-kicker">✦ DEL LATINO AL HEBREO</p><h3>${input.value.trim()} → <span class="heb">${tr.hebrew}</span></h3><p>Transliteración fonética consonántica (no traducción): se escriben las consonantes y las vocales largas como <em>matres lectionis</em> —a=א, i=י, o/u=ו, vocal final=ה—; la e breve interna y la h muda no llevan letra. Es una escritura posible del nombre en hebreo, no la única: otra ortografía daría otro valor, y eso se declara en vez de ocultarse.</p><p><strong>Reglas aplicadas:</strong> ${tr.trace.join(' · ')}</p></article>`;
+  }
+  if(!chars.length){out.innerHTML='<p class="gem-note">Escribe tu nombre en abecedario latino (ej. Miguel) o una palabra en hebreo, o toca las letras del teclado.</p>';return;}
   const hechrachi=stdValue(chars);
   const gadol=chars.reduce((a,c)=>a+(byChar[c].gadol||byChar[c].val),0);
   const katan=chars.reduce((a,c)=>a+katanVal(byChar[c].val),0);
@@ -130,7 +195,7 @@ function calc(){
     <div class="gem-card"><small>KOLEL</small><strong>${kolel}</strong><p>Estándar +1 por la palabra completa. Variante +1 por letra: ${kolelLetters}.</p></div>
     <div class="gem-card"><small>LETRAS</small><strong>${chars.length}</strong><p>Consonantes hebreas calculadas, sin niqqud.</p></div>
   </div>
-  ${reflectionHTML(chars,hechrachi,gadol,kolel)}
+  ${latinHTML}${reflectionHTML(chars,hechrachi,gadol,kolel)}${shemHTML(chars,hechrachi)}
   <table class="gem-table"><thead><tr><th>Letra</th><th>Nombre y significado</th><th>Valor</th><th>Correspondencia y simbolismo</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="gem-note"><strong>Precisión:</strong> esto no es numerología clásica ni reducción pitagórica de nombres latinos. La Gematría Hebraica suma las consonantes hebreas con sus valores tradicionales; dos palabras con igual valor se estudian como resonancia simbólica, no como identidad automática. La raíz digital se muestra solo como dato secundario (Mispar Katan Mispari), nunca sustituye al total.</p>`;
 }
