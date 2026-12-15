@@ -12,3 +12,7 @@
 .gem-table th,.gem-table td{border-bottom:1px solid rgba(212,175,55,.22);padding:9px 7px;text-align:left;vertical-align:top}
 .gem-table .heb{font-size:28px;color:#f0cd6e}
 .gem-note{opacity:.88;line-height:1.55}
+
+.gem-reflection{border:1px solid rgba(212,175,55,.55);border-radius:16px;padding:18px;margin:18px 0;background:linear-gradient(160deg,rgba(70,40,130,.35),rgba(25,16,50,.65));line-height:1.6}
+.gem-reflection h3{color:#f0cd6e;margin:.2em 0 .6em}.gem-reflection h3 .heb{font-size:34px}.gem-reflection h3 small{color:#e9d9a8;font-size:16px}
+.gem-reflection-kicker{letter-spacing:.18em;color:#cbbd8a;font-size:12px;margin:0}

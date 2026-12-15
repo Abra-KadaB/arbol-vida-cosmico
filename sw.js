@@ -1,5 +1,5 @@
-// SOPH IA v29 · service worker
-const CACHE = 'soph-ia-v29';
+// SOPH IA v30 · service worker
+const CACHE = 'soph-ia-v30';
 const CORE = ['./', 'index.html', 'style.css', 'v6.css', 'accounts.css', 'script.js', 'v6.js', 'accounts-config.js', 'accounts.js', 'data-edu.js', 'data-menores.js', 'manifest.webmanifest', 'icon.svg', 'intro-data.js', 'horoscopos.js', 'horoscopos.css', 'gematria.js', 'gematria.css'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
