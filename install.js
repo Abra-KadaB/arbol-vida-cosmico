@@ -1,4 +1,4 @@
-/* SOPH IA v46 · Instalar app (Android/Windows: beforeinstallprompt; iOS: Safari) */
+/* SOPH IA v47 · Instalar app (Android/Windows: beforeinstallprompt; iOS: Safari) */
 (function(){
   var block=document.getElementById('install-app');
   var btn=document.getElementById('btn-install-app');
@@ -7,13 +7,13 @@
   var deferred=null;
   var ua=navigator.userAgent||'';
   var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  // v46: el botón permanece siempre visible, también en modo standalone.
+  // v47: el botón permanece siempre visible, también en modo standalone.
   block.removeAttribute('hidden');
-  block.style.setProperty('display','block','important');
+  block.style.setProperty('display','flex','important');
   block.style.setProperty('visibility','visible','important');
   block.style.setProperty('opacity','1','important');
   btn.removeAttribute('hidden');
-  btn.style.setProperty('display','inline-block','important');
+  btn.style.setProperty('display','inline-flex','important');
   btn.style.setProperty('visibility','visible','important');
   btn.style.setProperty('opacity','1','important');
   function showHelp(html){help.innerHTML=html;help.hidden=false;}
