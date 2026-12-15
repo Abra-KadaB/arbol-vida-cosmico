@@ -1,0 +1,25 @@
+/* SOPH IA · Los 22 Senderos en tres niveles */
+#senderos .paths-deep{max-width:1120px;margin:28px auto 34px;text-align:left}
+#senderos .paths-lead{max-width:860px;margin:0 auto 24px;color:#e8e2d2;font-size:16.5px;line-height:1.75;text-align:center}
+#senderos .level-card{position:relative;margin:0 0 22px;padding:clamp(22px,4vw,38px);border:1px solid rgba(212,175,55,.38);border-radius:22px;background:linear-gradient(145deg,rgba(38,24,72,.72),rgba(10,12,28,.88));box-shadow:0 18px 44px rgba(0,0,0,.34);overflow:hidden}
+#senderos .level-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#d4af37,#8b5cf6,transparent)}
+#senderos .level-kicker{margin:0 0 8px;color:#d9b95c;font:600 12px Cinzel,serif;letter-spacing:.24em;text-transform:uppercase}
+#senderos .level-card h3{margin:0 0 14px;color:#fff3cf;font:600 clamp(23px,3.4vw,34px)/1.2 Cinzel,serif}
+#senderos .level-card p{color:#ddd8ea;font-size:15.5px;line-height:1.78;margin:0 0 14px}
+#senderos .level-card strong{color:#f0d98c}
+#senderos .level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 4px}
+#senderos .level-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#senderos .concept{padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.045)}
+#senderos .concept .glyph{display:block;margin-bottom:8px;color:#f2d67c;font-size:34px;line-height:1}
+#senderos .concept h4{margin:0 0 8px;color:#fff0bd;font:600 16px Cinzel,serif;letter-spacing:.04em}
+#senderos .concept p{font-size:14px;line-height:1.68;margin:0}
+#senderos .formula{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:22px auto;padding:16px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(0,0,0,.28);color:#f5e3a1;font:600 clamp(15px,2.5vw,21px) Cinzel,serif;text-align:center}
+#senderos .arch-table-wrap{overflow-x:auto;margin:20px 0 6px;border:1px solid rgba(212,175,55,.3);border-radius:16px}
+#senderos table.arch{width:100%;min-width:760px;border-collapse:collapse;background:rgba(5,7,18,.55);color:#e7e1d3;font-size:14px}
+#senderos table.arch th,#senderos table.arch td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.09);vertical-align:top;text-align:left;line-height:1.55}
+#senderos table.arch th{background:rgba(212,175,55,.13);color:#ffe9a8;font:600 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase}
+#senderos table.arch td:first-child{color:#f0d98c;font-family:Cinzel,serif;font-weight:600;white-space:nowrap}
+#senderos .hebrew-line{font-size:20px;letter-spacing:.12em;color:#fff3cf;white-space:nowrap}
+#senderos .level-note{padding:16px 18px;border-left:3px solid #d4af37;border-radius:0 14px 14px 0;background:rgba(212,175,55,.08)}
+#senderos .level-note p{margin:0}
+@media(max-width:820px){#senderos .level-grid,#senderos .level-grid.two{grid-template-columns:minmax(0,1fr)}#senderos .paths-lead{text-align:left}#senderos .formula{border-radius:18px}}
