@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22" />
-  <link rel="stylesheet" href="v6.css?v=22" />
-  <link rel="stylesheet" href="accounts.css?v=22" />
-  <link rel="manifest" href="manifest.webmanifest?v=22" />
-  <link rel="icon" href="icon.svg?v=22" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="v6.css?v=23" />
+  <link rel="stylesheet" href="accounts.css?v=23" />
+  <link rel="manifest" href="manifest.webmanifest?v=23" />
+  <link rel="icon" href="icon.svg?v=23" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style>
@@ -21,6 +21,7 @@
 #intro-overlay.gone{opacity:0;pointer-events:none}
 #intro-video{width:100%;height:100%;object-fit:cover;cursor:pointer}
 @media(min-width:700px){#intro-video{object-fit:contain}}
+#intro-sound{position:absolute;top:18px;left:18px;background:rgba(10,6,24,.65);color:#e9d9a8;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:9px 18px;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
 #intro-skip{position:absolute;top:18px;right:18px;background:rgba(10,6,24,.65);color:#e9d9a8;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:9px 18px;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
 #intro-enter{position:absolute;left:50%;bottom:9%;transform:translateX(-50%) scale(.92);background:linear-gradient(180deg,#f0cd6e,#c79a2e);color:#241239;border:none;border-radius:999px;padding:16px 58px;font:600 24px Cinzel,serif;letter-spacing:.22em;cursor:pointer;box-shadow:0 0 34px rgba(212,175,55,.75);opacity:0;pointer-events:none;transition:all .45s}
 #intro-enter.show{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
@@ -29,6 +30,7 @@
 <body>
 <div id="intro-overlay" role="dialog" aria-label="Introducción SOPH IA">
   <video id="intro-video" autoplay muted playsinline preload="auto" aria-label="Video de introducción SOPH IA, toca para avanzar"></video>
+  <button id="intro-sound" type="button">♪ Activar sonido</button>
   <button id="intro-skip" type="button">Saltar ›</button>
   <button id="intro-enter" type="button">ENTRAR</button>
 </div>
@@ -36,7 +38,7 @@
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="icon.svg?v=22" alt="Logo SOPH IA" />
+      <img class="brand-logo" src="icon.svg?v=23" alt="Logo SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
@@ -328,25 +330,27 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=22"></script>
-  <script src="data-menores.js?v=22"></script>
-  <script src="v6.js?v=22"></script>
-  <script src="accounts-config.js?v=22"></script>
-  <script src="accounts.js?v=22"></script>
-  <script type="module" src="script.js?v=22"></script>
-<script src="analytics.js?v=22"></script>
-<script src="intro-data.js?v=22"></script>
+  <script src="data-edu.js?v=23"></script>
+  <script src="data-menores.js?v=23"></script>
+  <script src="v6.js?v=23"></script>
+  <script src="accounts-config.js?v=23"></script>
+  <script src="accounts.js?v=23"></script>
+  <script type="module" src="script.js?v=23"></script>
+<script src="analytics.js?v=23"></script>
+<script src="intro-data.js?v=23"></script>
 <script>
-(function(){var o=document.getElementById('intro-overlay'),v=document.getElementById('intro-video'),e=document.getElementById('intro-enter'),k=document.getElementById('intro-skip');
+(function(){var o=document.getElementById('intro-overlay'),v=document.getElementById('intro-video'),e=document.getElementById('intro-enter'),k=document.getElementById('intro-skip'),snd=document.getElementById('intro-sound');
 if(new URLSearchParams(location.search).has('nointro')){o.remove();return;}
 document.body.style.overflow='hidden';
-function showEnter(){e.classList.add('show');k.style.display='none';}
-function enter(){o.classList.add('gone');document.body.style.overflow='';setTimeout(function(){o.remove();var t=document.getElementById('tiradas');if(t)t.scrollIntoView();},650);}
+function showEnter(){e.classList.add('show');k.style.display='none';snd.style.display='none';}
+function enter(){try{v.pause();}catch(_){} o.classList.add('gone');document.body.style.overflow='';setTimeout(function(){o.remove();var t=document.getElementById('tiradas');if(t)t.scrollIntoView();},650);}
 v.src=window.SOPH_INTRO_SRC||'intro.mp4';
-var p=v.play();if(p&&p.catch)p.catch(showEnter);
+v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(showEnter);});
+function soundOn(){v.muted=false;v.volume=1;snd.style.display='none';var q=v.play();if(q&&q.catch)q.catch(function(){});}
+snd.addEventListener('click',function(ev){ev.stopPropagation();soundOn();});
 v.addEventListener('ended',showEnter);
 v.addEventListener('error',showEnter);
-v.addEventListener('click',function(){try{v.currentTime=Math.max(0,v.duration-0.05);}catch(_){} v.pause();showEnter();});
+v.addEventListener('click',function(){if(v.muted){soundOn();return;} try{v.currentTime=Math.max(0,v.duration-0.05);}catch(_){} v.pause();showEnter();});
 setTimeout(showEnter,17000);
 k.addEventListener('click',enter);
 e.addEventListener('click',enter);})();
