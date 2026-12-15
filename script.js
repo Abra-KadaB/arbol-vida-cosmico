@@ -395,98 +395,103 @@ eduCards('adam-grid', EDU.adam,
   const pl2=new THREE.PointLight(0x9db8ff,9,28); pl2.position.set(-6,1,4); scene2.add(pl2);
   const rim=new THREE.PointLight(0xd9b45c,7,26); rim.position.set(0,2,-7); scene2.add(rim);
   const adam=new THREE.Group(); scene2.add(adam);
-  // Figura humana realista y vestida: proporciones anatómicas con primitivas
-  // refinadas (elipsoides, cápsulas y cilindros ahusados), túnica oscura con
-  // ribetes dorados. Sin desnudo: la túnica cubre torso, cadera y piernas.
-  const skinMat=new THREE.MeshPhysicalMaterial({color:0xe8c39a,roughness:.42,metalness:0,clearcoat:.25,clearcoatRoughness:.6,sheen:.6,sheenColor:new THREE.Color(0xffe2b0),emissive:0x6b4218,emissiveIntensity:.55,transparent:true,opacity:.96});
-  const robeMat=new THREE.MeshPhysicalMaterial({color:0x232a5e,roughness:.62,metalness:.06,sheen:1,sheenRoughness:.45,sheenColor:new THREE.Color(0xb49ae0),emissive:0x1a1450,emissiveIntensity:.85,transparent:true,opacity:.94,side:THREE.DoubleSide});
-  const robeMat2=new THREE.MeshPhysicalMaterial({color:0x35407e,roughness:.6,metalness:.06,sheen:1,sheenRoughness:.42,sheenColor:new THREE.Color(0xd8c2ff),emissive:0x241a66,emissiveIntensity:.8,transparent:true,opacity:.94,side:THREE.DoubleSide});
+  // Adam Kadmon translúcido: hombre cósmico de luz, estrellas y constelaciones.
+  // Sin túnica ni piel opaca: volumen etéreo dorado/azulado, contorno luminoso
+  // y red de estrellas dentro del cuerpo, como las láminas de referencia.
+  const cosmicMat=new THREE.MeshPhysicalMaterial({color:0x9fc8ff,roughness:.15,metalness:0,transparent:true,opacity:.13,emissive:0xd9a94f,emissiveIntensity:.55,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+  const cosmicMat2=new THREE.MeshPhysicalMaterial({color:0xffd98a,roughness:.2,metalness:0,transparent:true,opacity:.10,emissive:0xffbe55,emissiveIntensity:.7,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+  const wireMat=new THREE.MeshBasicMaterial({color:0xf0d69b,wireframe:true,transparent:true,opacity:.06,blending:THREE.AdditiveBlending,depthWrite:false});
   const goldMat=new THREE.MeshPhysicalMaterial({color:0xd9b45c,roughness:.3,metalness:.88,emissive:0x5a3d08,emissiveIntensity:.45});
-  const hairMat=new THREE.MeshPhysicalMaterial({color:0x2b1d16,roughness:.72,metalness:0,sheen:.7,sheenColor:new THREE.Color(0x7a5638)});
-  const darkMat=new THREE.MeshStandardMaterial({color:0x241611,roughness:.5});
   function mesh(geo,mat,x,y,z,o={}){
     const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z);
     if(o.rz)m.rotation.z=o.rz; if(o.rx)m.rotation.x=o.rx; if(o.ry)m.rotation.y=o.ry;
     if(o.s)m.scale.set(...o.s); adam.add(m); return m;
   }
-  const ell=(mat,x,y,z,sx,sy,sz,o={})=>mesh(new THREE.SphereGeometry(1,36,28),mat,x,y,z,{...o,s:[sx,sy,sz]});
-  // Miembro ahusado entre dos puntos, con articulaciones redondeadas
+  const ell=(mat,x,y,z,sx,sy,sz,o={})=>{
+    const m=mesh(new THREE.SphereGeometry(1,36,28),mat,x,y,z,{...o,s:[sx,sy,sz]});
+    const w=new THREE.Mesh(new THREE.SphereGeometry(1.012,18,14),wireMat);
+    w.position.copy(m.position); w.rotation.copy(m.rotation); w.scale.copy(m.scale); adam.add(w);
+    return m;
+  };
   function limb(a,b,r1,r2,mat){
     const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);
     const d=B.clone().sub(A),len=d.length();
-    const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,len,28,1),mat);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,len,24,1,true),mat);
     m.position.copy(A).add(B).multiplyScalar(.5);
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
     adam.add(m);
+    const w=new THREE.Mesh(new THREE.CylinderGeometry(r2*1.02,r1*1.02,len,12,4,true),wireMat);
+    w.position.copy(m.position); w.quaternion.copy(m.quaternion); adam.add(w);
     ell(mat,...a,r1,r1,r1); ell(mat,...b,r2,r2,r2);
     return m;
   }
-  // Cabeza: cráneo, mandíbula, rasgos serenos y cabello largo
-  ell(skinMat,0,3.12,0,.50,.62,.54);
-  ell(skinMat,0,2.78,.10,.38,.34,.40);
-  ell(skinMat,0,3.02,.52,.09,.16,.12);                 // nariz
-  ell(skinMat,-.50,3.08,0,.09,.15,.07); ell(skinMat,.50,3.08,0,.09,.15,.07); // orejas
+  // Cabeza etérea y halo
+  ell(cosmicMat,0,3.14,0,.48,.60,.50);
+  ell(cosmicMat2,0,2.84,.06,.34,.30,.36);
+  mesh(new THREE.TorusGeometry(.72,.022,10,90),goldMat,0,3.20,-.28);
+  // Cuello, torso, abdomen y pelvis translúcidos (anatomía visible, sin ropa opaca)
+  limb([0,2.72,0],[0,2.40,0],.20,.25,cosmicMat);
+  ell(cosmicMat,0,2.02,0,.88,.58,.42);          // pecho/hombros
+  ell(cosmicMat2,0,1.42,0,.72,.62,.38);         // torso
+  ell(cosmicMat,0,.72,0,.58,.58,.34);           // abdomen
+  ell(cosmicMat2,0,-.08,0,.66,.52,.36);         // pelvis/caderas
+  ell(cosmicMat,0,-.72,0,.55,.42,.32);
+  // Brazos abiertos hacia abajo, manos luminosas
   [-1,1].forEach(sd=>{
-    ell(darkMat,sd*.19,3.20,.50,.055,.035,.03);       // ojos
-    mesh(new THREE.CapsuleGeometry(.022,.16,4,10),hairMat,sd*.20,3.34,.50,{rz:Math.PI/2+sd*.14}); // cejas
-    ell(skinMat,sd*.30,2.96,.42,.13,.10,.08);         // pómulos
-  });
-  ell(new THREE.MeshPhysicalMaterial({color:0x9c5f52,roughness:.6}),0,2.76,.46,.13,.045,.05); // labios
-  ell(hairMat,0,3.30,-.14,.56,.60,.56);               // cabellera
-  ell(skinMat,0,3.10,.10,.48,.58,.48);                // rostro sobre el cabello
-  ell(skinMat,0,3.02,.52,.09,.16,.12);
-  [-1,1].forEach(sd=>{
-    ell(darkMat,sd*.19,3.20,.55,.055,.035,.03);
-    mesh(new THREE.CapsuleGeometry(.022,.16,4,10),hairMat,sd*.20,3.34,.55,{rz:Math.PI/2+sd*.14});
-    limb([sd*.50,3.30,-.10],[sd*.58,2.30,-.18],.17,.12,hairMat); // mechones laterales
-  });
-  ell(new THREE.MeshPhysicalMaterial({color:0x9c5f52,roughness:.6}),0,2.76,.51,.13,.045,.05);
-  mesh(new THREE.TorusGeometry(.72,.028,10,90),goldMat,0,3.18,-.30); // halo dorado
-  // Cuello y trapecios
-  limb([0,2.72,0],[0,2.38,0],.24,.28,skinMat);
-  ell(skinMat,0,2.42,-.02,.62,.26,.38);
-  // Túnica: perfil torneado (lathe) de hombros a tobillos, aplanado en z
-  const profile=[[.30,2.52],[.72,2.34],[.94,2.08],[.90,1.55],[.76,.95],[.68,.48],[.78,-.10],[.86,-.90],[.94,-1.90],[1.02,-2.80],[1.06,-3.08]]
-    .map(q=>new THREE.Vector2(q[0],q[1]));
-  const robe=mesh(new THREE.LatheGeometry(profile,56),robeMat,0,0,0); robe.scale.set(1,1,.66);
-  // Manto sobre los hombros y panel frontal
-  ell(robeMat2,0,2.18,-.14,1.02,.42,.62);
-  ell(robeMat2,0,.55,.34,.52,1.55,.30);
-  // Ribetes dorados: cuello en V, franja central, cinturón y dobladillo
-  limb([-.34,2.50,.40],[0,1.78,.56],.045,.045,goldMat);
-  limb([ .34,2.50,.40],[0,1.78,.56],.045,.045,goldMat);
-  limb([0,1.78,.62],[0,-2.95,.74],.035,.035,goldMat);
-  const belt=mesh(new THREE.TorusGeometry(.70,.075,14,72),goldMat,0,.48,0,{rx:Math.PI/2}); belt.scale.set(1,.68,1);
-  ell(goldMat,0,.48,.52,.17,.17,.09);
-  const hem=mesh(new THREE.TorusGeometry(1.05,.045,12,80),goldMat,0,-3.06,0,{rx:Math.PI/2}); hem.scale.set(1,.66,1);
-  const collar=mesh(new THREE.TorusGeometry(.36,.05,12,56),goldMat,0,2.50,.02,{rx:Math.PI/2.35}); collar.scale.set(1,.8,1);
-  // Pliegues suaves de la falda de la túnica
-  for(let i=-3;i<=3;i++){
-    if(!i) continue;
-    limb([i*.20,.30,.52-Math.abs(i)*.05],[i*.28,-2.95,.60-Math.abs(i)*.07],.028,.04,robeMat2);
-  }
-  // Brazos con mangas, puños dorados y manos con dedos
-  [-1,1].forEach(sd=>{
-    const sh=[sd*.88,2.08,0], el2=[sd*1.34,1.02,.06], wr=[sd*1.52,-.18,.16];
-    limb(sh,el2,.35,.27,robeMat);                    // manga superior
-    limb(el2,wr,.26,.20,robeMat2);                   // antebrazo con manga
-    const cuff=mesh(new THREE.TorusGeometry(.23,.05,12,40),goldMat,...wr,{rz:sd*.18}); cuff.rotation.x=.35;
-    ell(skinMat,sd*1.56,-.42,.20,.15,.24,.09,{rz:sd*.15}); // palma
+    const sh=[sd*.82,2.08,0], el2=[sd*1.34,1.02,.05], wr=[sd*1.66,-.18,.14];
+    limb(sh,el2,.27,.20,cosmicMat);
+    limb(el2,wr,.19,.13,cosmicMat2);
+    ell(cosmicMat,sd*1.72,-.42,.18,.14,.23,.08,{rz:sd*.18});
     for(let f=0;f<4;f++){
-      const fx=sd*1.56+(f-1.5)*.075;
-      limb([fx,-.60,.22],[fx+(f-1.5)*.02,-.60-.30+Math.abs(f-1.5)*.05,.24],.034,.027,skinMat);
+      const fx=sd*1.72+(f-1.5)*.07;
+      limb([fx,-.60,.20],[fx+(f-1.5)*.025,-.88+Math.abs(f-1.5)*.05,.22],.028,.020,cosmicMat2);
     }
-    limb([sd*1.44,-.48,.24],[sd*1.34,-.72,.28],.04,.032,skinMat); // pulgar
+    limb([sd*1.60,-.48,.22],[sd*1.48,-.72,.26],.033,.024,cosmicMat2);
   });
-  // Piernas bajo la túnica (solo asoman tobillos), pies con sandalias doradas
+  // Piernas separadas y pies de luz
   [-1,1].forEach(sd=>{
-    limb([sd*.42,-2.55,.05],[sd*.46,-3.22,.10],.20,.15,skinMat);
-    ell(skinMat,sd*.47,-3.38,.30,.17,.10,.34);       // pie
-    for(let tI=0;tI<4;tI++) ell(skinMat,sd*.47+(tI-1.5)*.08,-3.42,.62,.045,.04,.07); // dedos
-    ell(new THREE.MeshPhysicalMaterial({color:0x6b4a26,roughness:.7}),sd*.47,-3.50,.30,.22,.045,.42); // suela
-    limb([sd*.36,-3.34,.18],[sd*.58,-3.30,.40],.028,.028,goldMat);
-    limb([sd*.58,-3.34,.18],[sd*.36,-3.30,.40],.028,.028,goldMat);
+    limb([sd*.40,-.62,.02],[sd*.50,-1.95,.05],.30,.21,cosmicMat);   // muslo
+    limb([sd*.50,-1.95,.05],[sd*.47,-3.18,.08],.20,.13,cosmicMat2); // pantorrilla
+    ell(cosmicMat,sd*.47,-3.36,.28,.16,.09,.34);                    // pie
+    for(let tI=0;tI<4;tI++) ell(cosmicMat2,sd*.47+(tI-1.5)*.075,-3.40,.60,.04,.035,.06);
   });
+  // Estrellas dentro del cuerpo + constelaciones doradas
+  const bodyStars=[];
+  function addStars(cx,cy,cz,rx,ry,rz,n){
+    for(let i=0;i<n;i++){
+      const u=Math.random()*2-1, th=Math.random()*Math.PI*2, r=Math.cbrt(Math.random());
+      const q=Math.sqrt(1-u*u);
+      bodyStars.push([cx+Math.cos(th)*q*r*rx, cy+u*r*ry, cz+Math.sin(th)*q*r*rz]);
+    }
+  }
+  addStars(0,3.14,0,.44,.56,.44,130);
+  addStars(0,1.55,0,.78,1.05,.36,520);
+  addStars(0,-.25,0,.58,.75,.32,260);
+  [-1,1].forEach(sd=>{
+    addStars(sd*1.08,1.55,.03,.42,.62,.20,130);
+    addStars(sd*1.52,.42,.10,.30,.62,.16,110);
+    addStars(sd*.45,-1.35,.04,.28,.75,.20,190);
+    addStars(sd*.48,-2.62,.06,.20,.62,.16,140);
+  });
+  const bsPos=new Float32Array(bodyStars.length*3);
+  bodyStars.forEach((pt,i)=>{bsPos.set(pt,i*3);});
+  const bsGeo=new THREE.BufferGeometry(); bsGeo.setAttribute('position',new THREE.BufferAttribute(bsPos,3));
+  const bodyPoints=new THREE.Points(bsGeo,new THREE.PointsMaterial({color:0xffe9b0,size:.035,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  adam.add(bodyPoints); adam.userData.bodyPoints=bodyPoints;
+  const linePts=[];
+  for(let i=0;i<bodyStars.length;i+=3){
+    const a=bodyStars[i];
+    let best=null,bd=1e9;
+    for(let j=0;j<bodyStars.length;j+=7){
+      if(j===i) continue;
+      const b=bodyStars[j], d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+      if(d<bd){bd=d;best=b;}
+    }
+    if(best&&bd<.22) linePts.push(new THREE.Vector3(...a),new THREE.Vector3(...best));
+  }
+  const constGeo=new THREE.BufferGeometry().setFromPoints(linePts);
+  const constellations=new THREE.LineSegments(constGeo,new THREE.LineBasicMaterial({color:0xf0d69b,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  adam.add(constellations); adam.userData.constellations=constellations;
 
   // Fondo cósmico tipo lámina: geometría dorada, pilares y anillo zodiacal
   const cosmic=new THREE.Group(); cosmic.position.z=-1.35; adam.add(cosmic); adam.userData.cosmic=cosmic;
@@ -507,7 +512,7 @@ eduCards('adam-grid', EDU.adam,
   // Pilares laterales (Misericordia a la derecha de la figura, Severidad a su izquierda)
   [-1,1].forEach(sd=>{
     const pil=new THREE.Mesh(new THREE.CylinderGeometry(.17,.20,6.9,24),
-      new THREE.MeshPhysicalMaterial({color:sd<0?0x2a3263:0x1a1026,roughness:.45,metalness:.25,emissive:sd<0?0x141a4d:0x2a0d1d,emissiveIntensity:.7,transparent:true,opacity:.92}));
+      new THREE.MeshPhysicalMaterial({color:sd<0?0x2a3263:0x1a1026,roughness:.45,metalness:.25,emissive:sd<0?0x141a4d:0x2a0d1d,emissiveIntensity:.7,transparent:true,opacity:.38}));
     pil.position.set(sd*2.62,-.1,-.55); adam.add(pil);
     [.0].forEach(()=>{});
     [3.42,-3.62].forEach(y=>{
@@ -639,6 +644,8 @@ eduCards('adam-grid', EDU.adam,
     adam.position.y=Math.sin(t*.8)*.07;
     aura.material.opacity=.045+Math.sin(t*1.15)*.018;
     spine.material.opacity=.65+Math.sin(t*2.2)*.25;
+    if(adam.userData.bodyPoints) adam.userData.bodyPoints.material.opacity=.78+Math.sin(t*2.6)*.20;
+    if(adam.userData.constellations) adam.userData.constellations.material.opacity=.26+Math.sin(t*1.7)*.10;
     if(adam.userData.ring0) adam.userData.ring0.rotation.z=t*.16;
     if(adam.userData.ring1) adam.userData.ring1.rotation.z=-t*.11;
     if(adam.userData.cosmic) adam.userData.cosmic.rotation.z=Math.sin(t*.22)*.035;
