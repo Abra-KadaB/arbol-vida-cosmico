@@ -1,4 +1,4 @@
-// SOPH IA v37 · ventana fija por pestañas (sin scroll general)
+// SOPH IA v38 · ventana fija por pestañas (sin scroll general)
 (function(){
   var nav=document.querySelector('.appnav'); if(!nav) return;
   var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
@@ -28,7 +28,7 @@
     panel.classList.add(dir);
     void panel.offsetWidth;
     panel.classList.add('active');
-    panel.scrollTop=scrolls[id]||0;
+    panel.scrollTop=(id==='adam'||id==='arbol')?0:(scrolls[id]||0);
     links.forEach(function(a){
       var on=a.getAttribute('href')==='#'+id;
       a.classList.toggle('active',on); a.setAttribute('aria-selected',on?'true':'false');
