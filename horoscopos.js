@@ -1,4 +1,4 @@
-/* SOPH IA · Horóscopos diarios v28
+/* SOPH IA · Horóscopos diarios v51
    Lectura simbólica de estudio y reflexión. Cambia cada día a medianoche
    (hora local del dispositivo) de forma determinista: la misma fecha y el
    mismo signo siempre dan el mismo texto, sin predicciones absolutas. */
@@ -100,15 +100,22 @@ function init(){
   var detail=document.getElementById('horoscopo-detail');
   var dateEl=document.getElementById('horoscopo-fecha');
   if(!grid||!detail)return;
-  var now=new Date();
-  var fecha=now.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  if(dateEl)dateEl.textContent='Horóscopo de hoy · '+fecha+' · regente del día: '+DAY_RULERS[now.getDay()]+'. Cambia a medianoche.';
+  var fechaMostrada='';
+  function pintarFecha(now){
+    fechaMostrada=todayKey(now);
+    var fecha=now.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    if(dateEl)dateEl.textContent='Horóscopo de hoy · '+fecha+' · regente del día: '+DAY_RULERS[now.getDay()]+'. Cambia a medianoche.';
+  }
+  pintarFecha(new Date());
   grid.innerHTML=SIGNS.map(function(s,i){
     return '<button class="v6-card horo-card" type="button" data-sign="'+i+'" aria-label="Horóscopo de hoy de '+esc(s.n)+'"><span class="horo-glyph" aria-hidden="true">'+s.g+'</span><strong>'+esc(s.n)+'</strong><small>'+esc(s.d)+' · '+esc(s.e)+'</small></button>';
   }).join('');
   var saved=0;try{saved=parseInt(localStorage.getItem('soph-ia-signo')||'0',10)||0;}catch(e){}
   if(saved<0||saved>11)saved=0;
+  var signoActual=saved;
   function show(i){
+    signoActual=i;
+    var now=new Date();pintarFecha(now);
     var s=SIGNS[i],r=reading(s,i,now);
     grid.querySelectorAll('[data-sign]').forEach(function(b){b.classList.toggle('active',+b.dataset.sign===i);});
     try{localStorage.setItem('soph-ia-signo',String(i));}catch(e){}
@@ -130,6 +137,27 @@ function init(){
     var b=ev.target.closest('[data-sign]');if(!b)return;show(+b.dataset.sign);
   });
   show(saved);
+  /* Renovación exacta a las 00:00 locales, sin recargar la app y
+     conservando el signo elegido. Al volver de segundo plano o de
+     suspensión se comprueba el cambio de fecha. */
+  var temporizadorMedianoche=null;
+  function renovarSiCambioElDia(){
+    if(todayKey(new Date())!==fechaMostrada)show(signoActual);
+  }
+  function programarMedianoche(){
+    clearTimeout(temporizadorMedianoche);
+    var ahora=new Date();
+    var medianoche=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate()+1,0,0,0,0);
+    temporizadorMedianoche=setTimeout(function(){
+      renovarSiCambioElDia();
+      programarMedianoche();
+    },Math.max(0,medianoche-ahora));
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){renovarSiCambioElDia();programarMedianoche();}
+  });
+  window.addEventListener('focus',function(){renovarSiCambioElDia();programarMedianoche();});
+  programarMedianoche();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

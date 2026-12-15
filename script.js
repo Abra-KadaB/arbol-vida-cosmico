@@ -368,19 +368,46 @@ eduCards('adam-grid', EDU.adam,
     <p><strong>Psicológico:</strong> ${esc(c.interpretaciónPsicológica)}</p>
     <p><strong>Anatomía oculta:</strong> ${esc(c.anatomía)}</p></article>`;
   }
+  let mostrandoDia=true;
+  let fechaDia='';
+  function claveFecha(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   function dia(){
-    const hoy=new Date(); const semilla=hoy.getFullYear()*10000+(hoy.getMonth()+1)*100+hoy.getDate();
+    mostrandoDia=true;
+    const hoy=new Date(); fechaDia=claveFecha(hoy);
+    const semilla=hoy.getFullYear()*10000+(hoy.getMonth()+1)*100+hoy.getDate();
     const c=EDU.arcanos[semilla%EDU.arcanos.length];
     out.innerHTML=tcard(c,'Carta del día · '+hoy.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
   }
   function tres(){
+    mostrandoDia=false;
     const m=[...EDU.arcanos].sort(()=>Math.random()-.5).slice(0,3);
     const pos=['Raíz — de dónde viene','Presente — dónde estás','Consejo — hacia dónde mirar'];
     out.innerHTML=m.map((c,i)=>tcard(c,pos[i])).join('');
   }
+  /* Renovación exacta a las 00:00 locales, sin recargar la app.
+     Si el dispositivo duerme o el navegador retrasa el temporizador,
+     al volver a primer plano se comprueba el cambio de fecha. */
+  let temporizadorMedianoche=null;
+  function renovarSiCambioElDia(){
+    if(mostrandoDia&&claveFecha(new Date())!==fechaDia)dia();
+  }
+  function programarMedianoche(){
+    clearTimeout(temporizadorMedianoche);
+    const ahora=new Date();
+    const medianoche=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate()+1,0,0,0,0);
+    temporizadorMedianoche=setTimeout(function(){
+      renovarSiCambioElDia();
+      programarMedianoche();
+    },Math.max(0,medianoche-ahora));
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){renovarSiCambioElDia();programarMedianoche();}
+  });
+  window.addEventListener('focus',function(){renovarSiCambioElDia();programarMedianoche();});
   document.getElementById('btn-dia').addEventListener('click',dia);
   document.getElementById('btn-tres').addEventListener('click',tres);
   dia();
+  programarMedianoche();
 })();
 
 // ===== Adam Kadmon 3D · Homo Signorum =====
