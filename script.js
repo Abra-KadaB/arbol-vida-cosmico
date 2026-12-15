@@ -33,16 +33,16 @@ const tree = new THREE.Group();
 scene.add(tree);
 
 const nodes = [
-  {id:1,name:'Kether',title:'La Corona',subtitle:'La unidad primordial',pos:[0,5.05,0],symbol:'✧',desc:'La cúspide del Árbol: principio de unidad, origen y potencial indiferenciado. En esta representación ocupa el punto más elevado del eje.'},
+  {id:1,name:'Kether',title:'La Corona',subtitle:'La unidad primordial',pos:[0,5.05,0],symbol:'✧',desc:'La cúspide del Árbol: principio de unidad, origen y potencial indiferenciado. Es el punto más elevado del Árbol, sobre la coronilla del Adam Kadmon.'},
   {id:2,name:'Chokmah',title:'La Sabiduría',subtitle:'Impulso y expansión',pos:[-2.05,3.55,0],symbol:'☼',desc:'La fuerza dinámica y expansiva. Se asocia simbólicamente con el impulso creador, la energía primordial y el movimiento.'},
   {id:3,name:'Binah',title:'El Entendimiento',subtitle:'Forma y límite',pos:[2.05,3.55,0],symbol:'☾',desc:'La potencia de comprensión y estructuración. Representa el principio que recibe, delimita y da forma a lo que emerge.'},
   {id:4,name:'Chesed',title:'La Misericordia',subtitle:'Amplitud y benevolencia',pos:[-3.05,1.55,0],symbol:'♃',desc:'La expansión ordenada, la generosidad y la construcción. Es una imagen de amplitud que permite crecer y sostener.'},
   {id:5,name:'Geburah',title:'La Severidad',subtitle:'Disciplina y discernimiento',pos:[3.05,1.55,0],symbol:'♂',desc:'La fuerza que discrimina, corrige y establece límites. Su función simbólica es dar rigor y dirección a la expansión.'},
   {id:6,name:'Tiphareth',title:'La Belleza',subtitle:'Centro y armonía',pos:[0,0.05,0],symbol:'☉',desc:'El centro de equilibrio del esquema. Armoniza fuerzas opuestas y expresa la integración, la claridad y la belleza del conjunto.'},
-  {id:7,name:'Netzach',title:'La Victoria',subtitle:'Deseo y persistencia',pos:[-2.05,-1.65,0],symbol:'♀',desc:'La energía del deseo, la sensibilidad y la persistencia. En el mapa representa la fuerza que impulsa a experimentar y perseverar.'},
+  {id:7,name:'Netzach',title:'La Victoria',subtitle:'Deseo y persistencia',pos:[-2.05,-1.65,0],symbol:'♀',desc:'La energía del deseo, la sensibilidad y la persistencia. Es la fuerza que impulsa a experimentar, crear y perseverar.'},
   {id:8,name:'Hod',title:'El Esplendor',subtitle:'Lenguaje y pensamiento',pos:[2.05,-1.65,0],symbol:'☿',desc:'La inteligencia analítica, el lenguaje y la organización de las ideas. Da estructura conceptual a la experiencia.'},
   {id:9,name:'Yesod',title:'El Fundamento',subtitle:'Vínculo y mediación',pos:[0,-3.35,0],symbol:'☽',desc:'El fundamento mediador: imágenes, patrones y vínculos que articulan los niveles superiores con la manifestación.'},
-  {id:10,name:'Malkuth',title:'El Reino',subtitle:'Presencia y manifestación',pos:[0,-5.05,0],symbol:'♁',desc:'El plano de la manifestación concreta. El punto donde el mapa simbólico toca la experiencia, el cuerpo y el mundo.'}
+  {id:10,name:'Malkuth',title:'El Reino',subtitle:'Presencia y manifestación',pos:[0,-5.05,0],symbol:'♁',desc:'El plano de la manifestación concreta. Donde la emanación toca la experiencia, el cuerpo y el mundo.'}
 ];
 const edges = [[1,2],[1,3],[2,3],[2,4],[2,6],[3,5],[3,6],[4,5],[4,6],[4,7],[5,6],[5,8],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9],[9,10],[7,10],[8,10],[6,10]];
 
@@ -178,7 +178,7 @@ function resetSelection(){
   document.getElementById('detail-kicker').textContent='UMBRAL DEL MAPA';
   document.getElementById('detail-title').innerHTML='Elige una<br>emanación';
   document.getElementById('detail-subtitle').textContent='Las diez esferas aguardan.';
-  document.getElementById('detail-description').textContent='Selecciona cualquiera de los nodos luminosos para abrir su ficha simbólica. Puedes girar el mapa y acercarte para recorrer sus conexiones.';
+  document.getElementById('detail-description').textContent='Las diez sefirot se ordenan en tres pilares —Misericordia, Severidad y Equilibrio— unidos por veintidós senderos. Cada esfera guarda su nombre hebreo, su correspondencia astrológica, su color, su arcángel, su virtud y su sombra.';
   document.getElementById('detail-position').textContent='—';
   document.getElementById('detail-symbol').style.color='';document.getElementById('detail-symbol').style.textShadow='';
   document.getElementById('detail-kicker').style.color='';
@@ -265,13 +265,13 @@ function renderExtra(item){
     .map(p=>`<button class="path-chip" data-path="${p.n}" style="margin:3px;padding:7px 10px;background:transparent;border:1px solid rgba(198,169,107,.4);color:#e5d3a3;border-radius:20px;cursor:pointer">${p.n} · ${p.letter} ${p.name} · ${p.arcana}</button>`).join('');
   box.innerHTML = `<dl>
     <dt>Hebreo</dt><dd>${d.hebrew} · ${d.meaning}</dd>
-    <dt>Astro</dt><dd>${d.astro}</dd><dt>Color</dt><dd><span class="swatch" style="background:${QUEEN[item.id-1].css}"></span>${QUEEN[item.id-1].label} · Escala de la Reina</dd>
+    <dt>Correspondencia astrológica</dt><dd>${d.astro}</dd><dt>Color</dt><dd><span class="swatch" style="background:${QUEEN[item.id-1].css}"></span>${QUEEN[item.id-1].label} · Escala de la Reina</dd>
     <dt>Arcángel</dt><dd>${d.archangel}</dd><dt>Orden</dt><dd>${d.order}</dd>
     <dt>Experiencia</dt><dd>${d.experience}</dd>
     <dt>Virtud</dt><dd>${d.virtue}</dd><dt>Vicio</dt><dd>${d.vice}</dd></dl>
     <h3>Qliphot · ${d.qliphot}</h3><div class="qliphot">${d.qdesc}</div>
     <h3>Senderos que la conectan</h3><div>${myPaths}</div>
-    <p style="color:#777f8c;font-size:10px">Atribución Golden Dawn estándar. En Thoth se intercambian He/Tzaddi: He = La Estrella, Tzaddi = El Emperador.</p>`;
+    <p style="color:#777f8c;font-size:10px">Atribución de la Golden Dawn. En el Tarot de Thoth se intercambian He y Tzaddi: He = La Estrella, Tzaddi = El Emperador.</p>`;
   box.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>showPath(+b.dataset.path,true)));
 }
 const _selectNode = selectNode;

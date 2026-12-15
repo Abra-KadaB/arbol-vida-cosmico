@@ -124,7 +124,7 @@ function init(){
       '<div class="horo-box"><h4>♥ Amor</h4><p>'+esc(r.amor)+'</p></div>'+
       '<div class="horo-box consejo"><h4>✧ Consejo del día</h4><p>'+esc(r.consejo)+'</p></div>'+
       '</div>'+
-      '<p class="horo-note">Horóscopo diario de estudio y reflexión de SOPH IA. No sustituye consejo médico, financiero ni terapéutico, y ninguna lectura puede decidir por ti.</p>';
+      '<p class="horo-note">Horóscopo diario de estudio y reflexión. No sustituye consejo médico, financiero ni terapéutico, y ninguna lectura puede decidir por ti.</p>';
   }
   grid.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-sign]');if(!b)return;show(+b.dataset.sign);

@@ -84,7 +84,7 @@
     const { error } = await client.from('user_progress').upsert({
       user_id: user.id, progress: snapshot(), updated_at: new Date().toISOString()
     }, { onConflict: 'user_id' });
-    if (!error) status('Sesión activa. Tu avance, prácticas y diario están sincronizados con tu cuenta.');
+    if (!error) status('Sesión activa. Tu avance, tus prácticas y tu diario están guardados en tu cuenta.');
   }
   function queueSync(eventType, detail) {
     logActivity(eventType, detail);
@@ -102,7 +102,7 @@
     $('account-signed-in')?.toggleAttribute('hidden', !signed);
     $('admin-panel')?.toggleAttribute('hidden', !(signed && profile?.role === 'admin'));
     if (!configured) {
-      status('Cuentas preparadas, en espera de activación gratuita. Tu avance sigue guardándose en este dispositivo.');
+      status('El acceso con cuenta aún no está disponible; tu avance y tu diario permanecen guardados.');
       return;
     }
     if (!signed) {
@@ -156,7 +156,7 @@
   }
   function bindUi() {
     $('btn-google-login')?.addEventListener('click', async () => {
-      if (!client) return status('Las cuentas aún están en espera de activación gratuita.', true);
+      if (!client) return status('El acceso con cuenta aún no está disponible.', true);
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: location.origin + location.pathname + '#cuenta' }
@@ -165,7 +165,7 @@
     });
     $('account-email-form')?.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!client) return status('Las cuentas aún están en espera de activación gratuita.', true);
+      if (!client) return status('El acceso con cuenta aún no está disponible.', true);
       const email = $('account-email').value.trim();
       const password = $('account-password').value;
       const mode = event.submitter?.dataset.mode || 'login';
@@ -175,7 +175,7 @@
       if (result.error) return status(result.error.message, true);
       status(mode === 'signup'
         ? 'Cuenta creada. Si Supabase pide confirmación, revisa tu correo y vuelve a entrar.'
-        : 'Bienvenido a SOPH IA. Sincronizando tu avance…');
+        : 'Bienvenido a SOPH IA. Guardando tu avance…');
     });
     $('btn-account-logout')?.addEventListener('click', async () => {
       await logActivity('session_closed', {});
@@ -275,7 +275,7 @@
         if (next?.id !== user?.id) { user = next; await loadAccountData(); }
       });
     } catch (error) {
-      status('No se pudo cargar el servicio de cuentas. SOPH IA sigue funcionando en este dispositivo.', true);
+      status('No se pudo cargar el acceso con cuenta. Tu estudio y tu diario permanecen guardados.', true);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -125,18 +125,18 @@ function renderHours(lat,lon,label){
   el.innerHTML=`<p class="edu-sub">Ubicación: ${esc(label)} · Regente del día: <strong>${ruler}</strong> · Amanecer ${sunrise.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})} · Atardecer ${sunset.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}</p>
   ${cur?`<p style="font:500 20px Cinzel,serif;color:#e5d3a3">Hora planetaria actual: ${cur.planet} (${cur.isDay?'de día':'de noche'} ${cur.n})</p>`:''}
   <table class="hours-table"><tr><th>Hora</th><th>Planeta</th><th>Horario local</th></tr>${rows.join('')}</table>
-  <p class="section-copy">Horas desiguales tradicionales: el día y la noche se dividen en 12 según amanecer y atardecer reales. Cálculo aproximado en tu dispositivo.</p>`;
+  <p class="section-copy">Horas desiguales tradicionales: el día y la noche se dividen en doce según el amanecer y el atardecer del lugar; los horarios son aproximados.</p>`;
 }
 renderMoon();
-renderHours(19.4326,-99.1332,'Ciudad de México (predeterminada)');
+renderHours(19.4326,-99.1332,'Ciudad de México');
 const btnGeo=$('btn-geo');
 if(btnGeo)btnGeo.addEventListener('click',()=>{
-  if(!navigator.geolocation){btnGeo.textContent='Tu dispositivo no comparte la ubicación';return;}
+  if(!navigator.geolocation){btnGeo.textContent='La ubicación no está disponible';return;}
   btnGeo.textContent='Buscando ubicación…';
   navigator.geolocation.getCurrentPosition(p=>{
     renderHours(p.coords.latitude,p.coords.longitude,'tu ubicación');
     btnGeo.textContent='📍 Usar mi ubicación';
-  },()=>{btnGeo.textContent='Sin permiso: se queda CDMX';},{timeout:8000});
+  },()=>{btnGeo.textContent='Se conserva la Ciudad de México';},{timeout:8000});
 });
 setInterval(()=>{renderMoon();},60000);
 
@@ -167,13 +167,13 @@ function showMaatInvite(e){
   overlay.innerHTML=`<div class="maat-invite-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="maat-invite-card" role="dialog" aria-modal="true" aria-labelledby="maat-invite-title">
       <button class="maat-invite-close" type="button" aria-label="Cerrar invitación">×</button>
-      <div class="maat-invite-halo" aria-hidden="true"><img src="icon.svg?v=14" alt=""></div>
+      <div class="maat-invite-halo" aria-hidden="true"><img src="icon.svg?v=39" alt=""></div>
       <p class="maat-invite-eyebrow">AUTOEXAMEN COMPLETADO · ETAPA ${esc(e.n)}</p>
       <h3 id="maat-invite-title">Continúa tu camino en la Escuela de Misterios de MAAT</h3>
       <p>Has completado el autoexamen de <strong>${esc(e.name)}</strong>. Si deseas profundizar con estudio guiado, materiales y acompañamiento, te invitamos a conocer la Escuela y unirte a su próxima cohorte.</p>
       <p class="maat-invite-note">No buscamos seguidores, buscamos hermanos. La inscripción es al estudio; no promete ni confiere iniciaciones ni etapas.</p>
       <a class="maat-invite-cta" href="${MAAT_POST_URL}" target="_blank" rel="noopener noreferrer">Unirme a la Escuela de Misterios de MAAT</a>
-      <button class="maat-invite-later" type="button">Seguir explorando SOPH IA</button>
+      <button class="maat-invite-later" type="button">Seguir estudiando</button>
     </div>`;
   document.body.appendChild(overlay);
   requestAnimationFrame(()=>overlay.classList.add('show'));
@@ -244,7 +244,7 @@ if(bStop)bStop.addEventListener('click',stopBreath);
 function renderDiary(){
   const el=$('diary-list'); if(!el)return;
   const entries=store.get('atlas-diario',[]);
-  el.innerHTML=entries.length?entries.map((e,i)=>`<div class="diary-entry"><button data-del="${i}" aria-label="Borrar entrada">✕</button><small>${esc(e.fecha)}</small>${esc(e.texto)}</div>`).join(''):'<p class="section-copy">Tu diario se guarda solo en este dispositivo. Escribe tu primera entrada.</p>';
+  el.innerHTML=entries.length?entries.map((e,i)=>`<div class="diary-entry"><button data-del="${i}" aria-label="Borrar entrada">✕</button><small>${esc(e.fecha)}</small>${esc(e.texto)}</div>`).join(''):'<p class="section-copy">Escribe tu primera entrada: la práctica de hoy y lo que observaste en ti.</p>';
   el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
     const arr=store.get('atlas-diario',[]); arr.splice(+b.dataset.del,1); store.set('atlas-diario',arr); renderDiary();
   }));

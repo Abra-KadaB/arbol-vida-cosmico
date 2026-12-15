@@ -101,7 +101,7 @@ function reflectionHTML(chars,total,gadol,kolel){
     <h3><span class="heb">${word}</span> = ${total} <small>${title}</small></h3>
     <p><strong>Mensaje:</strong> ${message}</p>
     <p><strong>Reflexión especial:</strong> ${reflection}</p>
-    <p><strong>Correspondencias de la suma:</strong> total estándar ${total}${gadol!==total?`, Gadol ${gadol}`:''}, Kolel ${kolel} (la palabra como unidad viva), raíz digital secundaria ${digital(total)}.${resonance?` Resonancia conocida del valor ${total}: <strong>${resonance}</strong>. Igual valor no significa identidad automática: es una invitación a contemplar el puente simbólico.`:' No hay una resonancia clásica registrada para este total en la tabla breve de SOPH IA; el mensaje nace, entonces, de sus letras y de su recorrido.'}</p>
+    <p><strong>Correspondencias de la suma:</strong> total estándar ${total}${gadol!==total?`, Gadol ${gadol}`:''}, Kolel ${kolel} (la palabra como unidad viva), raíz digital secundaria ${digital(total)}.${resonance?` Resonancia conocida del valor ${total}: <strong>${resonance}</strong>. Igual valor no significa identidad automática: es una invitación a contemplar el puente simbólico.`:' Entre las resonancias clásicas más conocidas no figura este total; el mensaje nace, entonces, de sus letras y de su recorrido.'}</p>
     <p><strong>Composición:</strong> ${comp.join('; ')}.</p>
     ${pathList?`<p><strong>Senderos que toca:</strong> ${pathList}.</p>`:''}
     <p class="gem-note">Cada palabra guarda un mensaje según sus letras y su suma; recíbelo como materia de estudio y reflexión, no como sentencia cerrada sobre tu vida.</p>
@@ -163,7 +163,7 @@ function shemHTML(chars,total){
    <p>Los 72 Nombres son 72 raíces trilíteras que la tradición lee entretejiendo Éxodo 14:19-21: el versículo 19 en orden, el 20 invertido y el 21 en orden; cada columna de tres letras forma un Nombre. Al añadirles la terminación divina <strong>-iah</strong> (יה) o <strong>-el</strong> (אל) se forman los nombres de los 72 ángeles en las listas clásicas (las grafías varían según el autor).</p>
    ${exact.length?`<p><strong>Raíz contenida en tu palabra:</strong> ${exact.map(fmt).join(' · ')}. Es una conexión directa de letras: esa raíz trilítera vive dentro de tu nombre.</p>`:`<p><strong>Raíz contenida:</strong> ninguna raíz trilítera de los 72 aparece completa dentro de esta palabra; la conexión siguiente es por valor, no por letras contenidas.</p>`}
    ${byValue.length?`<p><strong>Resonancia por valor exacto:</strong> tu total ${total} coincide con el valor de la raíz de ${byValue.map(fmt).join(' · ')}.</p>`:''}
-   <p><strong>Nombre asociado por el ciclo de 72:</strong> ${fmt([assoc,idx])}. Se obtiene llevando tu total ${total} al ciclo de 72 (${total} → posición ${idx}). Es una correspondencia de estudio propuesta por SOPH IA para meditar tu nombre junto a ese Nombre; no es una asignación tradicional cerrada ni significa que ese sea «tu ángel» por obligación.</p>
+   <p><strong>Nombre asociado por el ciclo de 72:</strong> ${fmt([assoc,idx])}. Se obtiene llevando tu total ${total} al ciclo de 72 (${total} → posición ${idx}). Es una correspondencia de estudio para meditar tu nombre junto a ese Nombre; no es una asignación tradicional cerrada ni significa que ese sea «tu ángel» por obligación.</p>
    <p class="gem-note">Lee el Nombre asociado por sus tres letras: ${assoc[0].split('').map(c=>byChar[c].name+' ('+byChar[c].meaning.toLowerCase()+')').join(' · ')}. Ahí está el puente: las mismas letras que forman tu nombre participan del tejido de los 72.</p>
   </article>`;
 }
@@ -174,7 +174,7 @@ function calc(){
   let chars=clean(input.value); let latinHTML='';
   if(!chars.length && /[A-Za-z\u00c0-\u00ff]/.test(input.value)){
     const tr=transliterate(input.value); chars=clean(tr.hebrew);
-    if(chars.length) latinHTML=`<article class="gem-reflection"><p class="gem-reflection-kicker">✦ DEL CASTELLANO AL HEBREO</p><h3>${input.value.trim().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))} → <span class="heb">${tr.hebrew}</span></h3><p>Transliteración fonética consonántica (no traducción): se escriben las consonantes y las vocales largas como <em>matres lectionis</em> —a=א, i=י, o/u=ו, vocal final=ה—; la e breve interna y la h muda no llevan letra. Es una escritura posible del nombre en hebreo, no la única: otra ortografía daría otro valor, y eso se declara en vez de ocultarse.</p><p><strong>Reglas aplicadas:</strong> ${tr.trace.join(' · ')}</p></article>`;
+    if(chars.length) latinHTML=`<article class="gem-reflection"><p class="gem-reflection-kicker">✦ DEL CASTELLANO AL HEBREO</p><h3>${input.value.trim().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))} → <span class="heb">${tr.hebrew}</span></h3><p>Transliteración fonética consonántica (no traducción): se escriben las consonantes y las vocales largas como <em>matres lectionis</em> —a=א, i=י, o/u=ו, vocal final=ה—; la e breve interna y la h muda no llevan letra. Es una escritura posible del nombre en hebreo, no la única: otra ortografía daría otro valor.</p><p><strong>Reglas aplicadas:</strong> ${tr.trace.join(' · ')}</p></article>`;
   }
   if(!chars.length){out.innerHTML='<p class="gem-note">Escribe tu nombre en castellano —por ejemplo, Amor— o una palabra en hebreo; también puedes tocar las letras del teclado.</p>';return;}
   const hechrachi=stdValue(chars);
@@ -197,7 +197,7 @@ function calc(){
   </div>
   ${latinHTML}${reflectionHTML(chars,hechrachi,gadol,kolel)}${shemHTML(chars,hechrachi)}
   <table class="gem-table"><thead><tr><th>Letra</th><th>Nombre y significado</th><th>Valor</th><th>Correspondencia y simbolismo</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="gem-note"><strong>Precisión:</strong> esto no es numerología clásica ni reducción pitagórica de nombres escritos en castellano. La Gematría Hebraica suma las consonantes hebreas con sus valores tradicionales; dos palabras con igual valor se estudian como resonancia simbólica, no como identidad automática. La raíz digital se muestra solo como dato secundario (Mispar Katan Mispari), nunca sustituye al total.</p>`;
+  <p class="gem-note"><strong>Precisión:</strong> la Gematría Hebraica no es numerología clásica ni reducción pitagórica de nombres escritos en castellano: suma las consonantes hebreas con sus valores tradicionales; dos palabras con igual valor se estudian como resonancia simbólica, no como identidad automática. La raíz digital se muestra solo como dato secundario (Mispar Katan Mispari), nunca sustituye al total.</p>`;
 }
 function init(){
   const kb=$('gem-keyboard'), input=$('gem-input'); if(!kb||!input)return;

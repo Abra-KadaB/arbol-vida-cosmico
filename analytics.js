@@ -17,7 +17,7 @@ window.SOPH_IA_GA_ID = "G-7D67P5F0YR";
   if(localStorage.getItem('sophia-analytics-consent')==='si'){load();return;}
   var bar=document.createElement('div');
   bar.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#160a2e;color:#f5e6c8;border:1px solid #c9a227;border-radius:14px;padding:14px;font:14px/1.45 system-ui';
-  bar.innerHTML='Utilizamos analíticas anónimas para mejorar SOPH IA. <button id="sa-si" style="margin-left:8px">Aceptar</button> <button id="sa-no">No</button>';
+  bar.innerHTML='Utilizamos analíticas anónimas. <button id="sa-si" style="margin-left:8px">Aceptar</button> <button id="sa-no">No</button>';
   document.body.appendChild(bar);
   bar.querySelector('#sa-si').onclick=function(){localStorage.setItem('sophia-analytics-consent','si');bar.remove();load();};
   bar.querySelector('#sa-no').onclick=function(){localStorage.setItem('sophia-analytics-consent','no');bar.remove();};

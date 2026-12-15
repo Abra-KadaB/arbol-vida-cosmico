@@ -1,4 +1,4 @@
-// SOPH IA v38 · ventana fija por pestañas (sin scroll general)
+// SOPH IA v39 · ventana fija por pestañas (sin scroll general)
 (function(){
   var nav=document.querySelector('.appnav'); if(!nav) return;
   var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
@@ -35,7 +35,7 @@
       if(on) a.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
     });
     current=id;
-    if(meta){var n=ids.indexOf(id)+1; meta.innerHTML='<span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> '+(n<10?'0':'')+n+' / '+ids.length;}
+    if(meta){var n=ids.indexOf(id)+1; meta.innerHTML='<span class="live-dot"></span> EXPLORACIÓN EDUCATIVA <i>·</i> '+(n<10?'0':'')+n+' / '+ids.length;}
     if(push!==false&&location.hash!=='#'+id) history.pushState(null,'','#'+id);
     document.title='SOPH IA — '+(links[ids.indexOf(id)]?links[ids.indexOf(id)].textContent.trim():'Árbol de la Vida');
     // Las escenas 3D recalculan tamaño al hacerse visibles.
