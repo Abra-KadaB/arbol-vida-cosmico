@@ -91,12 +91,20 @@ function dominante(cartas){
   return mejor;
 }
 function bloque(kicker,titulo,parrafos,pregunta){
-  return `<article class="mensaje-especial">
-    <p class="mensaje-kicker">✦ ${esc(kicker)} ✦</p>
-    <h3>${esc(titulo)}</h3>
-    ${parrafos.map(p=>`<p>${p}</p>`).join('')}
-    ${pregunta?`<p class="mensaje-pregunta">${esc(pregunta)}</p>`:''}
-    <p class="mensaje-firma">— Tu aprendiz eterno, que también sigue aprendiendo a leerse.</p>
+  /* v54: estilos en línea a propósito — el mensaje se ve aunque el
+     navegador sirva un style.css viejo desde la caché de la app. */
+  const caja='display:block;visibility:visible;opacity:1;grid-column:1/-1;order:-1;position:relative;overflow:hidden;text-align:center;padding:clamp(24px,4vw,42px);border:1px solid rgba(212,175,55,.65);border-radius:10px;background:linear-gradient(160deg,rgba(38,22,72,.95),rgba(12,14,26,.97));box-shadow:0 0 34px rgba(124,58,237,.25)';
+  const kick='margin:0 0 10px;color:#d4af37;font-size:11px;letter-spacing:2.6px;text-transform:uppercase;text-align:center';
+  const tit='margin:0 auto 16px;max-width:760px;color:#f0d99a;font:500 clamp(24px,3.4vw,38px)/1.25 Cinzel,serif;text-align:center';
+  const par='max-width:780px;margin:0 auto 14px;color:#ddd6ea;font-size:15.5px;line-height:1.85;text-align:center';
+  const pre='max-width:780px;margin:20px auto 14px;padding:16px 20px;border:1px solid rgba(212,175,55,.45);border-radius:18px;background:rgba(212,175,55,.08);color:#f5e3ae;font:italic 500 clamp(16px,2.2vw,20px)/1.5 Georgia,serif;text-align:center';
+  const fir='max-width:780px;margin:18px auto 0;color:#a99bc4;font-size:13px;font-style:italic;text-align:center';
+  return `<article class="mensaje-especial" style="${caja}">
+    <p class="mensaje-kicker" style="${kick}">✦ ${esc(kicker)} ✦</p>
+    <h3 style="${tit}">${esc(titulo)}</h3>
+    ${parrafos.map(p=>`<p style="${par}">${p}</p>`).join('')}
+    ${pregunta?`<p class="mensaje-pregunta" style="${pre}">${esc(pregunta)}</p>`:''}
+    <p class="mensaje-firma" style="${fir}">— Tu aprendiz eterno, que también sigue aprendiendo a leerse.</p>
   </article>`;
 }
 function voz(c){return VOCES[c.numero]||{gancho:'',mensaje:'',pregunta:''};}

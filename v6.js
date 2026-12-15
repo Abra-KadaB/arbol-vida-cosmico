@@ -23,7 +23,7 @@ function majorCard(c,pos){
 const btnCeltic=$('btn-celtic');
 if(btnCeltic)btnCeltic.addEventListener('click',()=>{
   const m=[...EDU.arcanos].sort(()=>Math.random()-.5).slice(0,10);
-  $('celtic-out').innerHTML=m.map((c,i)=>majorCard(c,CELTIC[i])).join('')+(window.MENSAJE_TAROT?window.MENSAJE_TAROT.celtica(m):'');
+  $('celtic-out').innerHTML=(window.MENSAJE_TAROT?window.MENSAJE_TAROT.celtica(m):'')+m.map((c,i)=>majorCard(c,CELTIC[i])).join('');
   $('celtic-out').scrollIntoView({behavior:'smooth',block:'start'});
 });
 

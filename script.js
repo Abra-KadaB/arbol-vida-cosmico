@@ -376,13 +376,14 @@ eduCards('adam-grid', EDU.adam,
     const hoy=new Date(); fechaDia=claveFecha(hoy);
     const semilla=hoy.getFullYear()*10000+(hoy.getMonth()+1)*100+hoy.getDate();
     const c=EDU.arcanos[semilla%EDU.arcanos.length];
-    out.innerHTML=tcard(c,'Carta del día · '+hoy.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}))+(window.MENSAJE_TAROT?window.MENSAJE_TAROT.dia(c):'');
+    out.innerHTML=(window.MENSAJE_TAROT?window.MENSAJE_TAROT.dia(c):'')+tcard(c,'Carta del día · '+hoy.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}));
   }
   function tres(){
     mostrandoDia=false;
     const m=[...EDU.arcanos].sort(()=>Math.random()-.5).slice(0,3);
     const pos=['Raíz — de dónde viene','Presente — dónde estás','Consejo — hacia dónde mirar'];
-    out.innerHTML=m.map((c,i)=>tcard(c,pos[i])).join('')+(window.MENSAJE_TAROT?window.MENSAJE_TAROT.tres(m):'');
+    out.innerHTML=(window.MENSAJE_TAROT?window.MENSAJE_TAROT.tres(m):'')+m.map((c,i)=>tcard(c,pos[i])).join('');
+    out.scrollIntoView({behavior:'smooth',block:'start'});
   }
   /* Renovación exacta a las 00:00 locales, sin recargar la app.
      Si el dispositivo duerme o el navegador retrasa el temporizador,
