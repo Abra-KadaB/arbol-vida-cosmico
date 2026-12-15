@@ -1,4 +1,4 @@
-/* SOPH IA v40 · biblioteca con portadas centradas y adaptables */
+/* SOPH IA v41 · biblioteca con portadas centradas y adaptables */
 #biblioteca .lock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;align-items:stretch}
 #biblioteca .lock-card{display:flex;flex-direction:column;align-items:center;text-align:center}
 #biblioteca .book-cover{position:relative;margin:0 auto 14px;width:min(100%,220px);aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:6px;overflow:hidden}
