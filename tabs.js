@@ -1,4 +1,4 @@
-// SOPH IA v35 · ventana fija por pestañas (sin scroll general)
+// SOPH IA v36 · ventana fija por pestañas (sin scroll general)
 (function(){
   var nav=document.querySelector('.appnav'); if(!nav) return;
   var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));

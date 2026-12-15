@@ -1,0 +1,46 @@
+/* SOPH IA v36 · responsive audit: centrado, sin desbordes ni solapes */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%}
+.spa-panel,.edu,.mothers,.paths,.layout{min-width:0;max-width:100%}
+.spa-panel>*{min-width:0;max-width:100%}
+h1,h2,h3,p,small,strong,em,button,a,td,th,dt,dd{overflow-wrap:anywhere}
+.edu-grid,.tarot-grid,.path-grid,.v6-grid,.lock-grid,.celtic-grid,.tirada-grid,.gem-results,.horo-cols,.admin-grid,.account-meta{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.tarot-grid{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+.path-grid,.v6-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.celtic-grid,.tirada-grid,.horo-cols,.admin-grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%}
+.layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.8fr) minmax(0,.82fr);width:100%;margin-inline:auto}
+.universe,.adam-stage{width:100%;max-width:1100px;margin-inline:auto}
+#scene,#adam-scene{inset:0}
+.scene-label,.scene-bottom{flex-wrap:wrap;gap:4px 8px}
+@media(max-width:1000px){
+ .layout{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+ .details{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .topbar{gap:10px}.brand{min-width:0}.top-meta{text-align:right;overflow-wrap:anywhere}
+ main.layout.spa-panel.active{display:flex!important;flex-direction:column;align-items:stretch}
+ .layout{padding:18px 16px 28px;gap:18px}
+ .intro{display:block;text-align:center;padding:0}
+ .intro .eyebrow{margin-bottom:10px}
+ .intro h1{font-size:clamp(34px,11vw,44px);letter-spacing:-1px}
+ .intro-copy{margin:14px auto 0;max-width:34ch;font-size:12px}
+ .color-legend{text-align:left;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .universe{order:2;width:100%;height:min(58dvh,560px);min-height:380px;margin-inline:auto}
+ .details{order:3;width:100%;text-align:left}
+ .scene-label{left:12px;right:12px;top:12px;justify-content:center;text-align:center}
+ .scene-bottom{left:10px;right:10px;bottom:10px;justify-content:center;text-align:center}
+ .compass{display:none}
+ .adam-stage{height:min(62dvh,620px);min-height:420px}
+ .edu-grid,.tarot-grid,.path-grid,.v6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mother-grid,.horo-cols,.celtic-grid,.tirada-grid{grid-template-columns:minmax(0,1fr)}
+ .tarot-detail-flex{align-items:center}
+ .footer{flex-wrap:wrap;justify-content:center;text-align:center}
+}
+@media(max-width:380px){
+ .edu-grid,.tarot-grid,.path-grid,.v6-grid,.color-legend{grid-template-columns:minmax(0,1fr)}
+ .universe{min-height:340px}.adam-stage{min-height:380px}
+ .appnav a{font-size:10px;padding:7px 10px}
+}

@@ -20,7 +20,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.055;
 controls.enablePan = false;
 controls.minDistance = 9;
-controls.maxDistance = 23;
+controls.maxDistance = 34;
 controls.autoRotate = true;
 controls.autoRotateSpeed = 0.28;
 
@@ -195,8 +195,13 @@ document.getElementById('reset-view').addEventListener('click',()=>{
   controls.reset(); camera.position.copy(defaultCamera); controls.target.set(0,0,0); resetSelection();
 });
 function resize(){
-  const w=container.clientWidth,h=container.clientHeight;
-  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+  const w=container.clientWidth,h=container.clientHeight; if(!w||!h) return;
+  camera.aspect=w/h;
+  const fit=Math.max(6.15/Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),4.15/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect));
+  const dir=camera.position.clone().sub(controls.target).normalize();
+  camera.position.copy(controls.target).add(dir.multiplyScalar(Math.max(15.8,fit)));
+  defaultCamera.copy(camera.position);
+  camera.updateProjectionMatrix();renderer.setSize(w,h);
 }
 window.addEventListener('resize',resize);resize();
 
@@ -388,7 +393,7 @@ eduCards('adam-grid', EDU.adam,
   el.appendChild(ren2.domElement);
   const ctl2=new OrbitControls(cam2,ren2.domElement);
   ctl2.enableDamping=true; ctl2.dampingFactor=.06; ctl2.enablePan=false;
-  ctl2.minDistance=6; ctl2.maxDistance=17; ctl2.autoRotate=true; ctl2.autoRotateSpeed=.7;
+  ctl2.minDistance=6; ctl2.maxDistance=26; ctl2.autoRotate=true; ctl2.autoRotateSpeed=.7;
   ctl2.target.set(0,.1,0);
   scene2.add(new THREE.HemisphereLight(0xdfe8ff,0x2a1e14,.85));
   const pl=new THREE.PointLight(0xffe6c4,16,32); pl.position.set(3.5,4.5,7); scene2.add(pl);
@@ -716,7 +721,7 @@ eduCards('adam-grid', EDU.adam,
         <h4>Meditación</h4><p>${esc(zone.meditation)}</p>`:'<p>Signo del cuerpo cósmico, de la cabeza a los pies.</p>'}`);
     }
   });
-  function resize2(){const w=el.clientWidth,h=el.clientHeight;cam2.aspect=w/h;cam2.updateProjectionMatrix();ren2.setSize(w,h);}
+  function resize2(){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;cam2.aspect=w/h;const fit=Math.max(4.6/Math.tan(THREE.MathUtils.degToRad(cam2.fov/2)),3.4/(Math.tan(THREE.MathUtils.degToRad(cam2.fov/2))*cam2.aspect));const dir=cam2.position.clone().sub(ctl2.target).normalize();cam2.position.copy(ctl2.target).add(dir.multiplyScalar(Math.max(11.5,fit)));cam2.updateProjectionMatrix();ren2.setSize(w,h);}
   window.addEventListener('resize',resize2); resize2();
   const clock2=new THREE.Clock(); let visible=true;
   new IntersectionObserver(en=>{visible=en[0].isIntersecting;}).observe(el);

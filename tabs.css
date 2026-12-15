@@ -1,4 +1,4 @@
-/* SOPH IA v35 · ventana fija por pestañas, sin scroll general */
+/* SOPH IA v36 · ventana fija por pestañas, sin scroll general */
 html,body{height:100dvh;overflow:hidden}
 body{display:grid;grid-template-rows:auto auto minmax(0,1fr);position:relative;isolation:isolate;background:radial-gradient(1100px 650px at 72% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(900px 600px at 8% 110%,rgba(212,175,55,.14),transparent 55%),radial-gradient(ellipse at 57% 48%,#111a2a 0%,#090e18 43%,#070910 100%)}
 body::before,body::after{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background-repeat:repeat}
