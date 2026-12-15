@@ -2,7 +2,7 @@
 <html lang="es" style="background:#000">
 <head>
   <meta charset="UTF-8" />
-  <link rel="preload" as="script" href="intro-data.js?v=44" fetchpriority="high" />
+  <link rel="preload" as="script" href="intro-data.js?v=45" fetchpriority="high" />
 <style>
 #intro-overlay{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
 #intro-overlay.gone{opacity:0;pointer-events:none}
@@ -26,18 +26,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=44" />
-  <link rel="stylesheet" href="v6.css?v=44" />
-  <link rel="stylesheet" href="accounts.css?v=44" />
-  <link rel="stylesheet" href="horoscopos.css?v=44" />
-  <link rel="stylesheet" href="gematria.css?v=44" />
-  <link rel="stylesheet" href="tabs.css?v=44" />
-  <link rel="stylesheet" href="responsive.css?v=44" />
-  <link rel="stylesheet" href="biblioteca.css?v=44" />
-  <link rel="manifest" href="manifest.webmanifest?v=44" />
-  <link rel="icon" href="logo-soph-ia.svg?v=44" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="logo-soph-ia.svg?v=44" />
-  <meta property="og:image" content="logo-soph-ia.svg?v=44" />
+  <link rel="stylesheet" href="style.css?v=45" />
+  <link rel="stylesheet" href="v6.css?v=45" />
+  <link rel="stylesheet" href="accounts.css?v=45" />
+  <link rel="stylesheet" href="horoscopos.css?v=45" />
+  <link rel="stylesheet" href="gematria.css?v=45" />
+  <link rel="stylesheet" href="tabs.css?v=45" />
+  <link rel="stylesheet" href="responsive.css?v=45" />
+  <link rel="stylesheet" href="biblioteca.css?v=45" />
+  <link rel="manifest" href="manifest.webmanifest?v=45" />
+  <link rel="icon" href="logo-soph-ia.svg?v=45" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="logo-soph-ia.svg?v=45" />
+  <meta property="og:image" content="logo-soph-ia.svg?v=45" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style id="biblioteca-v42">
@@ -51,6 +51,12 @@
 @media(max-width:900px){#biblioteca .lock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#biblioteca .book-cover{width:min(100%,240px)}}
 @media(max-width:640px){#biblioteca .lock-grid{grid-template-columns:minmax(0,1fr);gap:16px}#biblioteca .lock-card{padding:20px 16px}#biblioteca .book-cover{width:min(74vw,300px)}}
 </style>
+<style id="install-v45">
+#install-app{display:block;margin:22px auto 6px;text-align:center}
+#btn-install-app{background:linear-gradient(180deg,rgba(240,205,110,.96),rgba(199,154,46,.96));color:#241239;border:1px solid rgba(255,236,170,.8);border-radius:999px;padding:13px 34px;font:600 16px Cinzel,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 20px rgba(212,175,55,.4)}
+#btn-install-app:hover{filter:brightness(1.06)}
+#install-help{max-width:560px;margin:12px auto 0;color:#e9d9a8;font:400 15px 'DM Sans',sans-serif;line-height:1.55}
+</style>
 </head>
 <body style="background:#000">
 <div id="intro-overlay" role="dialog" aria-label="Introducción SOPH IA">
@@ -59,13 +65,13 @@
   <button id="intro-skip" type="button">Saltar ›</button>
   <button id="intro-enter" type="button">ENTRAR</button>
 </div>
-<script src="intro-data.js?v=44"></script>
-<script src="intro.js?v=44"></script>
+<script src="intro-data.js?v=45"></script>
+<script src="intro.js?v=45"></script>
   <div class="ambient ambient-a"></div>
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="logo-soph-ia.svg?v=44" alt="Logo original SOPH IA" />
+      <img class="brand-logo" src="logo-soph-ia.svg?v=45" alt="Logo original SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN EDUCATIVA <i>·</i> 01 / 10</div>
@@ -84,6 +90,10 @@
       <button id="btn-celtic" type="button">✚ Cruz Celta · 10 cartas</button>
     </div>
     <div id="tirada-out" class="tirada-grid" aria-live="polite"></div>
+    <div id="install-app">
+      <button id="btn-install-app" type="button">📲 Instalar app</button>
+      <p id="install-help" hidden></p>
+    </div>
     <div id="celtic-out" class="celtic-grid" aria-live="polite"></div>
   </section>
   <main class="layout" id="arbol">
@@ -363,7 +373,7 @@
     <p class="section-copy">SOPH IA es de uso libre, sin cuota fija. Si te sirve, puedes apoyar con un donativo voluntario por GoFundMe: al verificarse tu donativo por correo, se activa tu acceso a las descargas en PDF de la biblioteca durante una semana; transcurrida esa semana, el acceso se cierra y puedes volver a donar para abrirlo de nuevo. La activación es manual: tras tu donativo, Frater lo confirma por correo y se activa tu acceso semanal.</p>
     <p>
       <a id="btn-donate" class="v6-btn" href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">💛 Donar por GoFundMe</a>
-      <button id="btn-install" class="v6-btn" type="button" style="display:none">📲 Instalar la app</button>
+      
     </p>
     <div id="donate-msg" class="donate-msg" role="status">Gracias por tu donativo. En un máximo de dos horas tendrás acceso a los archivos en PDF.</div>
     <div class="lock-grid">
@@ -400,16 +410,17 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=44"></script>
-  <script src="data-menores.js?v=44"></script>
-  <script src="v6.js?v=44"></script>
-  <script src="horoscopos.js?v=44"></script>
-  <script src="gematria.js?v=44"></script>
-  <script src="accounts-config.js?v=44"></script>
-  <script src="accounts.js?v=44"></script>
-  <script type="module" src="script.js?v=44"></script>
-<script src="security.js?v=44"></script>
-<script src="analytics.js?v=44"></script>
-<script src="tabs.js?v=44"></script>
+  <script src="data-edu.js?v=45"></script>
+  <script src="data-menores.js?v=45"></script>
+  <script src="v6.js?v=45"></script>
+  <script src="horoscopos.js?v=45"></script>
+  <script src="gematria.js?v=45"></script>
+  <script src="accounts-config.js?v=45"></script>
+  <script src="accounts.js?v=45"></script>
+  <script type="module" src="script.js?v=45"></script>
+<script src="security.js?v=45"></script>
+<script src="analytics.js?v=45"></script>
+<script src="tabs.js?v=45"></script>
+<script src="install.js?v=45"></script>
 </body>
 </html>

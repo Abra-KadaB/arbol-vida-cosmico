@@ -334,10 +334,5 @@ document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',(
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 }
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('btn-install');if(b)b.style.display='inline-block';});
-const btnInstall=$('btn-install');
-if(btnInstall)btnInstall.addEventListener('click',async()=>{
-  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;btnInstall.style.display='none';}
-});
+/* Instalación: install.js (botón bajo la Carta del Día) */
 })();
