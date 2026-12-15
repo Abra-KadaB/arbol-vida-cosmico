@@ -1,11 +1,10 @@
-/* SOPH IA v41 · biblioteca con portadas centradas y adaptables */
-#biblioteca .lock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;align-items:stretch}
-#biblioteca .lock-card{display:flex;flex-direction:column;align-items:center;text-align:center}
-#biblioteca .book-cover{position:relative;margin:0 auto 14px;width:min(100%,220px);aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+/* SOPH IA v42 · portadas grandes centradas (critico tambien inline en index) */
+#biblioteca .lock-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;align-items:stretch}
+#biblioteca .lock-card{display:flex!important;flex-direction:column;align-items:center;text-align:center}
+#biblioteca .book-cover{position:relative;display:block;margin:0 auto 16px;width:min(100%,260px);aspect-ratio:2/3;background:rgba(0,0,0,.35);border:1px solid rgba(212,175,55,.45);border-radius:8px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 #biblioteca .book-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;margin:0 auto}
-#biblioteca .book-cover .lock{position:absolute;right:8px;bottom:8px;font-size:20px;line-height:1;background:rgba(8,11,18,.72);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:6px}
-#biblioteca .lock-card strong{text-align:center}
+#biblioteca .book-cover .lock{position:absolute;right:10px;bottom:10px;font-size:20px;line-height:1;background:rgba(8,11,18,.78);border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px}
+#biblioteca .lock-card strong{display:block;text-align:center}
 #biblioteca .lock-card .v6-btn{margin-top:auto}
-@media(max-width:900px){#biblioteca .lock-grid{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}#biblioteca .book-cover{width:min(100%,200px)}}
-@media(max-width:640px){#biblioteca .lock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#biblioteca .lock-card{padding:14px 10px}#biblioteca .book-cover{width:min(100%,170px)}}
-@media(max-width:380px){#biblioteca .lock-grid{grid-template-columns:minmax(0,1fr)}#biblioteca .book-cover{width:min(78vw,220px)}}
+@media(max-width:900px){#biblioteca .lock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#biblioteca .book-cover{width:min(100%,240px)}}
+@media(max-width:640px){#biblioteca .lock-grid{grid-template-columns:minmax(0,1fr);gap:16px}#biblioteca .lock-card{padding:20px 16px}#biblioteca .book-cover{width:min(74vw,300px)}}
