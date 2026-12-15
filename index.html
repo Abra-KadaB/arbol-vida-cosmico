@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=36" />
-  <link rel="stylesheet" href="v6.css?v=36" />
-  <link rel="stylesheet" href="accounts.css?v=36" />
-  <link rel="stylesheet" href="horoscopos.css?v=36" />
-  <link rel="stylesheet" href="gematria.css?v=36" />
-  <link rel="stylesheet" href="tabs.css?v=36" />
-  <link rel="stylesheet" href="responsive.css?v=36" />
-  <link rel="manifest" href="manifest.webmanifest?v=36" />
-  <link rel="icon" href="icon.svg?v=36" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=37" />
+  <link rel="stylesheet" href="v6.css?v=37" />
+  <link rel="stylesheet" href="accounts.css?v=37" />
+  <link rel="stylesheet" href="horoscopos.css?v=37" />
+  <link rel="stylesheet" href="gematria.css?v=37" />
+  <link rel="stylesheet" href="tabs.css?v=37" />
+  <link rel="stylesheet" href="responsive.css?v=37" />
+  <link rel="manifest" href="manifest.webmanifest?v=37" />
+  <link rel="icon" href="icon.svg?v=37" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style>
@@ -29,10 +29,11 @@
 #intro-overlay.gone{opacity:0;pointer-events:none}
 #intro-video{width:100%;height:100%;object-fit:cover;cursor:pointer}
 @media(min-width:700px){#intro-video{object-fit:contain}}
-#intro-sound{position:absolute;top:18px;left:18px;background:rgba(10,6,24,.65);color:#e9d9a8;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:9px 18px;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
-#intro-skip{position:absolute;top:18px;right:18px;background:rgba(10,6,24,.65);color:#e9d9a8;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:9px 18px;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
-#intro-enter{position:absolute;left:50%;bottom:9%;transform:translateX(-50%) scale(.92);background:linear-gradient(180deg,#f0cd6e,#c79a2e);color:#241239;border:none;border-radius:999px;padding:16px 58px;font:600 24px Cinzel,serif;letter-spacing:.22em;cursor:pointer;box-shadow:0 0 34px rgba(212,175,55,.75);opacity:0;pointer-events:none;transition:all .45s}
-#intro-enter.show{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+#intro-sound{position:absolute;top:18px;left:18px;background:rgba(10,6,24,.65);color:#e9d9a8;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:7px 15px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+#intro-skip{position:absolute;top:18px;right:18px;background:rgba(10,6,24,.65);color:#e9d9a8;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:7px 15px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+#intro-enter{position:absolute;left:50%;bottom:7.5%;transform:translateX(-50%) translateY(6px);background:linear-gradient(180deg,rgba(240,205,110,.96),rgba(199,154,46,.96));color:#241239;border:1px solid rgba(255,236,170,.75);border-radius:999px;padding:10px 34px 10px 38px;font:600 15px Cinzel,serif;letter-spacing:.28em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 20px rgba(212,175,55,.45);opacity:0;pointer-events:none;transition:opacity .45s,transform .45s,box-shadow .25s}
+#intro-enter:hover{box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 26px rgba(212,175,55,.6)}
+#intro-enter.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -46,7 +47,7 @@
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="icon.svg?v=36" alt="Logo SOPH IA" />
+      <img class="brand-logo" src="icon.svg?v=37" alt="Logo SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
@@ -379,18 +380,18 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=36"></script>
-  <script src="data-menores.js?v=36"></script>
-  <script src="v6.js?v=36"></script>
-  <script src="horoscopos.js?v=36"></script>
-  <script src="gematria.js?v=36"></script>
-  <script src="accounts-config.js?v=36"></script>
-  <script src="accounts.js?v=36"></script>
-  <script type="module" src="script.js?v=36"></script>
-<script src="security.js?v=36"></script>
-<script src="analytics.js?v=36"></script>
-<script src="intro-data.js?v=36"></script>
-<script src="intro.js?v=36"></script>
-<script src="tabs.js?v=36"></script>
+  <script src="data-edu.js?v=37"></script>
+  <script src="data-menores.js?v=37"></script>
+  <script src="v6.js?v=37"></script>
+  <script src="horoscopos.js?v=37"></script>
+  <script src="gematria.js?v=37"></script>
+  <script src="accounts-config.js?v=37"></script>
+  <script src="accounts.js?v=37"></script>
+  <script type="module" src="script.js?v=37"></script>
+<script src="security.js?v=37"></script>
+<script src="analytics.js?v=37"></script>
+<script src="intro-data.js?v=37"></script>
+<script src="intro.js?v=37"></script>
+<script src="tabs.js?v=37"></script>
 </body>
 </html>

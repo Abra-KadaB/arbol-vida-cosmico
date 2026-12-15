@@ -1,4 +1,4 @@
-/* SOPH IA v36 · responsive audit: centrado, sin desbordes ni solapes */
+/* SOPH IA v37 · responsive audit: centrado, sin desbordes ni solapes */
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
 img,video,canvas,svg{max-width:100%}
