@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=28" />
-  <link rel="stylesheet" href="v6.css?v=28" />
-  <link rel="stylesheet" href="accounts.css?v=28" />
-  <link rel="stylesheet" href="horoscopos.css?v=28" />
-  <link rel="manifest" href="manifest.webmanifest?v=28" />
-  <link rel="icon" href="icon.svg?v=28" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=29" />
+  <link rel="stylesheet" href="v6.css?v=29" />
+  <link rel="stylesheet" href="accounts.css?v=29" />
+  <link rel="stylesheet" href="horoscopos.css?v=29" />
+  <link rel="stylesheet" href="gematria.css?v=29" />
+  <link rel="manifest" href="manifest.webmanifest?v=29" />
+  <link rel="icon" href="icon.svg?v=29" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 <style>
@@ -39,14 +40,14 @@
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="icon.svg?v=28" alt="Logo SOPH IA" />
+      <img class="brand-logo" src="icon.svg?v=29" alt="Logo SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN INTERACTIVA <i>·</i> 01 / 10</div>
   </header>
 
     <nav class="appnav" aria-label="Secciones de SOPH IA">
-    <a href="#tiradas">☉ Tiradas · Carta del Día</a><a href="#horoscopos">♈ Horóscopos</a><a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#adam">Adam Kadmon</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#cuenta">Mi cuenta</a><a href="#biblioteca">Biblioteca</a>
+    <a href="#horoscopos">♈ Horóscopos</a><a href="#tiradas">☉ Tiradas · Carta del Día</a><a href="#adam">Adam Kadmon</a><a href="#arbol">Árbol 3D</a><a href="#escuela">Sephiroth</a><a href="#cromatica">Cromática y planetas</a><a href="#qliphoth">Qliphoth</a><a href="#senderos">22 Senderos</a><a href="#tarot">Tarot Abrakadab</a><a href="#menores">Arcanos Menores</a><a href="#cielo">Luna y horas</a><a href="#ruta">Ruta MAAT</a><a href="#practica">Práctica</a><a href="#gematria">Gematría Hebraica</a><a href="#cuenta">Mi cuenta</a><a href="#biblioteca">Biblioteca</a>
   </nav>
   <section class="edu" id="tiradas" aria-label="Tiradas del Tarot Abrakadab 232">
     <p class="eyebrow">TAROT ABRAKADAB 232 · PRÁCTICA DIARIA</p>
@@ -235,6 +236,31 @@
     <button id="btn-diary-save" class="v6-btn" type="button">Guardar entrada</button>
     <div id="diary-list"></div>
   </section>
+  <section class="edu" id="gematria" aria-label="Calculadora de Gematría Hebraica">
+    <p class="eyebrow">CÁBALA · LETRA, NÚMERO Y SÍMBOLO</p>
+    <h2>Gematría Hebraica</h2>
+    <p class="section-copy">Calculadora auténtica sobre las consonantes hebreas, sin numerología clásica: valores tradicionales 1–400, formas finales, Mispar Gadol, Mispar Katan, Mispar Siduri, Atbash, Albam y Kolel, con significado, correspondencia y simbolismo de cada letra.</p>
+    <label for="gem-input">Palabra o frase en hebreo</label>
+    <input id="gem-input" class="gem-input" type="text" dir="rtl" lang="he" value="שלום" autocomplete="off" placeholder="שלום">
+    <div id="gem-keyboard" class="gem-keyboard" aria-label="Teclado hebreo"></div>
+    <div class="gem-actions"><button id="gem-back" class="v6-btn" type="button">⌫ Borrar letra</button><button id="gem-clear" class="v6-btn" type="button">Limpiar</button></div>
+    <div class="gem-examples" aria-label="Ejemplos">
+      <button class="v6-btn" type="button" data-gem-example="אהבה">אהבה · Amor = 13</button>
+      <button class="v6-btn" type="button" data-gem-example="אחד">אחד · Uno = 13</button>
+      <button class="v6-btn" type="button" data-gem-example="חיים">חיים · Vida = 68</button>
+      <button class="v6-btn" type="button" data-gem-example="תורה">תורה · Torá = 611</button>
+      <button class="v6-btn" type="button" data-gem-example="משיח">משיח · Mesías = 358</button>
+      <button class="v6-btn" type="button" data-gem-example="נחש">נחש · Serpiente = 358</button>
+      <button class="v6-btn" type="button" data-gem-example="אלהים">אלהים · Elohim = 86</button>
+      <button class="v6-btn" type="button" data-gem-example="אמת">אמת · Verdad = 441</button>
+      <button class="v6-btn" type="button" data-gem-example="קבלה">קבלה · Cábala = 137</button>
+    </div>
+    <article id="gem-out" class="edu-detail" aria-live="polite"></article>
+    <div class="edu-detail">
+      <h3>Cómo leer el resultado</h3>
+      <p><strong>Mispar Hechrachi</strong> es el valor estándar y principal. <strong>Mispar Gadol</strong> solo cambia las finales (ך 500, ם 600, ן 700, ף 800, ץ 900). <strong>Atbash</strong> y <strong>Albam</strong> son sustituciones tradicionales del alefato, útiles para estudiar palabras espejo. Que dos palabras compartan valor abre una correspondencia para contemplar; no prueba por sí solo que signifiquen lo mismo.</p>
+    </div>
+  </section>
   <section class="edu" id="cuenta" aria-label="Mi cuenta SOPH IA">
     <p class="eyebrow">SOPH IA · TU CAMINO GUARDADO</p>
     <h2>Mi cuenta</h2>
@@ -339,15 +365,16 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=28"></script>
-  <script src="data-menores.js?v=28"></script>
-  <script src="v6.js?v=28"></script>
-  <script src="horoscopos.js?v=28"></script>
-  <script src="accounts-config.js?v=28"></script>
-  <script src="accounts.js?v=28"></script>
-  <script type="module" src="script.js?v=28"></script>
-<script src="analytics.js?v=28"></script>
-<script src="intro-data.js?v=28"></script>
+  <script src="data-edu.js?v=29"></script>
+  <script src="data-menores.js?v=29"></script>
+  <script src="v6.js?v=29"></script>
+  <script src="horoscopos.js?v=29"></script>
+  <script src="gematria.js?v=29"></script>
+  <script src="accounts-config.js?v=29"></script>
+  <script src="accounts.js?v=29"></script>
+  <script type="module" src="script.js?v=29"></script>
+<script src="analytics.js?v=29"></script>
+<script src="intro-data.js?v=29"></script>
 <script>
 (function(){var o=document.getElementById('intro-overlay'),v=document.getElementById('intro-video'),e=document.getElementById('intro-enter'),k=document.getElementById('intro-skip'),snd=document.getElementById('intro-sound');
 if(new URLSearchParams(location.search).has('nointro')){o.remove();return;}

@@ -1,0 +1,14 @@
+.gem-input{width:100%;box-sizing:border-box;background:rgba(20,14,40,.75);border:1px solid rgba(212,175,55,.55);border-radius:14px;color:#f3e9c8;font-size:30px;padding:16px;text-align:center;direction:rtl}
+.gem-keyboard{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:16px 0;direction:rtl}
+.gem-key{min-width:48px;padding:9px 6px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:rgba(60,40,110,.35);color:#f3e9c8;font-size:24px;cursor:pointer}
+.gem-key small{display:block;font-size:10px;color:#cbbd8a;direction:ltr}
+.gem-key:hover{background:rgba(120,85,200,.45)}
+.gem-actions,.gem-examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.gem-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.gem-card{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:14px;background:rgba(25,16,50,.55)}
+.gem-card strong{font-size:34px;color:#f0cd6e;display:block}
+.gem-card .gem-word{font-size:28px;direction:rtl;color:#e9d9a8}
+.gem-table{width:100%;border-collapse:collapse;margin:14px 0}
+.gem-table th,.gem-table td{border-bottom:1px solid rgba(212,175,55,.22);padding:9px 7px;text-align:left;vertical-align:top}
+.gem-table .heb{font-size:28px;color:#f0cd6e}
+.gem-note{opacity:.88;line-height:1.55}
