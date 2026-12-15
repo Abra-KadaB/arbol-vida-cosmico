@@ -1,34 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="background:#000">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vnXqA6cVjZVO5hNromGRg9sH8MtuXzrL4muHwBurjF0=' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://d2xsxph8kpxj0f.cloudfront.net https://www.google-analytics.com; media-src 'self' data: blob:; connect-src 'self' https://ciruxhxezfejmpmbwmfs.supabase.co wss://ciruxhxezfejmpmbwmfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self), payment=(), usb=()" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080b12" />
-  <meta name="description" content="SOPH IA: exploración tridimensional y educativa del Árbol de la Vida, Tarot Abrakadab 232 y Adam Kadmon." />
-  <title>SOPH IA — Árbol de la Vida</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=43" />
-  <link rel="stylesheet" href="v6.css?v=43" />
-  <link rel="stylesheet" href="accounts.css?v=43" />
-  <link rel="stylesheet" href="horoscopos.css?v=43" />
-  <link rel="stylesheet" href="gematria.css?v=43" />
-  <link rel="stylesheet" href="tabs.css?v=43" />
-  <link rel="stylesheet" href="responsive.css?v=43" />
-  <link rel="stylesheet" href="biblioteca.css?v=43" />
-  <link rel="manifest" href="manifest.webmanifest?v=43" />
-  <link rel="icon" href="logo-soph-ia.svg?v=43" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="logo-soph-ia.svg?v=43" />
-  <meta property="og:image" content="logo-soph-ia.svg?v=43" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="preload" as="script" href="intro-data.js?v=44" fetchpriority="high" />
 <style>
-#intro-overlay{position:fixed;inset:0;z-index:9999;background:#05030c;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+#intro-overlay{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
 #intro-overlay.gone{opacity:0;pointer-events:none}
 #intro-video{width:100%;height:100%;object-fit:cover;cursor:pointer}
 @media(min-width:700px){#intro-video{object-fit:contain}}
@@ -38,6 +14,32 @@
 #intro-enter:hover{box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 26px rgba(212,175,55,.6)}
 #intro-enter.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 </style>
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vnXqA6cVjZVO5hNromGRg9sH8MtuXzrL4muHwBurjF0=' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://d2xsxph8kpxj0f.cloudfront.net https://www.google-analytics.com; media-src 'self' data: blob:; connect-src 'self' https://ciruxhxezfejmpmbwmfs.supabase.co wss://ciruxhxezfejmpmbwmfs.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self), payment=(), usb=()" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="SOPH IA: exploración tridimensional y educativa del Árbol de la Vida, Tarot Abrakadab 232 y Adam Kadmon." />
+  <title>SOPH IA — Árbol de la Vida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=44" />
+  <link rel="stylesheet" href="v6.css?v=44" />
+  <link rel="stylesheet" href="accounts.css?v=44" />
+  <link rel="stylesheet" href="horoscopos.css?v=44" />
+  <link rel="stylesheet" href="gematria.css?v=44" />
+  <link rel="stylesheet" href="tabs.css?v=44" />
+  <link rel="stylesheet" href="responsive.css?v=44" />
+  <link rel="stylesheet" href="biblioteca.css?v=44" />
+  <link rel="manifest" href="manifest.webmanifest?v=44" />
+  <link rel="icon" href="logo-soph-ia.svg?v=44" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="logo-soph-ia.svg?v=44" />
+  <meta property="og:image" content="logo-soph-ia.svg?v=44" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
 <style id="biblioteca-v42">
 #biblioteca .lock-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;align-items:stretch}
 #biblioteca .lock-card{display:flex!important;flex-direction:column;align-items:center;text-align:center}
@@ -50,18 +52,20 @@
 @media(max-width:640px){#biblioteca .lock-grid{grid-template-columns:minmax(0,1fr);gap:16px}#biblioteca .lock-card{padding:20px 16px}#biblioteca .book-cover{width:min(74vw,300px)}}
 </style>
 </head>
-<body>
+<body style="background:#000">
 <div id="intro-overlay" role="dialog" aria-label="Introducción SOPH IA">
-  <video id="intro-video" autoplay muted playsinline preload="auto" aria-label="Video de introducción SOPH IA, toca para avanzar"></video>
+  <video id="intro-video" autoplay muted playsinline preload="auto" fetchpriority="high" style="background:#000" aria-label="Video de introducción SOPH IA, toca para avanzar"></video>
   <button id="intro-sound" type="button">♪ Activar sonido</button>
   <button id="intro-skip" type="button">Saltar ›</button>
   <button id="intro-enter" type="button">ENTRAR</button>
 </div>
+<script src="intro-data.js?v=44"></script>
+<script src="intro.js?v=44"></script>
   <div class="ambient ambient-a"></div>
   <div class="ambient ambient-b"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="SOPH IA, inicio">
-      <img class="brand-logo" src="logo-soph-ia.svg?v=43" alt="Logo original SOPH IA" />
+      <img class="brand-logo" src="logo-soph-ia.svg?v=44" alt="Logo original SOPH IA" />
       <span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span>
     </a>
     <div class="top-meta"><span class="live-dot"></span> EXPLORACIÓN EDUCATIVA <i>·</i> 01 / 10</div>
@@ -396,18 +400,16 @@
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
   </script>
-  <script src="data-edu.js?v=43"></script>
-  <script src="data-menores.js?v=43"></script>
-  <script src="v6.js?v=43"></script>
-  <script src="horoscopos.js?v=43"></script>
-  <script src="gematria.js?v=43"></script>
-  <script src="accounts-config.js?v=43"></script>
-  <script src="accounts.js?v=43"></script>
-  <script type="module" src="script.js?v=43"></script>
-<script src="security.js?v=43"></script>
-<script src="analytics.js?v=43"></script>
-<script src="intro-data.js?v=43"></script>
-<script src="intro.js?v=43"></script>
-<script src="tabs.js?v=43"></script>
+  <script src="data-edu.js?v=44"></script>
+  <script src="data-menores.js?v=44"></script>
+  <script src="v6.js?v=44"></script>
+  <script src="horoscopos.js?v=44"></script>
+  <script src="gematria.js?v=44"></script>
+  <script src="accounts-config.js?v=44"></script>
+  <script src="accounts.js?v=44"></script>
+  <script type="module" src="script.js?v=44"></script>
+<script src="security.js?v=44"></script>
+<script src="analytics.js?v=44"></script>
+<script src="tabs.js?v=44"></script>
 </body>
 </html>
