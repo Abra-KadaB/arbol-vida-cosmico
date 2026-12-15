@@ -176,7 +176,7 @@ function calc(){
     const tr=transliterate(input.value); chars=clean(tr.hebrew);
     if(chars.length) latinHTML=`<article class="gem-reflection"><p class="gem-reflection-kicker">✦ DEL LATINO AL HEBREO</p><h3>${input.value.trim()} → <span class="heb">${tr.hebrew}</span></h3><p>Transliteración fonética consonántica (no traducción): se escriben las consonantes y las vocales largas como <em>matres lectionis</em> —a=א, i=י, o/u=ו, vocal final=ה—; la e breve interna y la h muda no llevan letra. Es una escritura posible del nombre en hebreo, no la única: otra ortografía daría otro valor, y eso se declara en vez de ocultarse.</p><p><strong>Reglas aplicadas:</strong> ${tr.trace.join(' · ')}</p></article>`;
   }
-  if(!chars.length){out.innerHTML='<p class="gem-note">Escribe tu nombre en abecedario latino (ej. Miguel) o una palabra en hebreo, o toca las letras del teclado.</p>';return;}
+  if(!chars.length){out.innerHTML='<p class="gem-note">Escribe tu nombre en abecedario latino (ej. Amor) o una palabra en hebreo, o toca las letras del teclado.</p>';return;}
   const hechrachi=stdValue(chars);
   const gadol=chars.reduce((a,c)=>a+(byChar[c].gadol||byChar[c].val),0);
   const katan=chars.reduce((a,c)=>a+katanVal(byChar[c].val),0);
