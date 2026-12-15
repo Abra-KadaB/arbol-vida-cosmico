@@ -82,3 +82,15 @@ body{overflow-x:hidden;background:radial-gradient(ellipse at 57% 48%,#111a2a 0%,
 .tarot-booking-btn{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid #d4af37;border-radius:999px;background:linear-gradient(135deg,#d4af37,#a97f24);color:#171126;text-decoration:none;font:600 15px "Cinzel",serif;box-shadow:0 8px 24px rgba(212,175,55,.22);transition:transform .2s,box-shadow .2s,filter .2s}
 .tarot-booking-btn:hover,.tarot-booking-btn:focus-visible{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 30px rgba(212,175,55,.34);outline:none}
 @media(max-width:680px){.tarot-booking{align-items:stretch;flex-direction:column;padding:21px}.tarot-booking-btn{justify-content:center;width:100%}}
+
+/* SOPH IA v53 · mensaje especial del Tarot */
+.mensaje-especial{grid-column:1/-1;position:relative;overflow:hidden;text-align:center;padding:clamp(24px,4vw,42px);border:1px solid rgba(212,175,55,.6);border-radius:10px;background:radial-gradient(ellipse at 50% -10%,rgba(124,58,237,.42),transparent 55%),radial-gradient(ellipse at 85% 110%,rgba(212,175,55,.16),transparent 50%),linear-gradient(160deg,rgba(38,22,72,.92),rgba(12,14,26,.96));box-shadow:0 0 34px rgba(124,58,237,.22),inset 0 0 28px rgba(212,175,55,.06);animation:tflip .7s ease}
+.mensaje-especial::before{content:"✦";position:absolute;top:10px;left:16px;color:rgba(212,175,55,.28);font-size:26px}
+.mensaje-especial::after{content:"✦";position:absolute;bottom:10px;right:16px;color:rgba(212,175,55,.28);font-size:26px}
+.mensaje-kicker{margin:0 0 10px;color:var(--gold);font-size:11px;letter-spacing:2.6px;text-transform:uppercase}
+.mensaje-especial h3{margin:0 auto 16px;max-width:760px;color:#f0d99a;font:500 clamp(24px,3.4vw,38px)/1.25 "Cinzel",serif}
+.mensaje-especial p{max-width:780px;margin:0 auto 14px;color:#ddd6ea;font-size:15.5px;line-height:1.85;text-align:center}
+.mensaje-especial p strong{color:#f0d99a}
+.mensaje-pregunta{margin-top:20px!important;padding:16px 20px;border:1px solid rgba(212,175,55,.4);border-radius:999px;background:rgba(212,175,55,.07);color:#f5e3ae!important;font:italic 500 clamp(16px,2.2vw,20px)/1.5 Georgia,serif}
+.mensaje-firma{margin-top:18px!important;color:#a99bc4!important;font-size:13px!important;font-style:italic}
+@media(max-width:680px){.mensaje-pregunta{border-radius:18px}.mensaje-especial p{font-size:15px}}
