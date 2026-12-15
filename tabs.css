@@ -1,0 +1,39 @@
+/* SOPH IA v35 · ventana fija por pestañas, sin scroll general */
+html,body{height:100dvh;overflow:hidden}
+body{display:grid;grid-template-rows:auto auto minmax(0,1fr);position:relative;isolation:isolate;background:radial-gradient(1100px 650px at 72% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(900px 600px at 8% 110%,rgba(212,175,55,.14),transparent 55%),radial-gradient(ellipse at 57% 48%,#111a2a 0%,#090e18 43%,#070910 100%)}
+body::before,body::after{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background-repeat:repeat}
+body::before{background-image:radial-gradient(1.5px 1.5px at 20px 30px,rgba(255,240,200,.9) 50%,transparent 51%),radial-gradient(1px 1px at 130px 90px,rgba(200,215,255,.8) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70px 160px,rgba(255,255,255,.65) 50%,transparent 51%),radial-gradient(1px 1px at 190px 40px,rgba(233,217,168,.75) 50%,transparent 51%);background-size:240px 240px;opacity:.55;animation:starDrift 90s linear infinite}
+body::after{background:radial-gradient(560px 300px at 20% 15%,rgba(88,64,180,.20),transparent 65%),radial-gradient(520px 280px at 85% 80%,rgba(190,145,55,.13),transparent 65%);filter:blur(10px);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes starDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-240px,120px,0)}}
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1);opacity:.75}to{transform:translate3d(2%,2%,0) scale(1.06);opacity:1}}
+.ambient{animation:aurora 18s ease-in-out infinite alternate}
+.topbar{padding:14px 4.5vw;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(10,13,24,.72),rgba(10,13,24,.35))}
+.appnav{position:relative;top:auto;z-index:6;padding:10px 4.5vw;gap:8px;background:rgba(8,11,18,.66);backdrop-filter:blur(16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.appnav::-webkit-scrollbar{display:none}
+.appnav a{transition:all .35s cubic-bezier(.22,1,.36,1);background:rgba(255,255,255,.025)}
+.appnav a:hover{transform:translateY(-1px);border-color:rgba(212,175,55,.75)}
+.appnav a.active{background:linear-gradient(135deg,#e8c96a,#b98a2e);color:#1d1230;border-color:#e8c96a;font-weight:600;box-shadow:0 6px 22px rgba(212,175,55,.30)}
+.spa-panel{display:none!important;min-height:0;height:100%;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(198,169,107,.45) transparent;-webkit-overflow-scrolling:touch}
+.spa-panel::-webkit-scrollbar{width:6px}.spa-panel::-webkit-scrollbar-thumb{background:rgba(198,169,107,.4);border-radius:99px}
+.spa-panel.active{display:block!important;animation:panelIn .55s cubic-bezier(.22,1,.36,1) both}
+main.layout.spa-panel.active{display:grid!important}
+.spa-panel.from-right{--panel-x:34px}.spa-panel.from-left{--panel-x:-34px}
+@keyframes panelIn{from{opacity:0;transform:translate3d(var(--panel-x,0),14px,0) scale(.995);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.spa-panel.active>*{animation:riseIn .65s cubic-bezier(.22,1,.36,1) both}
+.spa-panel.active>*:nth-child(2){animation-delay:.05s}.spa-panel.active>*:nth-child(3){animation-delay:.1s}.spa-panel.active>*:nth-child(4){animation-delay:.15s}.spa-panel.active>*:nth-child(5){animation-delay:.2s}.spa-panel.active>*:nth-child(n+6){animation-delay:.24s}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.edu,.mothers,.paths{padding-top:28px;padding-bottom:42px}
+.layout{min-height:0;height:100%;padding-top:22px;padding-bottom:22px}
+.universe{height:min(100%,680px)}
+.adam-stage{height:min(62dvh,680px);min-height:420px}
+.footer{margin-top:34px}
+@media(max-width:680px){
+ .topbar{padding:10px 16px}.brand-logo{width:38px;height:38px}.brand small{display:none}.top-meta{font-size:7px}
+ .appnav{padding:8px 12px}.appnav a{padding:8px 12px;font-size:11px}
+ .edu,.mothers,.paths{padding:22px 16px 36px}
+ .layout{height:100%;padding:18px 16px 26px;overflow-y:auto}
+ .universe{height:52dvh;min-height:340px;flex:0 0 auto}
+ .adam-stage{height:58dvh;min-height:400px}
+ .edu h2,.mothers h2,.paths h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.ambient,.spa-panel.active,.spa-panel.active>*{animation:none!important}}
