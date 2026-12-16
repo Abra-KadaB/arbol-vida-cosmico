@@ -22,7 +22,8 @@
 #comics .reader-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 #comics .reader-head h3{font-family:Cinzel,serif;color:#f3d27a;margin:0;font-size:clamp(18px,3.5vw,24px)}
 #comics .reader-close{background:none;border:1px solid rgba(212,175,55,.6);color:#f3d27a;border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer;flex:none}
-#comics .reader-page{width:100%;border-radius:12px;display:block;background:#000}
+#comics .reader-stage{width:100%;aspect-ratio:10/11;border-radius:12px;overflow:hidden;background:#000}
+#comics .reader-page{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;background:#000}
 #comics .reader-pdf{width:100%;height:min(78dvh,900px);border:0;border-radius:12px;background:#111}
 #comics .reader-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 #comics .reader-nav button{padding:10px 22px;border-radius:999px;border:1px solid rgba(212,175,55,.7);background:rgba(255,255,255,.04);color:#f3d27a;font-weight:600;cursor:pointer}

@@ -18,25 +18,58 @@
       +'<button type="button" class="comic-read" data-comic="'+i+'">Leer cómic</button></article>';
   }).join('');
   var actual=null,pagina=0;
+  var elImg=null,elCount=null,elPrev=null,elNext=null,elStage=null;
+  function precargar(i){
+    var pags=(actual&&actual.paginas)||[];
+    if(i<0||i>=pags.length) return;
+    var im=new Image(); im.src=pags[i];
+  }
+  // Cambia solo la imagen: sin re-render, sin scroll, sin focus.
+  function mostrar(){
+    var c=actual; if(!c||!elImg) return;
+    var pags=c.paginas||[];
+    var destino=pags[pagina];
+    var im=new Image();
+    im.onload=function(){
+      if(!actual||pags[pagina]!==destino) return;
+      if(elStage&&im.naturalWidth&&!elStage.dataset.ratio){
+        elStage.style.aspectRatio=im.naturalWidth+' / '+im.naturalHeight;
+        elStage.dataset.ratio='1';
+      }
+      elImg.src=destino;
+      elImg.alt='Página '+(pagina+1)+' de '+c.titulo;
+    };
+    im.src=destino;
+    if(elCount) elCount.textContent=(pagina+1)+' / '+pags.length;
+    if(elPrev) elPrev.disabled=(pagina===0);
+    if(elNext) elNext.disabled=(pagina>=pags.length-1);
+    precargar(pagina+1); precargar(pagina-1);
+  }
   function pintar(){
     var c=actual; if(!c) return;
     var cuerpo;
     if(c.pdf){ cuerpo='<iframe class="reader-pdf" src="'+esc(c.pdf)+'" title="'+esc(c.titulo)+'"></iframe>'; }
     else{
-      var pags=c.paginas||[];
-      cuerpo='<img class="reader-page" src="'+esc(pags[pagina])+'" alt="Página '+(pagina+1)+' de '+esc(c.titulo)+'">'
-        +'<div class="reader-nav"><button type="button" id="reader-prev" '+(pagina===0?'disabled':'')+'>← Anterior</button>'
-        +'<span class="reader-count">'+(pagina+1)+' / '+pags.length+'</span>'
-        +'<button type="button" id="reader-next" '+(pagina>=pags.length-1?'disabled':'')+'>Siguiente →</button></div>';
+      cuerpo='<div class="reader-stage" id="reader-stage"><img class="reader-page" id="reader-page" alt=""></div>'
+        +'<div class="reader-nav"><button type="button" id="reader-prev">← Anterior</button>'
+        +'<span class="reader-count" id="reader-count"></span>'
+        +'<button type="button" id="reader-next">Siguiente →</button></div>';
     }
     reader.innerHTML='<div class="reader-head"><h3>'+esc(c.titulo)+'</h3>'
       +'<button type="button" class="reader-close" id="reader-close" aria-label="Cerrar lector">✕</button></div>'+cuerpo;
     reader.hidden=false;
-    var cerrar=document.getElementById('reader-close');
-    cerrar.addEventListener('click',function(){reader.hidden=true;reader.innerHTML='';actual=null;});
-    var prev=document.getElementById('reader-prev'),next=document.getElementById('reader-next');
-    if(prev) prev.addEventListener('click',function(){if(pagina>0){pagina--;pintar();}});
-    if(next) next.addEventListener('click',function(){if(pagina<(actual.paginas||[]).length-1){pagina++;pintar();}});
+    elImg=document.getElementById('reader-page');
+    elStage=document.getElementById('reader-stage');
+    elCount=document.getElementById('reader-count');
+    elPrev=document.getElementById('reader-prev');
+    elNext=document.getElementById('reader-next');
+    document.getElementById('reader-close').addEventListener('click',function(){
+      reader.hidden=true;reader.innerHTML='';actual=null;elImg=elStage=elCount=elPrev=elNext=null;
+    });
+    if(elPrev) elPrev.addEventListener('click',function(ev){ev.preventDefault();if(pagina>0){pagina--;mostrar();}});
+    if(elNext) elNext.addEventListener('click',function(ev){ev.preventDefault();if(pagina<(actual.paginas||[]).length-1){pagina++;mostrar();}});
+    if(!c.pdf) mostrar();
+    // Solo al abrir se lleva la vista al lector; al cambiar de página nunca.
     reader.scrollIntoView({behavior:'smooth',block:'start'});
   }
   grid.addEventListener('click',function(e){
@@ -63,7 +96,7 @@
     var sec=document.getElementById('comics');
     if(!sec||!sec.classList.contains('active')) return;
     e.stopImmediatePropagation();
-    if(e.key==='ArrowRight'&&pagina<(actual.paginas||[]).length-1){pagina++;pintar();}
-    if(e.key==='ArrowLeft'&&pagina>0){pagina--;pintar();}
+    if(e.key==='ArrowRight'&&pagina<(actual.paginas||[]).length-1){pagina++;mostrar();}
+    if(e.key==='ArrowLeft'&&pagina>0){pagina--;mostrar();}
   });
 })();
