@@ -332,7 +332,7 @@ document.querySelectorAll('[data-lock]').forEach(b=>b.addEventListener('click',(
 
 /* ---------- 6) PWA ---------- */
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+  window.addEventListener('load',()=>{let recargado=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(recargado)return;recargado=true;location.reload();});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});});
 }
 /* Instalación: install.js (botón bajo la Carta del Día) */
 })();

@@ -245,7 +245,7 @@
   function cargarPreviews(slug, cb) {
     if (window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]) return cb(true);
     const sc = document.createElement('script');
-    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=62';
+    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=63';
     sc.onload = () => cb(!!(window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]));
     sc.onerror = () => cb(false);
     document.body.appendChild(sc);
