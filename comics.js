@@ -41,7 +41,22 @@
   }
   grid.addEventListener('click',function(e){
     var b=e.target.closest('[data-comic]'); if(!b) return;
-    actual=comics[+b.getAttribute('data-comic')]; pagina=0; pintar();
+    actual=comics[+b.getAttribute('data-comic')]; pagina=0;
+    if(actual.paginasJs && !actual.paginas){
+      var ya=(window.SOPH_COMIC_PAGES||{})[actual.paginasKey];
+      if(ya){ actual.paginas=ya; pintar(); return; }
+      reader.innerHTML='<div class="reader-head"><h3>'+esc(actual.titulo)+'</h3></div><p style="text-align:center;padding:2rem 1rem">Abriendo el cómic…</p>';
+      reader.hidden=false; reader.scrollIntoView({behavior:'smooth',block:'start'});
+      var lista=Array.isArray(actual.paginasJs)?actual.paginasJs:[actual.paginasJs], idx=0;
+      (function cargar(){
+        if(idx>=lista.length){ actual.paginas=(window.SOPH_COMIC_PAGES||{})[actual.paginasKey]||[]; pintar(); return; }
+        var sc=document.createElement('script'); sc.src=lista[idx++];
+        sc.onload=cargar;
+        sc.onerror=function(){ reader.innerHTML='<p style="text-align:center;padding:2rem 1rem">No se pudo abrir el cómic. Revisa tu conexión e inténtalo de nuevo.</p>'; };
+        document.body.appendChild(sc);
+      })(); return;
+    }
+    pintar();
   });
   document.addEventListener('keydown',function(e){
     if(!actual||reader.hidden||actual.pdf) return;
