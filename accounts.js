@@ -210,7 +210,12 @@
       document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (libroGratis === slug) { await descargarPdf(slug, title, button, true); return; }
+    if (libroGratis === slug) {
+      // Si la elección venía del respaldo en progreso, registrarla ahora
+      // en la tabla inmutable (si ya existe, el duplicado se ignora).
+      try { await client.from('free_book_claims').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title }); } catch (_) {}
+      await descargarPdf(slug, title, button, true); return;
+    }
     if (libroGratis) { status('Ya elegiste tu libro gratis: «' + (PDFS.find(x => x[0] === libroGratis)?.[1] || libroGratis) + '». Es un solo libro por cuenta.', true); return; }
     if (!window.confirm('¿Elegir «' + title + '» como tu libro gratis?\n\nEs un solo libro por cuenta y la elección no se puede cambiar.')) return;
     button.disabled = true;
