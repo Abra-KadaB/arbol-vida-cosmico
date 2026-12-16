@@ -73,3 +73,9 @@ La cuenta y el progreso no confieren iniciaciones, admisión ni etapas.
 Al crear su cuenta, cada usuario puede elegir **un libro** de la Biblioteca y descargarlo gratis; sin registro no hay descarga y la elección no se puede cambiar (un solo libro por cuenta). El resto de la Biblioteca sigue abriéndose una semana con donativo verificado.
 
 Para activarlo, ejecutar una vez `supabase-libro-gratis.sql` en **SQL Editor → New query → Run** (crea la tabla `free_book_claims` y amplía la política de lectura del bucket `biblioteca` solo al PDF elegido por cada usuario). Sin ese SQL, la app guarda la elección en el progreso del usuario y avisa que la descarga aún no está habilitada. La descarga también requiere que el PDF elegido ya esté subido al bucket `biblioteca` con su nombre exacto.
+
+## Vista previa de 5 páginas
+
+Todos pueden leer gratis las primeras 5 páginas de cada libro. Tras la página 5, continuar y descargar requiere donativo a la Escuela por GoFundMe (registro en «Mi cuenta» con el mismo correo; acceso completo 7 días al verificarse), salvo el libro elegido como gratis al registrarse.
+
+Las vistas previas viven en `biblioteca-previews.js` (carga bajo demanda) y hoy incluyen solo los libros cuyos PDF están disponibles localmente: **El Libro de MAAT** y **Maat Magick — Nema**. Para los demás libros falta el PDF: al subir cada PDF al bucket `biblioteca` (nombres exactos de arriba) hay que generar sus 5 páginas de vista previa y agregarlas a `biblioteca-previews.js` y a `PREVIEWS_DISPONIBLES` en `accounts.js`. Mientras tanto esos libros muestran «Vista previa muy pronto».

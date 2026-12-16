@@ -236,6 +236,93 @@
     status('🎁 «' + title + '» es tu libro gratis. Preparando tu descarga…');
     await descargarPdf(slug, title, button, true);
   }
+
+  // Vista previa: primeras 5 páginas de cada libro, gratis para todos.
+  // Tras la página 5: donativo GoFundMe (acceso completo 7 días al
+  // verificarse) o el libro gratis de registro si aún no lo eligió.
+  const PREVIEWS_DISPONIBLES = ['libro-de-maat.pdf', 'maat-magick-nema.pdf'];
+  let previewEl = null, previewIndex = null, previewPagina = 0;
+  function cargarPreviews(cb) {
+    if (window.SOPH_PREVIEWS) return cb(true);
+    const sc = document.createElement('script');
+    sc.src = 'biblioteca-previews.js?v=61';
+    sc.onload = () => cb(!!window.SOPH_PREVIEWS);
+    sc.onerror = () => cb(false);
+    document.body.appendChild(sc);
+  }
+  function cerrarPreview() {
+    if (!previewEl) return;
+    previewEl.hidden = true; previewEl.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    previewIndex = null;
+  }
+  function abrirPreview(index) {
+    const [slug, title] = PDFS[index] || [];
+    if (!slug) return;
+    if (!PREVIEWS_DISPONIBLES.includes(slug)) {
+      status('La vista previa de «' + title + '» estará disponible muy pronto. Mientras tanto, puedes elegirlo como tu libro gratis al registrarte o abrir la Biblioteca con tu donativo.', true);
+      return;
+    }
+    cargarPreviews(ok => {
+      const paginas = ok && window.SOPH_PREVIEWS[slug];
+      if (!paginas || !paginas.length) { status('No se pudo abrir la vista previa. Revisa tu conexión e inténtalo de nuevo.', true); return; }
+      if (!previewEl) {
+        previewEl = document.createElement('div');
+        previewEl.className = 'preview-reader'; previewEl.hidden = true;
+        previewEl.setAttribute('role', 'dialog'); previewEl.setAttribute('aria-modal', 'true');
+        document.body.appendChild(previewEl);
+        previewEl.addEventListener('touchmove', e => { if (!e.target.closest('.preview-wall')) e.preventDefault(); }, { passive: false });
+        previewEl.addEventListener('wheel', e => { if (!e.target.closest('.preview-wall')) e.preventDefault(); }, { passive: false });
+      }
+      previewIndex = index; previewPagina = 0;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      previewEl.hidden = false;
+      pintarPreview();
+      logActivity('preview_opened', { slug, title });
+    });
+  }
+  function pintarPreview() {
+    const [slug, title] = PDFS[previewIndex] || [];
+    const paginas = (window.SOPH_PREVIEWS || {})[slug] || [];
+    const cab = '<div class="reader-head"><h3>' + esc(title) + ' · Vista previa</h3>' +
+      '<button type="button" class="reader-close" id="preview-close" aria-label="Cerrar vista previa">✕</button></div>';
+    if (previewPagina >= paginas.length) {
+      const activo = access && new Date(access.expires_at) > new Date();
+      const esGratis = libroGratis === slug;
+      let acciones = '<a href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener noreferrer">💛 Donar por GoFundMe</a>';
+      if (activo || profile?.role === 'admin' || esGratis) {
+        acciones = '<button type="button" id="preview-download">Descargar libro completo</button>' + acciones;
+      } else if (user && !libroGratis) {
+        acciones += '<button type="button" class="wall-alt" id="preview-free">🎁 Elegir este como mi libro gratis</button>';
+      } else if (!user) {
+        acciones += '<button type="button" class="wall-alt" id="preview-register">Crear mi cuenta: 1 libro gratis</button>';
+      }
+      previewEl.innerHTML = cab + '<div class="preview-wall"><div class="wall-lock">🔒</div>' +
+        '<h4>Hasta aquí llega la vista previa</h4>' +
+        '<p>Leíste las primeras 5 páginas de «' + esc(title) + '». Para continuar la lectura y descargar el libro completo, realiza un donativo a la Escuela por GoFundMe.</p>' +
+        '<p>Regístrate en «Mi cuenta» con el <b>mismo correo</b> de tu donativo: al verificarse, tu acceso completo a la Biblioteca se activa durante <b>7 días</b>. Si donas con otro correo o como anónimo, envía tu comprobante a misteriosmaat@gmail.com indicando el correo de tu cuenta.</p>' +
+        '<div class="wall-actions">' + acciones + '</div>' +
+        '<div class="wall-actions"><button type="button" class="wall-alt" id="preview-back">← Volver a la página 5</button></div></div>';
+      $('preview-close').addEventListener('click', cerrarPreview);
+      $('preview-back').addEventListener('click', () => { previewPagina = paginas.length - 1; pintarPreview(); });
+      $('preview-download')?.addEventListener('click', ev => descargarPdf(slug, title, ev.currentTarget, esGratis && !activo));
+      $('preview-free')?.addEventListener('click', ev => { cerrarPreview(); elegirLibroGratis(previewIndex ?? PDFS.findIndex(x => x[0] === slug), ev.currentTarget); });
+      $('preview-register')?.addEventListener('click', () => { cerrarPreview(); document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' }); });
+      return;
+    }
+    previewEl.innerHTML = cab +
+      '<div class="preview-stage"><img class="preview-page" alt="Página ' + (previewPagina + 1) + ' de ' + esc(title) + '"></div>' +
+      '<div class="reader-nav"><button type="button" id="preview-prev">← Anterior</button>' +
+      '<span class="reader-count">Página ' + (previewPagina + 1) + ' de ' + paginas.length + ' · Vista previa</span>' +
+      '<button type="button" id="preview-next">' + (previewPagina === paginas.length - 1 ? 'Continuar →' : 'Siguiente →') + '</button></div>';
+    previewEl.querySelector('.preview-page').src = paginas[previewPagina];
+    $('preview-close').addEventListener('click', cerrarPreview);
+    const prev = $('preview-prev'); prev.disabled = previewPagina === 0;
+    prev.addEventListener('click', () => { if (previewPagina > 0) { previewPagina--; pintarPreview(); } });
+    $('preview-next').addEventListener('click', () => { previewPagina++; pintarPreview(); });
+  }
   function bindUi() {
     $('btn-google-login')?.addEventListener('click', async () => {
       if (!client) return status('El acceso con cuenta aún no está disponible.', true);
@@ -296,6 +383,13 @@
       freeBtn.type = 'button'; freeBtn.className = 'free-book-btn';
       freeBtn.addEventListener('click', () => elegirLibroGratis(index, freeBtn));
       lockButton.insertAdjacentElement('afterend', freeBtn);
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button'; prevBtn.className = 'preview-btn';
+      const disponible = PREVIEWS_DISPONIBLES.includes((PDFS[index] || [])[0]);
+      prevBtn.textContent = disponible ? '📖 Leer primeras 5 páginas' : '📖 Vista previa muy pronto';
+      prevBtn.disabled = !disponible;
+      prevBtn.addEventListener('click', () => abrirPreview(index));
+      freeBtn.insertAdjacentElement('afterend', prevBtn);
     });
     pintarLibroGratis();
     document.querySelectorAll('[data-lock]').forEach((button, index) => {
@@ -324,6 +418,12 @@
       }, true);
     });
 
+    document.addEventListener('keydown', event => {
+      if (!previewEl || previewEl.hidden) return;
+      if (event.key === 'Escape') cerrarPreview();
+      if (event.key === 'ArrowRight' && previewIndex !== null) { previewPagina++; pintarPreview(); }
+      if (event.key === 'ArrowLeft' && previewPagina > 0) { previewPagina--; pintarPreview(); }
+    });
     document.addEventListener('click', event => {
       const target = event.target.closest('a[href^="#"],button');
       if (!target || target.closest('#cuenta')) return;
