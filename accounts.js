@@ -240,13 +240,13 @@
   // Vista previa: primeras 5 páginas de cada libro, gratis para todos.
   // Tras la página 5: donativo GoFundMe (acceso completo 7 días al
   // verificarse) o el libro gratis de registro si aún no lo eligió.
-  const PREVIEWS_DISPONIBLES = ['libro-de-maat.pdf', 'maat-magick-nema.pdf'];
+  const PREVIEWS_DISPONIBLES = ['libro-de-thoth.pdf', 'arbol-de-la-vida-regardie.pdf', 'jardin-de-granadas-regardie.pdf', '72-genios-de-la-cabala.pdf', 'cabala-i.pdf', 'corpus-hermeticum.pdf', 'ensenanzas-secretas.pdf', 'libro-de-la-ley.pdf', 'aprendiz-thelemita.pdf', 'libro-de-maat.pdf', 'maat-magick-nema.pdf', 'tarot-para-principiantes.pdf', 'aurora-dorada-ii-regardie.pdf', 'iniciacion-humana-y-solar.pdf', 'pilar-medio-regardie.pdf'];
   let previewEl = null, previewIndex = null, previewPagina = 0;
-  function cargarPreviews(cb) {
-    if (window.SOPH_PREVIEWS) return cb(true);
+  function cargarPreviews(slug, cb) {
+    if (window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]) return cb(true);
     const sc = document.createElement('script');
-    sc.src = 'biblioteca-previews.js?v=61';
-    sc.onload = () => cb(!!window.SOPH_PREVIEWS);
+    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=62';
+    sc.onload = () => cb(!!(window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]));
     sc.onerror = () => cb(false);
     document.body.appendChild(sc);
   }
@@ -264,7 +264,7 @@
       status('La vista previa de «' + title + '» estará disponible muy pronto. Mientras tanto, puedes elegirlo como tu libro gratis al registrarte o abrir la Biblioteca con tu donativo.', true);
       return;
     }
-    cargarPreviews(ok => {
+    cargarPreviews(slug, ok => {
       const paginas = ok && window.SOPH_PREVIEWS[slug];
       if (!paginas || !paginas.length) { status('No se pudo abrir la vista previa. Revisa tu conexión e inténtalo de nuevo.', true); return; }
       if (!previewEl) {
