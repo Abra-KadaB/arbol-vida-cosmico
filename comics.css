@@ -27,8 +27,14 @@ body.comic-reader-open{overflow:hidden!important}
 .comic-reader .reader-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;width:100%;margin:0 auto;padding:2px 2px 10px;box-sizing:border-box}
 .comic-reader .reader-head h3{font-family:Cinzel,serif;color:#f3d27a;margin:0;font-size:clamp(17px,3.5vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .comic-reader .reader-close{flex:none;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.7);color:#f3d27a;border-radius:999px;width:42px;height:42px;font-size:17px;cursor:pointer;touch-action:manipulation}
-.comic-reader .reader-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;max-width:900px;width:100%;margin:0 auto}
+.comic-reader .reader-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;max-width:900px;width:100%;margin:0 auto;overflow:hidden}
+/* Libro: perspectiva 3D para el giro de página sobre el lomo izquierdo */
+.comic-reader .reader-book{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:1600px}
 .comic-reader .reader-page{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:8px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.6);-webkit-user-drag:none;user-select:none}
+.comic-reader .reader-leaf{position:absolute;z-index:2;transform-origin:left center;transform-style:preserve-3d;will-change:transform,opacity;pointer-events:none;border-radius:8px;box-shadow:-18px 18px 44px rgba(0,0,0,.55)}
+.comic-reader .reader-leaf img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8px;background:#000;backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-user-drag:none;user-select:none}
+.comic-reader .reader-leaf-shade{position:absolute;inset:0;border-radius:8px;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.25) 45%,rgba(255,255,255,.14) 78%,rgba(0,0,0,.35))}
+@media(prefers-reduced-motion:reduce){.comic-reader .reader-leaf{display:none!important}}
 .comic-reader .reader-pdf{flex:1 1 auto;min-height:0;width:100%;max-width:900px;margin:0 auto;border:0;border-radius:10px;background:#111}
 .comic-reader .reader-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;width:100%;margin:0 auto;padding:12px 2px 2px;box-sizing:border-box}
 .comic-reader .reader-nav button{padding:13px 24px;border-radius:999px;border:1px solid rgba(212,175,55,.8);background:rgba(255,255,255,.05);color:#f3d27a;font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

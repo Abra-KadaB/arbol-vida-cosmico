@@ -22,8 +22,9 @@
       +(c.descripcion?'<p>'+esc(c.descripcion)+'</p>':'')
       +'<button type="button" class="comic-read" data-comic="'+i+'">Leer cómic</button></article>';
   }).join('');
-  var actual=null,pagina=0;
-  var elImg=null,elCount=null,elPrev=null,elNext=null;
+  var actual=null,pagina=0,girando=false;
+  var elImg=null,elBook=null,elCount=null,elPrev=null,elNext=null;
+  var movimientoReducido=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scrollGuardado=0,overflowHtml='',overflowBody='';
   function bloquearFondo(){
     scrollGuardado=window.scrollY||window.pageYOffset||0;
@@ -42,7 +43,7 @@
   function cerrar(){
     if(reader.hidden) return;
     reader.hidden=true;reader.innerHTML='';
-    actual=null;elImg=elCount=elPrev=elNext=null;
+    actual=null;girando=false;elImg=elBook=elCount=elPrev=elNext=null;
     desbloquearFondo();
   }
   function precargar(i){
@@ -50,23 +51,81 @@
     if(i<0||i>=pags.length) return;
     var im=new Image(); im.src=pags[i];
   }
-  // Cambiar de página = cambiar SOLO el src de la imagen dentro del overlay
-  // fijo. Sin re-render ni focus: cero scroll.
+  function actualizarControles(){
+    var pags=(actual&&actual.paginas)||[];
+    if(elCount) elCount.textContent=(pagina+1)+' / '+pags.length;
+    if(elPrev) elPrev.disabled=girando||pagina===0;
+    if(elNext) elNext.disabled=girando||pagina>=pags.length-1;
+    precargar(pagina+1); precargar(pagina-1);
+  }
+  function cargar(src,cb){
+    var im=new Image(),hecho=false;
+    function fin(){ if(!hecho){hecho=true;cb();} }
+    im.onload=fin; im.onerror=fin; im.src=src;
+    if(im.complete&&im.naturalWidth) fin();
+    setTimeout(fin,2500);
+  }
+  // Primera página (sin giro): solo cambia el src dentro del overlay fijo.
   function mostrar(){
     var c=actual; if(!c||!elImg) return;
-    var pags=c.paginas||[];
-    var destino=pags[pagina];
-    var im=new Image();
-    im.onload=function(){
-      if(!actual||pags[pagina]!==destino||!elImg) return;
+    var destino=(c.paginas||[])[pagina];
+    cargar(destino,function(){
+      if(!actual||!elImg||(actual.paginas||[])[pagina]!==destino) return;
       elImg.src=destino;
       elImg.alt='Página '+(pagina+1)+' de '+c.titulo;
-    };
-    im.src=destino;
-    if(elCount) elCount.textContent=(pagina+1)+' / '+pags.length;
-    if(elPrev) elPrev.disabled=(pagina===0);
-    if(elNext) elNext.disabled=(pagina>=pags.length-1);
-    precargar(pagina+1); precargar(pagina-1);
+    });
+    actualizarControles();
+  }
+  // Giro de página como libro, dentro del overlay fijo: cero scroll.
+  // Siguiente: la hoja actual gira sobre el lomo (borde izquierdo) y revela
+  // la página siguiente ya colocada debajo. Anterior: la página anterior
+  // viene girando desde el lomo y aterriza sobre la actual.
+  function irA(nueva){
+    var c=actual; if(!c||!elImg||girando) return;
+    var pags=c.paginas||[];
+    if(nueva<0||nueva>=pags.length||nueva===pagina) return;
+    var direccion=nueva>pagina?1:-1;
+    var origen=pags[pagina],destino=pags[nueva];
+    pagina=nueva;
+    if(movimientoReducido||!elBook||!elImg.animate){ mostrar(); return; }
+    girando=true; actualizarControles();
+    cargar(destino,function(){
+      if(!actual||!elImg||!elBook){ girando=false; return; }
+      var x=elImg.offsetLeft,y=elImg.offsetTop,w=elImg.offsetWidth,h=elImg.offsetHeight;
+      // La base queda con la página que se revela (siguiente) o con la
+      // actual que será cubierta (anterior).
+      elImg.src=direccion>0?destino:origen;
+      elImg.alt='Página '+(pagina+1)+' de '+c.titulo;
+      var hoja=document.createElement('div');
+      hoja.className='reader-leaf';
+      hoja.setAttribute('aria-hidden','true');
+      hoja.style.left=x+'px'; hoja.style.top=y+'px';
+      hoja.style.width=w+'px'; hoja.style.height=h+'px';
+      var cara=document.createElement('img');
+      cara.src=direccion>0?origen:destino; cara.alt=''; cara.draggable=false;
+      var sombra=document.createElement('div'); sombra.className='reader-leaf-shade';
+      hoja.appendChild(cara); hoja.appendChild(sombra);
+      elBook.appendChild(hoja);
+      var desde=direccion>0?'rotateY(0deg)':'rotateY(-102deg)';
+      var hasta=direccion>0?'rotateY(-102deg)':'rotateY(0deg)';
+      var anim=hoja.animate([
+        {transform:desde,opacity:1},
+        {transform:'rotateY(-51deg)',opacity:1,offset:.55},
+        {transform:hasta,opacity:direccion>0?0:1}
+      ],{duration:620,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+      sombra.animate([
+        {opacity:direccion>0?0:.55},
+        {opacity:.55,offset:.55},
+        {opacity:direccion>0?.55:0}
+      ],{duration:620,easing:'ease-in-out',fill:'forwards'});
+      function terminar(){
+        if(hoja.parentNode) hoja.parentNode.removeChild(hoja);
+        if(actual&&elImg){ elImg.src=destino; elImg.alt='Página '+(pagina+1)+' de '+c.titulo; }
+        girando=false; actualizarControles();
+      }
+      if(anim.finished&&anim.finished.then) anim.finished.then(terminar,terminar);
+      else { anim.onfinish=terminar; setTimeout(terminar,760); }
+    });
   }
   function cabecera(c){
     return '<div class="reader-head"><h3>'+esc(c.titulo)+'</h3>'
@@ -83,18 +142,19 @@
     var cuerpo;
     if(c.pdf){ cuerpo='<iframe class="reader-pdf" src="'+esc(c.pdf)+'" title="'+esc(c.titulo)+'"></iframe>'; }
     else{
-      cuerpo='<div class="reader-stage"><img class="reader-page" id="reader-page" alt=""></div>'
+      cuerpo='<div class="reader-stage"><div class="reader-book" id="reader-book"><img class="reader-page" id="reader-page" alt=""></div></div>'
         +'<div class="reader-nav"><button type="button" id="reader-prev">← Anterior</button>'
         +'<span class="reader-count" id="reader-count"></span>'
         +'<button type="button" id="reader-next">Siguiente →</button></div>';
     }
     abrir(cabecera(c)+cuerpo);
     elImg=document.getElementById('reader-page');
+    elBook=document.getElementById('reader-book');
     elCount=document.getElementById('reader-count');
     elPrev=document.getElementById('reader-prev');
     elNext=document.getElementById('reader-next');
-    if(elPrev) elPrev.addEventListener('click',function(ev){ev.preventDefault();ev.currentTarget.blur();if(pagina>0){pagina--;mostrar();}});
-    if(elNext) elNext.addEventListener('click',function(ev){ev.preventDefault();ev.currentTarget.blur();if(actual&&pagina<(actual.paginas||[]).length-1){pagina++;mostrar();}});
+    if(elPrev) elPrev.addEventListener('click',function(ev){ev.preventDefault();ev.currentTarget.blur();irA(pagina-1);});
+    if(elNext) elNext.addEventListener('click',function(ev){ev.preventDefault();ev.currentTarget.blur();irA(pagina+1);});
     if(!c.pdf) mostrar();
   }
   grid.addEventListener('click',function(e){
@@ -129,7 +189,7 @@
     if(!actual||reader.hidden) return;
     if(e.key==='Escape'){ cerrar(); return; }
     if(actual.pdf) return;
-    if(e.key==='ArrowRight'&&pagina<(actual.paginas||[]).length-1){e.preventDefault();pagina++;mostrar();}
-    if(e.key==='ArrowLeft'&&pagina>0){e.preventDefault();pagina--;mostrar();}
+    if(e.key==='ArrowRight'){e.preventDefault();irA(pagina+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();irA(pagina-1);}
   });
 })();
