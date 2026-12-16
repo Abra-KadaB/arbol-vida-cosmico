@@ -22,7 +22,7 @@
       +(c.descripcion?'<p>'+esc(c.descripcion)+'</p>':'')
       +'<button type="button" class="comic-read" data-comic="'+i+'">Leer cómic</button></article>';
   }).join('');
-  var actual=null,pagina=0,girando=false;
+  var actual=null,pagina=0,girando=false,rafGiro=0;
   var elImg=null,elBook=null,elCount=null,elPrev=null,elNext=null;
   var movimientoReducido=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scrollGuardado=0,overflowHtml='',overflowBody='';
@@ -42,6 +42,7 @@
   }
   function cerrar(){
     if(reader.hidden) return;
+    if(rafGiro) cancelAnimationFrame(rafGiro); rafGiro=0;
     reader.hidden=true;reader.innerHTML='';
     actual=null;girando=false;elImg=elBook=elCount=elPrev=elNext=null;
     desbloquearFondo();
@@ -76,10 +77,14 @@
     });
     actualizarControles();
   }
-  // Giro de página como libro, dentro del overlay fijo: cero scroll.
-  // Siguiente: la hoja actual gira sobre el lomo (borde izquierdo) y revela
-  // la página siguiente ya colocada debajo. Anterior: la página anterior
-  // viene girando desde el lomo y aterriza sobre la actual.
+  // Giro de página que se dobla como papel, dentro del overlay fijo:
+  // cero scroll. La hoja se divide en 14 franjas verticales encadenadas
+  // (cada una gira un poco más que la anterior), así la página se curva
+  // de forma progresiva en vez de girar como tabla rígida. Brillo en el
+  // doblez, sombra por franja según su ángulo y sombra proyectada sobre
+  // la página de abajo. Siguiente: la página se levanta desde la esquina,
+  // se curva y se va hacia el lomo revelando la siguiente. Anterior: la
+  // página anterior viene curvada desde el lomo y aterriza suave.
   function irA(nueva){
     var c=actual; if(!c||!elImg||girando) return;
     var pags=c.paginas||[];
@@ -87,44 +92,109 @@
     var direccion=nueva>pagina?1:-1;
     var origen=pags[pagina],destino=pags[nueva];
     pagina=nueva;
-    if(movimientoReducido||!elBook||!elImg.animate){ mostrar(); return; }
+    if(movimientoReducido||!elBook||!window.requestAnimationFrame){ mostrar(); return; }
     girando=true; actualizarControles();
     cargar(destino,function(){
       if(!actual||!elImg||!elBook){ girando=false; return; }
       var x=elImg.offsetLeft,y=elImg.offsetTop,w=elImg.offsetWidth,h=elImg.offsetHeight;
-      // La base queda con la página que se revela (siguiente) o con la
-      // actual que será cubierta (anterior).
       elImg.src=direccion>0?destino:origen;
       elImg.alt='Página '+(pagina+1)+' de '+c.titulo;
+      var caraSrc=direccion>0?origen:destino;
+      var N=14, sw=w/N;
+      // Sombra que la hoja proyecta sobre la página de abajo.
+      var cast=document.createElement('div');
+      cast.className='reader-cast'; cast.setAttribute('aria-hidden','true');
+      cast.style.left=x+'px'; cast.style.top=y+'px';
+      cast.style.width=w+'px'; cast.style.height=h+'px';
+      elBook.appendChild(cast);
+      // Cadena de franjas: la primera cuelga del lomo (borde izquierdo)
+      // y cada siguiente cuelga del borde de la anterior.
       var hoja=document.createElement('div');
-      hoja.className='reader-leaf';
-      hoja.setAttribute('aria-hidden','true');
+      hoja.className='reader-leaf'; hoja.setAttribute('aria-hidden','true');
       hoja.style.left=x+'px'; hoja.style.top=y+'px';
-      hoja.style.width=w+'px'; hoja.style.height=h+'px';
-      var cara=document.createElement('img');
-      cara.src=direccion>0?origen:destino; cara.alt=''; cara.draggable=false;
-      var sombra=document.createElement('div'); sombra.className='reader-leaf-shade';
-      hoja.appendChild(cara); hoja.appendChild(sombra);
+      hoja.style.width=sw+'px'; hoja.style.height=h+'px';
+      var franjas=[],padre=hoja;
+      for(var i=0;i<N;i++){
+        var seg;
+        if(i===0){ seg=hoja; }
+        else{
+          seg=document.createElement('div');
+          seg.className='reader-seg';
+          seg.style.left=sw+'px'; seg.style.width=sw+'px'; seg.style.height=h+'px';
+          padre.appendChild(seg);
+        }
+        var frente=document.createElement('div'); frente.className='reader-face';
+        var im=document.createElement('img');
+        im.src=caraSrc; im.alt=''; im.draggable=false;
+        im.style.width=w+'px'; im.style.height=h+'px';
+        im.style.left=(-i*sw)+'px';
+        var luz=document.createElement('div'); luz.className='reader-seg-shade';
+        frente.appendChild(im); frente.appendChild(luz);
+        var reverso=document.createElement('div'); reverso.className='reader-back';
+        var im2=document.createElement('img');
+        im2.src=caraSrc; im2.alt=''; im2.draggable=false;
+        im2.style.width=w+'px'; im2.style.height=h+'px';
+        im2.style.left=(-(w-(i+1)*sw))+'px';
+        var luz2=document.createElement('div'); luz2.className='reader-seg-shade';
+        reverso.appendChild(im2); reverso.appendChild(luz2);
+        seg.appendChild(frente); seg.appendChild(reverso);
+        franjas.push({seg:seg,luz:luz,luz2:luz2});
+        padre=seg;
+      }
       elBook.appendChild(hoja);
-      var desde=direccion>0?'rotateY(0deg)':'rotateY(-102deg)';
-      var hasta=direccion>0?'rotateY(-102deg)':'rotateY(0deg)';
-      var anim=hoja.animate([
-        {transform:desde,opacity:1},
-        {transform:'rotateY(-51deg)',opacity:1,offset:.55},
-        {transform:hasta,opacity:direccion>0?0:1}
-      ],{duration:620,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
-      sombra.animate([
-        {opacity:direccion>0?0:.55},
-        {opacity:.55,offset:.55},
-        {opacity:direccion>0?.55:0}
-      ],{duration:620,easing:'ease-in-out',fill:'forwards'});
+      var DUR=820, t0=null;
+      function ease(t){ // físico: arranca suave, acelera, aterriza suave
+        return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+      }
+      function pintarGiro(p){
+        // p: 0 página plana en su sitio · 1 página ya pasada al lomo.
+        var total=-172*p;                    // giro total de la hoja
+        var curva=Math.sin(Math.PI*Math.min(1,Math.max(0,p))); // doblez máximo a mitad
+        var acumulado=0;
+        for(var i=0;i<N;i++){
+          var u=(i+.5)/N;
+          // Las franjas de la esquina se adelantan (se doblan) y las del
+          // lomo esperan; al final todas se alinean: curva progresiva.
+          var rel=total/N - curva*26*(u-.5)*2/N*3.2;
+          acumulado+=rel;
+          franjas[i].seg.style.transform='rotateY('+rel.toFixed(2)+'deg)';
+          // Luz según el ángulo de cada franja: brillo en el doblez
+          // (~-50°) y sombra cuando queda de canto o de espaldas.
+          var rad=acumulado*Math.PI/180;
+          var brillo=Math.max(0,Math.cos(rad+.9))*curva;
+          var sombra=Math.min(.62,Math.abs(Math.sin(rad))*.55+.18*curva*(1-u));
+          franjas[i].luz.style.background=
+            'linear-gradient(90deg,rgba(0,0,0,'+(sombra*.85).toFixed(3)+'),'+
+            'rgba(255,246,220,'+(brillo*.5).toFixed(3)+') 55%,'+
+            'rgba(0,0,0,'+sombra.toFixed(3)+'))';
+          franjas[i].luz2.style.background=
+            'linear-gradient(90deg,rgba(0,0,0,'+(sombra*.7).toFixed(3)+'),'+
+            'rgba(255,246,220,'+(brillo*.35).toFixed(3)+') 45%,'+
+            'rgba(0,0,0,'+(sombra*.9).toFixed(3)+'))';
+        }
+        // La hoja se desvanece solo al final del recorrido (ya pasada).
+        hoja.style.opacity=p>.86?String(Math.max(0,1-(p-.86)/.14)): '1';
+        cast.style.opacity=String(.55*curva);
+        cast.style.background='linear-gradient(90deg,rgba(0,0,0,'+(.5*curva).toFixed(3)+') 0%,rgba(0,0,0,'+(.28*curva).toFixed(3)+') '+(30+45*p)+'%,transparent '+(55+45*p)+'%)';
+      }
       function terminar(){
+        cancelAnimationFrame(rafGiro); rafGiro=0;
         if(hoja.parentNode) hoja.parentNode.removeChild(hoja);
+        if(cast.parentNode) cast.parentNode.removeChild(cast);
         if(actual&&elImg){ elImg.src=destino; elImg.alt='Página '+(pagina+1)+' de '+c.titulo; }
         girando=false; actualizarControles();
       }
-      if(anim.finished&&anim.finished.then) anim.finished.then(terminar,terminar);
-      else { anim.onfinish=terminar; setTimeout(terminar,760); }
+      function paso(ts){
+        if(!actual||!elBook){ terminar(); return; }
+        if(t0===null) t0=ts;
+        var t=Math.min(1,(ts-t0)/DUR);
+        var e=ease(t);
+        pintarGiro(direccion>0?e:1-e);
+        if(t<1) rafGiro=requestAnimationFrame(paso);
+        else terminar();
+      }
+      pintarGiro(direccion>0?0:1);
+      rafGiro=requestAnimationFrame(paso);
     });
   }
   function cabecera(c){
