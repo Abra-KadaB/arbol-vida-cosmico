@@ -17,16 +17,23 @@
 #comics .comic-mes{letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:#cbb8ff;margin-bottom:10px}
 #comics .comic-card p{line-height:1.65;opacity:.9;margin:0 0 16px}
 #comics .comic-read{margin-top:auto;padding:11px 26px;border-radius:999px;border:1px solid #e8c96a;background:linear-gradient(135deg,#e8c96a,#b98a2e);color:#1d1230;font-weight:700;cursor:pointer;font-size:15px}
-#comics .comic-reader{max-width:860px;margin:28px auto 0;padding:20px;background:rgba(8,11,18,.72);border:1px solid rgba(212,175,55,.6);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
-#comics .comic-reader[hidden]{display:none}
-#comics .reader-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-#comics .reader-head h3{font-family:Cinzel,serif;color:#f3d27a;margin:0;font-size:clamp(18px,3.5vw,24px)}
-#comics .reader-close{background:none;border:1px solid rgba(212,175,55,.6);color:#f3d27a;border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer;flex:none}
-#comics .reader-stage{width:100%;aspect-ratio:10/11;border-radius:12px;overflow:hidden;background:#000}
-#comics .reader-page{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;background:#000}
-#comics .reader-pdf{width:100%;height:min(78dvh,900px);border:0;border-radius:12px;background:#111}
-#comics .reader-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-#comics .reader-nav button{padding:10px 22px;border-radius:999px;border:1px solid rgba(212,175,55,.7);background:rgba(255,255,255,.04);color:#f3d27a;font-weight:600;cursor:pointer}
-#comics .reader-nav button:disabled{opacity:.35;cursor:default}
-#comics .reader-count{font-size:13px;letter-spacing:.14em;opacity:.85}
-@media(max-width:640px){#comics .comics-soon{padding:26px 18px}#comics .comic-reader{padding:14px}#comics .reader-nav button{padding:10px 16px}}
+
+/* Lector overlay a pantalla completa: fijo, sin scroll de página.
+   Vive directo en <body> (lo mueve comics.js), por eso los selectores
+   no cuelgan de #comics. */
+body.comic-reader-open{overflow:hidden!important}
+.comic-reader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:#05070d;background:radial-gradient(900px 600px at 50% 0%,rgba(88,28,135,.35),#05070d 70%);padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));box-sizing:border-box;overscroll-behavior:contain}
+.comic-reader[hidden]{display:none!important}
+.comic-reader .reader-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;width:100%;margin:0 auto;padding:2px 2px 10px;box-sizing:border-box}
+.comic-reader .reader-head h3{font-family:Cinzel,serif;color:#f3d27a;margin:0;font-size:clamp(17px,3.5vw,23px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comic-reader .reader-close{flex:none;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.7);color:#f3d27a;border-radius:999px;width:42px;height:42px;font-size:17px;cursor:pointer;touch-action:manipulation}
+.comic-reader .reader-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;max-width:900px;width:100%;margin:0 auto}
+.comic-reader .reader-page{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:8px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.6);-webkit-user-drag:none;user-select:none}
+.comic-reader .reader-pdf{flex:1 1 auto;min-height:0;width:100%;max-width:900px;margin:0 auto;border:0;border-radius:10px;background:#111}
+.comic-reader .reader-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;width:100%;margin:0 auto;padding:12px 2px 2px;box-sizing:border-box}
+.comic-reader .reader-nav button{padding:13px 24px;border-radius:999px;border:1px solid rgba(212,175,55,.8);background:rgba(255,255,255,.05);color:#f3d27a;font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.comic-reader .reader-nav button:active{background:rgba(212,175,55,.22)}
+.comic-reader .reader-nav button:disabled{opacity:.3;cursor:default}
+.comic-reader .reader-count{font-size:14px;letter-spacing:.14em;color:#e9e2ff;min-width:64px;text-align:center}
+.comic-reader .reader-msg{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;margin:0}
+@media(max-width:640px){#comics .comics-soon{padding:26px 18px}.comic-reader .reader-nav button{padding:13px 18px}}
