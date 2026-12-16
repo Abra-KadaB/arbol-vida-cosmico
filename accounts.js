@@ -26,6 +26,7 @@
     ['pilar-medio-regardie.pdf','El Pilar Medio — Israel Regardie']
   ];
   let client = null, user = null, profile = null, access = null, syncTimer = null;
+  let libroGratis = null; // slug elegido: un solo libro gratis por cuenta registrada
 
   function status(message, isError) {
     const el = $('account-status');
@@ -45,6 +46,7 @@
       etapas: localGet('atlas-etapas', {}),
       etapa_checks: checks,
       diario: localGet('atlas-diario', []),
+      libro_gratis: libroGratis || localGet('atlas-libro-gratis', null),
       updated_from: navigator.userAgent.slice(0, 160)
     };
   }
@@ -67,6 +69,7 @@
     localSet('atlas-etapas', etapas);
     Object.keys(checks).forEach(k => localSet('atlas-etapa-checks-' + k, checks[k]));
     localSet('atlas-diario', diario.slice(0, 500));
+    if (!libroGratis && remote.libro_gratis) { libroGratis = remote.libro_gratis; localSet('atlas-libro-gratis', libroGratis); }
   }
   async function logActivity(eventType, detail) {
     if (!client || !user) return;
@@ -106,7 +109,8 @@
       return;
     }
     if (!signed) {
-      status('Entra con Google o correo para guardar tu avance, prácticas y descargas en tu cuenta.');
+      pintarLibroGratis();
+      status('Entra con Google o correo para guardar tu avance, prácticas y descargas en tu cuenta. Al registrarte eliges un libro gratis de la Biblioteca.');
       return;
     }
     $('profile-email').textContent = user.email || 'Cuenta SOPH IA';
@@ -114,10 +118,12 @@
     $('profile-age').value = profile?.age_range || '';
     $('profile-gender').value = profile?.gender || '';
     $('profile-access').textContent = accessText();
+    const fb = $('profile-free-book'); if (fb) fb.textContent = libroGratis ? (PDFS.find(x => x[0] === libroGratis)?.[1] || libroGratis) : 'Aún sin elegir — elige uno en la Biblioteca';
+    pintarLibroGratis();
     $('profile-role').textContent = profile?.role === 'admin' ? 'Administrador' : 'Estudiante';
   }
   async function loadAccountData() {
-    if (!user) { profile = null; access = null; render(); return; }
+    if (!user) { profile = null; access = null; libroGratis = null; render(); return; }
     await client.from('profiles').upsert({
       id: user.id,
       email: user.email || '',
@@ -130,6 +136,10 @@
       client.from('user_progress').select('progress').eq('user_id', user.id).maybeSingle()
     ]);
     profile = p || null; access = a || null;
+    try {
+      const { data: claim } = await client.from('free_book_claims').select('pdf_slug').eq('user_id', user.id).maybeSingle();
+      if (claim?.pdf_slug) { libroGratis = claim.pdf_slug; localSet('atlas-libro-gratis', libroGratis); }
+    } catch (_) { /* si la tabla aún no existe, manda el respaldo en progreso */ }
     mergeProgress(progress?.progress);
     render();
     await syncProgress();
@@ -153,6 +163,73 @@
       `<div class="admin-row"><b>${esc(e.event_type)}</b> · ${esc(emailById[e.user_id] || e.user_id)}<br><small>${esc(new Date(e.created_at).toLocaleString('es-MX'))}</small></div>`).join('') || '<div class="admin-row">Sin actividad todavía.</div>';
     $('admin-downloads').innerHTML = (downloads.data || []).map(d =>
       `<div class="admin-row"><b>${esc(d.pdf_title)}</b><br>${esc(emailById[d.user_id] || d.user_id)}<br><small>${esc(new Date(d.created_at).toLocaleString('es-MX'))}</small></div>`).join('') || '<div class="admin-row">Sin descargas todavía.</div>';
+  }
+
+  function pintarLibroGratis() {
+    document.querySelectorAll('.free-book-btn').forEach((btn, index) => {
+      const [slug] = PDFS[index] || [];
+      const card = btn.closest('.lock-card');
+      if (libroGratis && slug === libroGratis) {
+        btn.textContent = '🎁 Tu libro gratis · Descargar';
+        btn.disabled = false; btn.classList.add('chosen');
+        card?.classList.add('free-chosen');
+      } else if (libroGratis) {
+        btn.textContent = 'Ya elegiste tu libro gratis';
+        btn.disabled = true; btn.classList.remove('chosen');
+        card?.classList.remove('free-chosen');
+      } else {
+        btn.textContent = user ? 'Elegir como mi libro gratis' : '🎁 Gratis al registrarte';
+        btn.disabled = false; btn.classList.remove('chosen');
+        card?.classList.remove('free-chosen');
+      }
+    });
+  }
+  async function descargarPdf(slug, title, button, esGratis) {
+    button.disabled = true;
+    const { data, error } = await client.storage.from(cfg.libraryBucket || 'biblioteca')
+      .createSignedUrl(slug, 300, { download: slug });
+    button.disabled = false;
+    if (error || !data?.signedUrl) {
+      status(esGratis
+        ? 'Tu libro gratis es «' + title + '» y tu elección quedó guardada. La descarga aún no está habilitada: en cuanto lo esté, podrás bajarlo desde aquí con tu cuenta.'
+        : 'Este PDF aún no está disponible en la biblioteca. Avisa a Frater para revisar el archivo.', true);
+      await logActivity('download_failed', { slug, title, gratis: !!esGratis });
+      return false;
+    }
+    await client.from('download_events').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title });
+    await logActivity('download_completed', { slug, title, gratis: !!esGratis });
+    location.href = data.signedUrl;
+    return true;
+  }
+  async function elegirLibroGratis(index, button) {
+    const [slug, title] = PDFS[index] || [];
+    if (!slug) return;
+    if (!configured || !client) { status('El acceso con cuenta aún no está disponible.', true); return; }
+    if (!user) {
+      status('Tu libro gratis es al registrarte: crea tu cuenta y luego elige un libro de la Biblioteca.', true);
+      document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (libroGratis === slug) { await descargarPdf(slug, title, button, true); return; }
+    if (libroGratis) { status('Ya elegiste tu libro gratis: «' + (PDFS.find(x => x[0] === libroGratis)?.[1] || libroGratis) + '». Es un solo libro por cuenta.', true); return; }
+    if (!window.confirm('¿Elegir «' + title + '» como tu libro gratis?\n\nEs un solo libro por cuenta y la elección no se puede cambiar.')) return;
+    button.disabled = true;
+    // Elección inmutable en su tabla; si aún no existe, respaldo en progreso.
+    const { error } = await client.from('free_book_claims').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title });
+    if (error && !/duplicate|unique|23505/i.test(error.message + (error.code || ''))) {
+      // Tabla/política aún no activada: guardar la elección en el progreso.
+      libroGratis = slug; localSet('atlas-libro-gratis', slug);
+      await syncProgress(); pintarLibroGratis(); render();
+      status('Tu elección quedó guardada: «' + title + '» será tu libro gratis. La descarga se habilitará en cuanto esté activa; vuelve con tu cuenta para bajarlo.', true);
+      await logActivity('free_book_chosen_pending', { slug, title });
+      button.disabled = false;
+      return;
+    }
+    libroGratis = slug; localSet('atlas-libro-gratis', slug);
+    await logActivity('free_book_chosen', { slug, title });
+    pintarLibroGratis(); render();
+    status('🎁 «' + title + '» es tu libro gratis. Preparando tu descarga…');
+    await descargarPdf(slug, title, button, true);
   }
   function bindUi() {
     $('btn-google-login')?.addEventListener('click', async () => {
@@ -180,7 +257,7 @@
     $('btn-account-logout')?.addEventListener('click', async () => {
       await logActivity('session_closed', {});
       await client?.auth.signOut();
-      user = null; profile = null; access = null; render();
+      user = null; profile = null; access = null; libroGratis = null; render();
     });
     $('profile-form')?.addEventListener('submit', async event => {
       event.preventDefault();
@@ -209,36 +286,36 @@
     });
     $('btn-admin-refresh')?.addEventListener('click', loadAdmin);
 
+    document.querySelectorAll('[data-lock]').forEach((lockButton, index) => {
+      const freeBtn = document.createElement('button');
+      freeBtn.type = 'button'; freeBtn.className = 'free-book-btn';
+      freeBtn.addEventListener('click', () => elegirLibroGratis(index, freeBtn));
+      lockButton.insertAdjacentElement('afterend', freeBtn);
+    });
+    pintarLibroGratis();
     document.querySelectorAll('[data-lock]').forEach((button, index) => {
       button.addEventListener('click', async event => {
         const [slug, title] = PDFS[index] || ['documento.pdf', 'Documento'];
         if (!configured) return; // conserva el mensaje actual de donativo
         event.preventDefault(); event.stopImmediatePropagation();
         if (!user) {
-          status('Primero entra a tu cuenta. Después dona por GoFundMe; al verificarse por correo se activa tu semana de descargas.', true);
+          status('Primero entra a tu cuenta: al registrarte eliges un libro gratis de la Biblioteca. El resto se abre una semana con tu donativo por GoFundMe.', true);
           document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' });
           return;
         }
         await logActivity('download_attempt', { slug, title });
         const active = access && new Date(access.expires_at) > new Date();
+        if (!active && profile?.role !== 'admin' && libroGratis === slug) {
+          await descargarPdf(slug, title, button, true);
+          return;
+        }
         if (!active && profile?.role !== 'admin') {
           const msg = $('donate-msg');
           if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
           status('Tu acceso semanal aún no está activo. Tras verificar tu donativo por correo, Frater lo activará durante siete días.', true);
           return;
         }
-        button.disabled = true;
-        const { data, error } = await client.storage.from(cfg.libraryBucket || 'biblioteca')
-          .createSignedUrl(slug, 300, { download: slug });
-        button.disabled = false;
-        if (error || !data?.signedUrl) {
-          status('Este PDF aún no está disponible en la biblioteca. Avisa a Frater para revisar el archivo.', true);
-          await logActivity('download_failed', { slug, title });
-          return;
-        }
-        await client.from('download_events').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title });
-        await logActivity('download_completed', { slug, title });
-        location.href = data.signedUrl;
+        await descargarPdf(slug, title, button, false);
       }, true);
     });
 

@@ -67,3 +67,9 @@ Los 15 PDFs actuales suman más de 100 MB, así que caben en 1 GB, pero dos supe
 6. Al vencer la semana, Storage vuelve a negar el acceso automáticamente.
 
 La cuenta y el progreso no confieren iniciaciones, admisión ni etapas.
+
+## Libro gratis al registrarse
+
+Al crear su cuenta, cada usuario puede elegir **un libro** de la Biblioteca y descargarlo gratis; sin registro no hay descarga y la elección no se puede cambiar (un solo libro por cuenta). El resto de la Biblioteca sigue abriéndose una semana con donativo verificado.
+
+Para activarlo, ejecutar una vez `supabase-libro-gratis.sql` en **SQL Editor → New query → Run** (crea la tabla `free_book_claims` y amplía la política de lectura del bucket `biblioteca` solo al PDF elegido por cada usuario). Sin ese SQL, la app guarda la elección en el progreso del usuario y avisa que la descarga aún no está habilitada. La descarga también requiere que el PDF elegido ya esté subido al bucket `biblioteca` con su nombre exacto.
