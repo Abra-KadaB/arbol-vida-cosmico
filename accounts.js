@@ -95,6 +95,7 @@
     syncTimer = setTimeout(syncProgress, 900);
   }
   function accessText() {
+    return 'Descarga gratuita para todos';
     if (!access) return 'Sin acceso semanal activo';
     const until = new Date(access.expires_at);
     return until > new Date() ? 'Activo hasta ' + until.toLocaleString('es-MX') : 'Venció el ' + until.toLocaleString('es-MX');
@@ -110,7 +111,7 @@
     }
     if (!signed) {
       pintarLibroGratis();
-      status('Entra con Google o correo para guardar tu avance, prácticas y descargas en tu cuenta. Al registrarte eliges un libro gratis de la Biblioteca.');
+      status('Entra con Google o correo para guardar tu avance, prácticas y diario en tu cuenta. Todos los libros de la Biblioteca se descargan gratis, con o sin cuenta.');
       return;
     }
     $('profile-email').textContent = user.email || 'Cuenta SOPH IA';
@@ -118,7 +119,7 @@
     $('profile-age').value = profile?.age_range || '';
     $('profile-gender').value = profile?.gender || '';
     $('profile-access').textContent = accessText();
-    const fb = $('profile-free-book'); if (fb) fb.textContent = libroGratis ? (PDFS.find(x => x[0] === libroGratis)?.[1] || libroGratis) : 'Aún sin elegir — elige uno en la Biblioteca';
+    const fb = $('profile-free-book'); if (fb) fb.textContent = 'Todos los libros, descarga gratuita';
     pintarLibroGratis();
     $('profile-role').textContent = profile?.role === 'admin' ? 'Administrador' : 'Estudiante';
   }
@@ -184,68 +185,85 @@
       }
     });
   }
-  async function descargarPdf(slug, title, button, esGratis) {
-    button.disabled = true;
+  // Biblioteca gratuita (orden de Frater, 18 dic 2026): todos los libros
+  // se descargan gratis, con o sin cuenta. Al descargar se abre una
+  // ventana recordatorio: el donativo voluntario es un gran aporte para
+  // la Escuela de Misterios de MAAT, sus investigaciones, su desarrollo
+  // y la generación de material. Donar nunca es requisito para descargar.
+  let donateEl = null;
+  function cerrarRecordatorio() {
+    if (!donateEl) return;
+    donateEl.hidden = true; donateEl.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+  function mostrarRecordatorioDonativo(slug, title, button) {
+    if (!donateEl) {
+      donateEl = document.createElement('div');
+      donateEl.className = 'donate-reminder'; donateEl.hidden = true;
+      donateEl.setAttribute('role', 'dialog'); donateEl.setAttribute('aria-modal', 'true');
+      donateEl.setAttribute('aria-labelledby', 'donate-reminder-title');
+      document.body.appendChild(donateEl);
+      donateEl.addEventListener('click', e => { if (e.target === donateEl) cerrarRecordatorio(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && donateEl && !donateEl.hidden) cerrarRecordatorio(); });
+    }
+    donateEl.innerHTML =
+      '<div class="donate-reminder-card">' +
+      '<button type="button" class="reader-close donate-reminder-close" id="donate-reminder-close" aria-label="Cerrar recordatorio">✕</button>' +
+      '<div class="donate-reminder-icon">💛</div>' +
+      '<h3 id="donate-reminder-title">Tu descarga es gratuita</h3>' +
+      '<p>Estás por descargar «' + esc(title) + '» sin costo. Antes de seguir, un recordatorio con gratitud:</p>' +
+      '<p><b>Tu donativo voluntario es de gran aporte para la Escuela de Misterios de MAAT</b>, para sus investigaciones, su desarrollo y la generación de material de estudio para todos.</p>' +
+      '<p>Donar no es requisito: puedes descargar el libro completo ahora mismo, dones o no.</p>' +
+      '<div class="donate-reminder-actions">' +
+      '<a href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener noreferrer">💛 Donar por GoFundMe</a>' +
+      '<button type="button" id="donate-reminder-download">Descargar gratis</button>' +
+      '</div>' +
+      '<button type="button" class="donate-reminder-cancel" id="donate-reminder-cancel">Ahora no</button>' +
+      '</div>';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    donateEl.hidden = false;
+    $('donate-reminder-close').addEventListener('click', cerrarRecordatorio);
+    $('donate-reminder-cancel').addEventListener('click', cerrarRecordatorio);
+    $('donate-reminder-download').addEventListener('click', async ev => {
+      cerrarRecordatorio();
+      await descargarPdfDirecto(slug, title, button || ev.currentTarget);
+    });
+    $('donate-reminder-download').focus();
+    logActivity('donate_reminder_shown', { slug, title });
+  }
+  async function descargarPdfDirecto(slug, title, button) {
+    if (!client) { status('La descarga no está disponible en este momento. Revisa tu conexión e inténtalo de nuevo.', true); return false; }
+    if (button) button.disabled = true;
     const { data, error } = await client.storage.from(cfg.libraryBucket || 'biblioteca')
       .createSignedUrl(slug, 300, { download: slug });
-    button.disabled = false;
+    if (button) button.disabled = false;
     if (error || !data?.signedUrl) {
-      status(esGratis
-        ? 'Tu libro gratis es «' + title + '» y tu elección quedó guardada. La descarga aún no está habilitada: en cuanto lo esté, podrás bajarlo desde aquí con tu cuenta.'
-        : 'Este PDF aún no está disponible en la biblioteca. Avisa a Frater para revisar el archivo.', true);
-      await logActivity('download_failed', { slug, title, gratis: !!esGratis });
+      status('Este PDF aún no está disponible en la biblioteca. Avisa a Frater para revisar el archivo.', true);
+      await logActivity('download_failed', { slug, title, gratis: true });
       return false;
     }
-    await client.from('download_events').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title });
-    await logActivity('download_completed', { slug, title, gratis: !!esGratis });
+    if (user) { try { await client.from('download_events').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title }); } catch (_) {} }
+    await logActivity('download_completed', { slug, title, gratis: true });
+    status('📖 Descargando «' + title + '» gratis. Gracias por estudiar con SOPH IA.');
     location.href = data.signedUrl;
     return true;
   }
-  async function elegirLibroGratis(index, button) {
-    const [slug, title] = PDFS[index] || [];
-    if (!slug) return;
-    if (!configured || !client) { status('El acceso con cuenta aún no está disponible.', true); return; }
-    if (!user) {
-      status('Tu libro gratis es al registrarte: crea tu cuenta y luego elige un libro de la Biblioteca.', true);
-      document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    if (libroGratis === slug) {
-      // Si la elección venía del respaldo en progreso, registrarla ahora
-      // en la tabla inmutable (si ya existe, el duplicado se ignora).
-      try { await client.from('free_book_claims').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title }); } catch (_) {}
-      await descargarPdf(slug, title, button, true); return;
-    }
-    if (libroGratis) { status('Ya elegiste tu libro gratis: «' + (PDFS.find(x => x[0] === libroGratis)?.[1] || libroGratis) + '». Es un solo libro por cuenta.', true); return; }
-    if (!window.confirm('¿Elegir «' + title + '» como tu libro gratis?\n\nEs un solo libro por cuenta y la elección no se puede cambiar.')) return;
-    button.disabled = true;
-    // Elección inmutable en su tabla; si aún no existe, respaldo en progreso.
-    const { error } = await client.from('free_book_claims').insert({ user_id: user.id, pdf_slug: slug, pdf_title: title });
-    if (error && !/duplicate|unique|23505/i.test(error.message + (error.code || ''))) {
-      // Tabla/política aún no activada: guardar la elección en el progreso.
-      libroGratis = slug; localSet('atlas-libro-gratis', slug);
-      await syncProgress(); pintarLibroGratis(); render();
-      status('Tu elección quedó guardada: «' + title + '» será tu libro gratis. La descarga se habilitará en cuanto esté activa; vuelve con tu cuenta para bajarlo.', true);
-      await logActivity('free_book_chosen_pending', { slug, title });
-      button.disabled = false;
-      return;
-    }
-    libroGratis = slug; localSet('atlas-libro-gratis', slug);
-    await logActivity('free_book_chosen', { slug, title });
-    pintarLibroGratis(); render();
-    status('🎁 «' + title + '» es tu libro gratis. Preparando tu descarga…');
-    await descargarPdf(slug, title, button, true);
+  async function descargarPdf(slug, title, button) {
+    mostrarRecordatorioDonativo(slug, title, button);
+    return true;
   }
 
   // Vista previa: primeras 5 páginas de cada libro, gratis para todos.
-  // Tras la página 5: donativo GoFundMe (acceso completo 7 días al
-  // verificarse) o el libro gratis de registro si aún no lo eligió.
+  // Tras la página 5: descarga gratuita del libro completo, con la
+  // ventana recordatorio de donativo voluntario (nunca requisito).
   const PREVIEWS_DISPONIBLES = ['libro-de-thoth.pdf', 'arbol-de-la-vida-regardie.pdf', 'jardin-de-granadas-regardie.pdf', '72-genios-de-la-cabala.pdf', 'cabala-i.pdf', 'corpus-hermeticum.pdf', 'ensenanzas-secretas.pdf', 'libro-de-la-ley.pdf', 'aprendiz-thelemita.pdf', 'libro-de-maat.pdf', 'maat-magick-nema.pdf', 'tarot-para-principiantes.pdf', 'aurora-dorada-ii-regardie.pdf', 'iniciacion-humana-y-solar.pdf', 'pilar-medio-regardie.pdf'];
   let previewEl = null, previewIndex = null, previewPagina = 0;
   function cargarPreviews(slug, cb) {
     if (window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]) return cb(true);
     const sc = document.createElement('script');
-    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=63';
+    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=64';
     sc.onload = () => cb(!!(window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]));
     sc.onerror = () => cb(false);
     document.body.appendChild(sc);
@@ -261,7 +279,7 @@
     const [slug, title] = PDFS[index] || [];
     if (!slug) return;
     if (!PREVIEWS_DISPONIBLES.includes(slug)) {
-      status('La vista previa de «' + title + '» estará disponible muy pronto. Mientras tanto, puedes elegirlo como tu libro gratis al registrarte o abrir la Biblioteca con tu donativo.', true);
+      status('La vista previa de «' + title + '» estará disponible muy pronto. Mientras tanto, puedes descargarlo gratis desde la Biblioteca.', true);
       return;
     }
     cargarPreviews(slug, ok => {
@@ -289,27 +307,16 @@
     const cab = '<div class="reader-head"><h3>' + esc(title) + ' · Vista previa</h3>' +
       '<button type="button" class="reader-close" id="preview-close" aria-label="Cerrar vista previa">✕</button></div>';
     if (previewPagina >= paginas.length) {
-      const activo = access && new Date(access.expires_at) > new Date();
-      const esGratis = libroGratis === slug;
-      let acciones = '<a href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener noreferrer">💛 Donar por GoFundMe</a>';
-      if (activo || profile?.role === 'admin' || esGratis) {
-        acciones = '<button type="button" id="preview-download">Descargar libro completo</button>' + acciones;
-      } else if (user && !libroGratis) {
-        acciones += '<button type="button" class="wall-alt" id="preview-free">🎁 Elegir este como mi libro gratis</button>';
-      } else if (!user) {
-        acciones += '<button type="button" class="wall-alt" id="preview-register">Crear mi cuenta: 1 libro gratis</button>';
-      }
-      previewEl.innerHTML = cab + '<div class="preview-wall"><div class="wall-lock">🔒</div>' +
+      previewEl.innerHTML = cab + '<div class="preview-wall"><div class="wall-lock">📖</div>' +
         '<h4>Hasta aquí llega la vista previa</h4>' +
-        '<p>Leíste las primeras 5 páginas de «' + esc(title) + '». Para continuar la lectura y descargar el libro completo, realiza un donativo a la Escuela por GoFundMe.</p>' +
-        '<p>Regístrate en «Mi cuenta» con el <b>mismo correo</b> de tu donativo: al verificarse, tu acceso completo a la Biblioteca se activa durante <b>7 días</b>. Si donas con otro correo o como anónimo, envía tu comprobante a misteriosmaat@gmail.com indicando el correo de tu cuenta.</p>' +
-        '<div class="wall-actions">' + acciones + '</div>' +
+        '<p>Leíste las primeras 5 páginas de «' + esc(title) + '». El libro completo se descarga <b>gratis</b>, con o sin cuenta.</p>' +
+        '<p>Si este material te sirve, tu donativo voluntario es de gran aporte para la <b>Escuela de Misterios de MAAT</b>, sus investigaciones, su desarrollo y la generación de material. Donar nunca es requisito para descargar.</p>' +
+        '<div class="wall-actions"><button type="button" id="preview-download">Descargar libro completo gratis</button>' +
+        '<a href="https://www.gofundme.com/u/f232editorial" target="_blank" rel="noopener noreferrer">💛 Donar por GoFundMe</a></div>' +
         '<div class="wall-actions"><button type="button" class="wall-alt" id="preview-back">← Volver a la página 5</button></div></div>';
       $('preview-close').addEventListener('click', cerrarPreview);
       $('preview-back').addEventListener('click', () => { previewPagina = paginas.length - 1; pintarPreview(); });
-      $('preview-download')?.addEventListener('click', ev => descargarPdf(slug, title, ev.currentTarget, esGratis && !activo));
-      $('preview-free')?.addEventListener('click', ev => { cerrarPreview(); elegirLibroGratis(previewIndex ?? PDFS.findIndex(x => x[0] === slug), ev.currentTarget); });
-      $('preview-register')?.addEventListener('click', () => { cerrarPreview(); document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' }); });
+      $('preview-download').addEventListener('click', ev => descargarPdf(slug, title, ev.currentTarget));
       return;
     }
     previewEl.innerHTML = cab +
@@ -379,42 +386,22 @@
     $('btn-admin-refresh')?.addEventListener('click', loadAdmin);
 
     document.querySelectorAll('[data-lock]').forEach((lockButton, index) => {
-      const freeBtn = document.createElement('button');
-      freeBtn.type = 'button'; freeBtn.className = 'free-book-btn';
-      freeBtn.addEventListener('click', () => elegirLibroGratis(index, freeBtn));
-      lockButton.insertAdjacentElement('afterend', freeBtn);
+      lockButton.textContent = '📥 Descargar gratis';
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button'; prevBtn.className = 'preview-btn';
       const disponible = PREVIEWS_DISPONIBLES.includes((PDFS[index] || [])[0]);
       prevBtn.textContent = disponible ? '📖 Leer primeras 5 páginas' : '📖 Vista previa muy pronto';
       prevBtn.disabled = !disponible;
       prevBtn.addEventListener('click', () => abrirPreview(index));
-      freeBtn.insertAdjacentElement('afterend', prevBtn);
+      lockButton.insertAdjacentElement('afterend', prevBtn);
     });
     pintarLibroGratis();
     document.querySelectorAll('[data-lock]').forEach((button, index) => {
       button.addEventListener('click', async event => {
         const [slug, title] = PDFS[index] || ['documento.pdf', 'Documento'];
-        if (!configured) return; // conserva el mensaje actual de donativo
         event.preventDefault(); event.stopImmediatePropagation();
-        if (!user) {
-          status('Primero entra a tu cuenta: al registrarte eliges un libro gratis de la Biblioteca. El resto se abre una semana con tu donativo por GoFundMe.', true);
-          document.querySelector('#cuenta')?.scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
         await logActivity('download_attempt', { slug, title });
-        const active = access && new Date(access.expires_at) > new Date();
-        if (!active && profile?.role !== 'admin' && libroGratis === slug) {
-          await descargarPdf(slug, title, button, true);
-          return;
-        }
-        if (!active && profile?.role !== 'admin') {
-          const msg = $('donate-msg');
-          if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-          status('Tu acceso semanal aún no está activo. Tras verificar tu donativo por correo, Frater lo activará durante siete días.', true);
-          return;
-        }
-        await descargarPdf(slug, title, button, false);
+        await descargarPdf(slug, title, button);
       }, true);
     });
 
@@ -444,7 +431,7 @@
     bindUi(); render();
     if (!configured) return;
     try {
-      const module = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      const module = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/+esm');
       client = module.createClient(cfg.url.replace(/\/$/, ''), cfg.publishableKey, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });

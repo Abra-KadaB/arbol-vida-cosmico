@@ -46,3 +46,17 @@
 .preview-reader .preview-wall .wall-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
 .preview-reader .preview-wall a,.preview-reader .preview-wall button{padding:13px 24px;border-radius:999px;border:1px solid #e8c96a;background:linear-gradient(135deg,#e8c96a,#b98a2e);color:#1d1230;font-weight:700;text-decoration:none;cursor:pointer;font-size:15px}
 .preview-reader .preview-wall .wall-alt{background:transparent;color:#f3d27a}
+
+/* Biblioteca gratuita + ventana recordatorio de donativo (v64) */
+.donate-reminder{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.82);backdrop-filter:blur(4px);padding:18px;box-sizing:border-box;overscroll-behavior:contain}
+.donate-reminder[hidden]{display:none!important}
+.donate-reminder-card{position:relative;max-width:560px;width:100%;max-height:calc(100dvh - 36px);overflow:auto;text-align:center;background:linear-gradient(165deg,#17102b,#0a0d18 70%);border:1px solid rgba(243,210,122,.85);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.65);padding:30px 26px 24px;box-sizing:border-box}
+.donate-reminder-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.7);color:#f3d27a;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer}
+.donate-reminder-icon{font-size:46px;line-height:1}
+.donate-reminder-card h3{font-family:Cinzel,serif;color:#f3d27a;font-size:clamp(21px,4.5vw,28px);margin:12px 0 10px}
+.donate-reminder-card p{line-height:1.7;margin:0 0 12px}
+.donate-reminder-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.donate-reminder-actions a,.donate-reminder-actions button{padding:13px 24px;border-radius:999px;border:1px solid #e8c96a;background:linear-gradient(135deg,#e8c96a,#b98a2e);color:#1d1230;font-weight:700;text-decoration:none;cursor:pointer;font-size:15px}
+.donate-reminder-actions button{background:transparent;color:#f3d27a}
+.donate-reminder-cancel{margin-top:14px;background:none;border:none;color:#cbb8ff;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14px}
+@media(max-width:640px){.donate-reminder-card{padding:26px 18px 20px}.donate-reminder-actions a,.donate-reminder-actions button{width:100%}}

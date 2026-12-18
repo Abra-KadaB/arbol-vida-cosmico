@@ -7,6 +7,11 @@
   // El lector vive directo en <body>: position:fixed siempre es respecto a la
   // ventana, sin ancestros con transform/filter que lo desplacen.
   document.body.appendChild(reader);
+  // Cómics solo para leer en la app: sin descarga (sin botón ni menú de imagen).
+  [grid,reader].forEach(function(el){
+    el.addEventListener('contextmenu',function(e){ if(e.target.closest('img')) e.preventDefault(); });
+    el.addEventListener('dragstart',function(e){ if(e.target.closest('img')) e.preventDefault(); });
+  });
   reader.setAttribute('role','dialog');
   reader.setAttribute('aria-modal','true');
   var comics=window.SOPH_COMICS||[];
