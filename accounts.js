@@ -111,7 +111,7 @@
     }
     if (!signed) {
       pintarLibroGratis();
-      status('Entra con Google o correo para guardar tu avance, prácticas y diario en tu cuenta. Todos los libros de la Biblioteca se descargan gratis, con o sin cuenta.');
+      status('Entra con tu correo para guardar tu avance, prácticas y diario en tu cuenta. Todos los libros de la Biblioteca se descargan gratis, con o sin cuenta.');
       return;
     }
     $('profile-email').textContent = user.email || 'Cuenta SOPH IA';
@@ -263,7 +263,7 @@
   function cargarPreviews(slug, cb) {
     if (window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]) return cb(true);
     const sc = document.createElement('script');
-    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=64';
+    sc.src = 'previews/' + slug.replace(/\.pdf$/, '.js') + '?v=65';
     sc.onload = () => cb(!!(window.SOPH_PREVIEWS && window.SOPH_PREVIEWS[slug]));
     sc.onerror = () => cb(false);
     document.body.appendChild(sc);
@@ -331,14 +331,6 @@
     $('preview-next').addEventListener('click', () => { previewPagina++; pintarPreview(); });
   }
   function bindUi() {
-    $('btn-google-login')?.addEventListener('click', async () => {
-      if (!client) return status('El acceso con cuenta aún no está disponible.', true);
-      const { error } = await client.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: location.origin + location.pathname + '#cuenta' }
-      });
-      if (error) status('No se pudo entrar con Google: ' + error.message, true);
-    });
     $('account-email-form')?.addEventListener('submit', async event => {
       event.preventDefault();
       if (!client) return status('El acceso con cuenta aún no está disponible.', true);
