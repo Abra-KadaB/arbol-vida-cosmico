@@ -95,10 +95,7 @@
     syncTimer = setTimeout(syncProgress, 900);
   }
   function accessText() {
-    return 'Descarga gratuita para todos';
-    if (!access) return 'Sin acceso semanal activo';
-    const until = new Date(access.expires_at);
-    return until > new Date() ? 'Activo hasta ' + until.toLocaleString('es-MX') : 'Venció el ' + until.toLocaleString('es-MX');
+    return 'Descarga gratuita para todos, con o sin cuenta';
   }
   function render() {
     const signed = !!user;
