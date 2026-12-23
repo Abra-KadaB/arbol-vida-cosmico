@@ -43,6 +43,9 @@ footer img{width:120px;opacity:.95}
 <p class="sub-note">Descarga directa desde este sitio. <b>3 apps gratis</b> para todos y <b>11 apps para suscriptores</b> de F.232 ($189 MXN/mes) con el código del mes. Sin pedirlas por correo: aquí mismo, con sus indicaciones.</p>
 </header>
 <main>
+<div class="panel" style="text-align:center"><h3>📱 OVIHIVO LAB como app</h3>
+<p>Instala la tienda en tu Android: se actualiza sola desde la red, igual que SOPH IA.</p>
+<button class="btn" style="max-width:420px" onclick="dlLab(this)">⬇ Descargar OVIHIVO LAB APK · 446 KB</button><div class="prog"></div></div>
 <h2>🎁 Gratis para todos</h2>
 <p class="lead">Toca «Descargar APK», espera a que se arme el archivo y ábrelo para instalar. Android 10 o más reciente.</p>
 <section class="grid"><article class="card" data-name="soph ia">
@@ -129,6 +132,7 @@ async function save(blob,name,prog){
   document.body.appendChild(a);a.click();a.remove();
   prog.textContent='Listo: revisa tu carpeta Descargas e instala el APK.';
 }
+async function dlLab(btn){const prog=btn.parentElement.querySelector('.prog');btn.disabled=true;try{const b=await fetchParts(['dl/ovihivo-lab-0.txt'],prog);await save(b,'OVIHIVO-LAB.apk',prog);}catch(e){prog.textContent='No se pudo descargar. Revisa tu conexión.';}btn.disabled=false;}
 async function dlFree(slug,btn){
   const prog=btn.parentElement.querySelector('.prog');btn.disabled=true;
   try{const b=await fetchParts(FREE[slug].parts,prog);await save(b,FREE[slug].file,prog);}
