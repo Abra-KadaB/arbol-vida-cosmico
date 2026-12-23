@@ -302,7 +302,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <button class="btn" type="button" id="msPauseBtn" onclick="msPause()">⏸ Pausa</button>
 <button class="btn" type="button" onclick="msFull()">⛶ Pantalla completa</button>
 <button class="btn" type="button" id="msSoundBtn" onclick="msSound()">🔊 Sonido</button></div>
-<div class="ms-stage" id="msStage"><!-- WA-V9-20261223 --><div class="ms-v9" aria-hidden="true">v9</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
+<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v10</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
 <div id="msTalk" class="ms-talk" hidden><button class="ms-talkx" id="msTalkX" type="button" aria-label="Cerrar diálogo">✕</button><b id="msTalkName"></b><p id="msTalkText"></p><small>Toca USAR / E para seguir ▸</small></div>
 
 <button class="ms-play" id="msPlayBtn" type="button" onclick="msStart(msLevel)">▶ JUGAR</button>
@@ -310,7 +310,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <div class="ms-joy" id="msJoy" role="application" aria-label="Palanca: izquierda, derecha, arriba saltar, abajo agacharse"><div class="ms-knob" id="msKnob">☾</div></div>
 <div class="ms-actions"><button class="ms-usebig" id="msUseBig" type="button" aria-label="Usar, hablar, abrir o recoger"><span id="msUseBigLab">✦ USAR</span></button><button class="ms-btn" data-ms="ability" aria-label="Habilidad">☾<small>HABIL.</small></button><button class="ms-btn jump" data-ms="jump" aria-label="Saltar">▲<small>SALTAR</small></button><button class="ms-btn" data-ms="down" aria-label="Agacharse">▼<small>AGACHAR</small></button><button class="ms-btn" data-ms="attack" aria-label="Ataque mágico">✦<small>MAGIA</small></button></div></div></div>
 <p id="msMsg" role="status" aria-live="polite"></p>
-<small><b>Toca el suelo</b> y camina sola hasta ahí · toca un personaje o puerta y llegará a hablar/abrir. También palanca ◀ ▶, ▲ saltar, ▼ agacharte. Recorre las <b>3 zonas</b>, activa los <b>3 sellos del Círculo</b> y recoge los objetos. Fácil: sin prisa y la Luna te regresa si caes.</small>
+<small><b>Palanca:</b> ◀ izquierda · ▶ derecha · ▲ brincar · ▼ agacharte. Acércate y usa el botón central para hablar, abrir o recoger. Recorre las <b>3 zonas</b>, activa los <b>3 sellos</b> y recoge los objetos.</small>
 <div class="ms-gift" id="msGift"><h3>🎁 Libro místico de actividades de Mistic Solar</h3><p id="msGiftText">Completa las 6 misiones para desbloquear tu PDF de regalo.</p>
 <button class="btn" type="button" id="msPdfBtn" onclick="msDownloadPdf()" disabled>🔒 PDF bloqueado · 0/6 misiones</button></div>
 </div></div>
@@ -1219,7 +1219,7 @@ function msStart(lv){
  msP={x:70,y:390,w:42,h:76,vx:0,vy:0,face:1,hp:7,items:0,seals:0,score:0,ground:false,jumps:0,crouch:false,inv:0,atk:0,abil:0,dead:false,coyote:0,buffer:0,checkpoint:70,combo:0,squash:0,trail:0};
  msCam=0;msRun=true;msPaused=false;msLast=performance.now();msTime0=performance.now();msElapsed=0;const pb=document.getElementById('msPlayBtn');if(pb)pb.hidden=true;
  document.getElementById('msPauseBtn').textContent='⏸ Pausa';
- msShowTalk();msMsg(MS_LEVELS[lv].name+' · Toca el suelo para caminar. 3 zonas, habla 💬, abre puertas 🚪, activa 3 sellos ◯ y '+MS_LEVELS[lv].goal.toLowerCase()+'.');
+ msShowTalk();msMsg(MS_LEVELS[lv].name+' · Usa la palanca: ◀ ▶ moverte, ▲ brincar, ▼ agacharte. 3 zonas, habla 💬, abre puertas 🚪, activa 3 sellos ◯ y '+MS_LEVELS[lv].goal.toLowerCase()+'.');
  msRenderMissions();msHud();if(window._msRaf)cancelAnimationFrame(window._msRaf);window._msRaf=requestAnimationFrame(msLoop);
 }
 function msRenderMissions(){
@@ -1300,11 +1300,9 @@ function msUpdate(dt){
  if(msKeys.attack)msAttack();p.buffer=Math.max(0,(p.buffer||0)-dt);if(p.buffer>0&&(p.ground||p.coyote>0))msJump();
  p.crouch=!!msKeys.down&&p.ground;
  const _zi=p.x<900?0:(p.x<1800?1:2);if(_zi!==msZoneIdx){msZoneIdx=_zi;msMsg(MS_ZONES[_zi]+(_zi===2?' · Activa el último sello y entra al Círculo.':''));msHud(true)}
- // FLUIDEZ 2.0: tocar suelo = caminar; objetivo suave, se detiene sola
- let _tapAxis=0;
- if(msTarget){const _dx=msTarget.x-(p.x+21);if(Math.abs(_dx)<22){const _act=msTarget.act;msTarget=null;if(_act)msInteract()}else _tapAxis=Math.max(-1,Math.min(1,_dx/180))}
+ // v10: solo palanca
  // Motor fluido tipo Popol Vuh/NEUROGNOSIS: aceleración, fricción exponencial, eje analógico
- let axis=(msKeys.axis||0)+((msKeys.right?1:0)-(msKeys.left?1:0));if(axis===0)axis=_tapAxis;axis=Math.max(-1,Math.min(1,axis));
+ let axis=(msKeys.axis||0)+((msKeys.right?1:0)-(msKeys.left?1:0));axis=Math.max(-1,Math.min(1,axis));
  const maxSp=p.crouch?150:385, target=axis*maxSp;
  const accel=p.ground?2600:1800, turn=(axis!==0&&Math.sign(axis)!==Math.sign(p.vx)&&Math.abs(p.vx)>40)?1.9:1;
  if(axis!==0){p.face=axis>0?1:-1;const dv=target-p.vx,step=accel*turn*dt;p.vx+=Math.max(-step,Math.min(step,dv))}
@@ -1488,17 +1486,7 @@ function msDraw(){
  ctx.fillStyle='#ffe9a8';ctx.font='bold 22px serif';ctx.textAlign='left';ctx.fillText(L.name,30,40);
  ctx.fillStyle='#f1ebdd';ctx.font='16px sans-serif';ctx.fillText(L.goal,30,60);
 }
-/* FLUIDEZ 2.0 · tocar suelo para caminar (fácil, sin palanca obligatoria) */
-(function(){const cv=document.getElementById('msCanvas');if(!cv)return;
- function go(e){e.preventDefault();if(!msRun){msStart(msLevel);return}if(msPaused||msTalk||!msP||msP.dead)return;
-  const r=cv.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*960,cy=(e.clientY-r.top)/r.height*540;
-  if(cy<300){msMsg('👆 Toca el suelo del bosque y camina sola hasta ahí.');return}
-  const wx=Math.max(35,Math.min(msWorld-35,cx+msCam));
-  const npc=msNpcs.find(n=>Math.abs(wx-n.x)<85),door=msDoors.find(d=>!d.open&&Math.abs(wx-d.x)<85);
-  msTarget={x:npc?npc.x-58:(door?door.x-62:wx),act:!!(npc||door)};
-  msBurst(msTarget.x,450,'#ffe9a8',10);msTone(660,.08,'sine',.03);
-  msMsg(npc?'💬 Caminando hacia '+npc.name+'…':door?'🚪 Caminando hacia la puerta…':'👣 Caminando… toca otro punto para cambiar.');}
- cv.addEventListener('pointerdown',go);cv.addEventListener('contextmenu',e=>e.preventDefault());})();
+/* v10 · sin movilidad con dedos: solo palanca */
 /* controles · palanca flotante tipo Popol Vuh + botones grandes multitáctil */
 document.querySelectorAll('[data-ms]').forEach(b=>{
  const k=b.dataset.ms;
