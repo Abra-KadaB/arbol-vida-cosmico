@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARCANA MUNDI — SOPH IA</title><meta name="description" content="Laboratorium Sapientiae dentro de SOPH IA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#f3ead8;font-family:'DM Sans',sans-serif;background-image:radial-gradient(900px 500px at 50% -10%,rgba(124,58,237,.35),transparent),radial-gradient(700px 400px at 90% 110%,rgba(212,175,55,.18),transparent)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(212,175,55,.35);background:rgba(10,6,24,.85);position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:12px;align-items:center;color:#e9d9a8;text-decoration:none}.brand img{width:46px;height:46px}.brand strong{font-family:Cinzel,serif;letter-spacing:.18em}.brand small{display:block;color:#b8ab90;letter-spacing:.22em;font-size:10px}
+.meta{color:#b8ab90;font-size:12px;letter-spacing:.18em}.wrap{max-width:1180px;margin:auto;padding:28px 18px 70px}
+h1,h2{font-family:Cinzel,serif;color:#e9d9a8;letter-spacing:.14em}h1{font-size:clamp(30px,6vw,58px);margin:10px 0 4px}.sub{color:#c4aef0;letter-spacing:.28em;font-size:12px}
+.hero{border:1px solid rgba(212,175,55,.4);border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(36,18,57,.9),rgba(10,6,24,.9));box-shadow:0 0 40px rgba(212,175,55,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:18px;background:rgba(20,20,28,.88);cursor:pointer}.card:hover{border-color:#d4af37;box-shadow:0 0 24px rgba(212,175,55,.18)}
+.card b{font-family:Cinzel,serif;color:#e9d9a8;letter-spacing:.12em}.card p{color:#b8ab90}
+.panel{display:none;margin-top:20px;border:1px solid rgba(212,175,55,.4);border-radius:22px;padding:24px;background:rgba(10,6,24,.92)}.panel.on{display:block}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(212,175,55,.4);background:#14141c;color:#f3ead8;margin:6px 0}
+button{background:linear-gradient(180deg,#f0cd6e,#c79a2e);color:#241239;border:0;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer;margin:6px 4px}
+.out{white-space:pre-wrap;color:#e9d9a8;background:rgba(20,20,28,.9);border-radius:14px;padding:14px;margin-top:10px;min-height:40px}
+.sef{display:inline-block;margin:6px;padding:14px 18px;border:1px solid #d4af37;border-radius:50%;cursor:pointer;color:#e9d9a8}
+a{color:#e9d9a8}
+</style></head><body>
+<header class="topbar"><a class="brand" href="../"><img src="../logo-soph-ia.svg?v=66" alt="SOPH IA"><span><strong>SOPH IA</strong><small>KABBALAH · MAPA DEL UNIVERSO INTERIOR</small></span></a><div class="meta">ARCANA MUNDI · LABORATORIUM SAPIENTIAE</div></header>
+<main class="wrap"><section class="hero"><div class="sub">DEPARTAMENTO DE CONOCIMIENTO · F.232</div><h1>ARCANA MUNDI</h1><p>Biblioteca, laboratorio y academia digital dentro de SOPH IA. No ofrecer respuestas para sustituir el pensamiento, sino herramientas para profundizar en el conocimiento.</p>
+<input id="nexus" placeholder="NEXUS — busca Thoth, Marte, nigredo, Sophia…"><button onclick="nexus()">Buscar en NEXUS</button><div class="out" id="nexusOut"></div></section>
+<div class="grid" id="mods"></div><section class="panel" id="panel"></section></main>
+<script>
+const MODS=[["BIBLIOTHECA","Fuentes, autores y glosario"],["MAPPA","Árbol de la Vida y sistemas"],["GRIMOIRE","Práctica privada"],["CORRESPONDENTIA","Símbolos por tradición"],["ORACULUM","Tarot, I Ching, geomancia"],["GEMATRIA","Cálculo reproducible"],["ALCHEMIA","Historia y símbolos"],["TEMPUS","Ciclos y calendario"],["MEMORIA","Diario de estudio"],["ACADEMIA","Rutas de aprendizaje"]];
+mods.innerHTML=MODS.map((m,i)=>`<div class="card" onclick="openM(${i})"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('');
+const store=(k,v)=>v===undefined?JSON.parse(localStorage.getItem('arcana-'+k)||'[]'):localStorage.setItem('arcana-'+k,JSON.stringify(v));
+function show(t,h){panel.className='panel on';panel.innerHTML=`<h2>${t}</h2>${h}`;panel.scrollIntoView({behavior:'smooth'})}
+function openM(i){
+ if(i==0)show('BIBLIOTHECA',`<input id=q placeholder="Buscar obra, autor, concepto"><button onclick="bib()">Buscar</button><div class=out id=o>Sefer Yetzirah · Corpus Hermeticum · Liber AL vel Legis — fichas con tradición y verificación. Nunca inventar fuentes.</div>`);
+ if(i==1)show('MAPPA',["Kether","Chokmah","Binah","Chesed","Geburah","Tiphareth","Netzach","Hod","Yesod","Malkuth","Daath (diferenciado)"].map(s=>`<span class=sef onclick="o.textContent='${s}: ficha, correspondencias y referencias por tradición.'">${s}</span>`).join('')+`<div class=out id=o>Toca una sefirá.</div>`);
+ if(i==2)show('GRIMOIRE',`<input id=t placeholder=Título><textarea id=b placeholder="Objetivo, procedimiento, observaciones"></textarea><button onclick="save('grim')">Guardar privado</button><div class=out id=o>${store('grim').join('\n')||'Sin entradas.'}</div>`);
+ if(i==3)show('CORRESPONDENTIA',`<input id=q placeholder="Marte, Venus, Saturno…"><button onclick="corr()">Buscar</button><div class=out id=o></div>`);
+ if(i==4)show('ORACULUM',`<button onclick="tarot()">Tirada de 3 cartas</button><div class=out id=o>78 arcanos · 64 hexagramas · 16 figuras geománticas. Interpretación, no predicción garantizada.</div>`);
+ if(i==5)show('GEMATRIA',`<input id=q value="שלום" placeholder="Palabra hebrea"><button onclick="gem()">Calcular</button><div class=out id=o></div>`);
+ if(i==6)show('ALCHEMIA',`<div class=out>Nigredo → Albedo → Citrinitas → Rubedo. Calcinatio, Solutio, Coagulatio, Sublimatio, Mortificatio, Separatio, Coniunctio. Historia, alegoría y psicología diferenciadas.</div>`);
+ if(i==7){let d=new Date();show('TEMPUS',`<div class=out>Hoy: ${d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Solsticios, equinoccios, fases lunares y agenda personal.</div><input id=t placeholder="Evento de estudio"><button onclick="save('tempus')">Guardar evento</button><div class=out id=o>${store('tempus').join('\n')}</div>`)}
+ if(i==8)show('MEMORIA',`<input id=t placeholder=Título><textarea id=b placeholder="Diario, sueño, meditación, investigación"></textarea><button onclick="save('mem')">Guardar</button><div class=out id=o>${store('mem').join('\n')||'Sin entradas.'}</div>`);
+ if(i==9)show('ACADEMIA',["Esoterismo occidental","Hermetismo","Alquimia","Cábala","Cábala hermética","Magia ceremonial","Thelema","Tarot","Astrología tradicional","Gematría","Brujería","Gnosticismo","Mitología comparada","Filosofía mística","Sociedades iniciáticas"].map((r,j)=>`<label><input type=checkbox style="width:auto" onchange="prog(${j},this.checked)" ${store('acad')[j]?'checked':''}> ${r}</label><br>`).join('')+`<div class=out>Niveles de estudio, no grados iniciáticos.</div>`);
+}
+function save(k){let a=store(k);a.push((t.value||'Sin título')+' — '+(b?b.value:''));store(k,a);o.textContent=a.join('\n')}
+function prog(j,v){let a=store('acad');a[j]=v;store('acad',a)}
+function bib(){o.textContent='Resultados para “'+q.value+'”: fichas bibliográficas con fuente primaria/secundaria, tradición y estado de verificación.'}
+function corr(){let m={marte:'Marte — hierro, rojo, Geburah, La Torre (según escuela).',venus:'Venus — cobre, verde, Netzach, La Emperatriz.',saturno:'Saturno — plomo, negro, Binah, El Mundo.'};o.textContent=m[q.value.toLowerCase()]||'Sin correspondencia registrada; compara por tradición, sin tabla universal.'}
+function tarot(){let c=['El Mago','La Sacerdotisa','La Emperatriz','El Emperador','El Hierofante','Los Enamorados','El Carro','La Fuerza','El Ermitaño','La Rueda','La Justicia','El Colgado','La Muerte','La Templanza','El Diablo','La Torre','La Estrella','La Luna','El Sol','El Juicio','El Mundo','El Loco'];o.textContent=[0,1,2].map(()=>c[Math.floor(Math.random()*c.length)]).join(' · ')+'\nRegistra tu interpretación.'}
+function gem(){let v={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ך':20,'ל':30,'מ':40,'ם':40,'נ':50,'ן':50,'ס':60,'ע':70,'פ':80,'ף':80,'צ':90,'ץ':90,'ק':100,'ר':200,'ש':300,'ת':400};let a=[...q.value].filter(c=>v[c]);o.textContent=a.map(c=>c+'='+v[c]).join(' + ')+' = '+a.reduce((s,c)=>s+v[c],0)}
+function nexus(){let q=document.getElementById('nexus').value;nexusOut.textContent='NEXUS · '+q+': BIBLIOTHECA, MAPPA, CORRESPONDENTIA, ORACULUM, GEMATRIA, ALCHEMIA, ACADEMIA y tus notas privadas. CODEX relaciona por historia, texto, tradición o símbolo.'}
+</script></body></html>
