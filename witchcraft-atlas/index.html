@@ -302,7 +302,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <button class="btn" type="button" id="msPauseBtn" onclick="msPause()">⏸ Pausa</button>
 <button class="btn" type="button" onclick="msFull()">⛶ Pantalla completa</button>
 <button class="btn" type="button" id="msSoundBtn" onclick="msSound()">🔊 Sonido</button></div>
-<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v11</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
+<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v12</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
 <div id="msTalk" class="ms-talk" hidden><button class="ms-talkx" id="msTalkX" type="button" aria-label="Cerrar diálogo">✕</button><b id="msTalkName"></b><p id="msTalkText"></p><small>Toca USAR / E para seguir ▸</small></div>
 
 <button class="ms-play" id="msPlayBtn" type="button" onclick="msStart(msLevel)">▶ JUGAR</button>
@@ -1198,10 +1198,10 @@ function msLayout(lv){
  msPlats=base.map((p,i)=>({x:p[0]+(lv*37+i*13)%50,y:p[1]-(i>3?(lv*11)%35:0),w:p[2],h:p[3],move:i===7||i===10,ph:i}));
  const spots=[[300,335],[610,255],[940,325],[1250,240],[1580,320],[1900,245],[2240,325],[2460,240],[700,420],[1320,420]];
  msItems=spots.slice(0,MS_LEVELS[lv].need).map((p,i)=>({x:p[0],y:p[1],got:false,ph:i*1.3}));
- msEnemies=[{x:900,y:420,vx:24,hp:1,kind:'shadow'},{x:1650,y:420,vx:-30,hp:1,kind:'shadow'},{x:2250,y:330,vx:28,hp:1,kind:'bat'}].map(e=>({...e,base:e.x,range:170,dead:false}));
- if(lv>=2)msEnemies.push({x:1250,y:230,vx:55,hp:1,kind:'bat',base:1250,range:220,dead:false});
- if(lv>=4)msEnemies.push({x:1950,y:420,vx:-58,hp:2,kind:'shadow',base:1950,range:200,dead:false});
- msBoss=lv===5?{x:2380,y:360,vx:-45,hp:6,kind:'boss',base:2380,range:130,dead:false}:null;
+ msEnemies=[{x:900,y:420,vx:18,hp:1,kind:'shadow'},{x:1650,y:420,vx:-22,hp:1,kind:'shadow'},{x:2250,y:330,vx:20,hp:1,kind:'bat'}].map(e=>({...e,base:e.x,range:170,dead:false}));
+ if(lv>=2)msEnemies.push({x:1250,y:230,vx:38,hp:1,kind:'bat',base:1250,range:220,dead:false});
+ if(lv>=4)msEnemies.push({x:1950,y:420,vx:-40,hp:2,kind:'shadow',base:1950,range:200,dead:false});
+ msBoss=lv===5?{x:2380,y:360,vx:-32,hp:6,kind:'boss',base:2380,range:130,dead:false}:null;
  if(msBoss)msEnemies.push(msBoss);
  const _npcLines=[
   ['¡Hola! Camina por el bosque y recoge '+MS_LEVELS[lv].item+' brillantes.','Toca USAR junto a las puertas para abrirlas. ¡La segunda se abre cuando lleves la mitad!'],
@@ -1248,9 +1248,9 @@ function msPause(){if(!msRun)return;msPaused=!msPaused;document.getElementById('
 function msFull(){const el=document.getElementById('msStage');if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}
 function msSound(){msSoundOn=!msSoundOn;document.getElementById('msSoundBtn').textContent=msSoundOn?'🔊 Sonido':'🔇 Sonido'}
 let msAC=null;function msTone(f,d=.12,type='sine',g=.06){if(!msSoundOn)return;try{msAC=msAC||new(window.AudioContext||window.webkitAudioContext)();const o=msAC.createOscillator(),v=msAC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,msAC.currentTime);v.gain.exponentialRampToValueAtTime(.001,msAC.currentTime+d);o.connect(v).connect(msAC.destination);o.start();o.stop(msAC.currentTime+d)}catch(e){}}
-function msJump(){if(!msP||msPaused||msP.dead)return;if(!msRun){msStart(msLevel);return}msP.buffer=.16;if(msP.ground||msP.coyote>0||msP.jumps<2){const first=msP.ground||msP.coyote>0;msP.vy=first?-820:-720;msP.squash=-.18;msP.jumps=first?1:2;msP.ground=false;msP.coyote=0;msP.buffer=0;msTone(520+msP.jumps*120,.14,'sine',.05);msBurst(msP.x+20,msP.y+76,'#d69ab9',8)}}
+function msJump(){if(!msP||msPaused||msP.dead)return;if(!msRun){msStart(msLevel);return}msP.buffer=.18;if(msP.ground||msP.coyote>0||msP.jumps<2){const first=msP.ground||msP.coyote>0;msP.vy=first?-650:-575;msP.squash=-.18;msP.jumps=first?1:2;msP.ground=false;msP.coyote=0;msP.buffer=0;msTone(520+msP.jumps*120,.14,'sine',.05);msBurst(msP.x+20,msP.y+76,'#d69ab9',8)}}
 function msAttack(){if(!msRun){msStart(msLevel);return}if(!msP||msPaused||msP.dead||msP.atk>0)return;msP.atk=.32;msShots.push({x:msP.x+21+msP.face*24,y:msP.y+30,vx:msP.face*620,life:.9});msTone(880,.16,'triangle',.06)}
-function msAbility(){if(!msRun){msStart(msLevel);return}if(!msP||msPaused||msP.dead||msP.abil>0)return;msP.abil=1.4;msP.vx=msP.face*760;msP.vy=Math.min(msP.vy,-80);msP.inv=Math.max(msP.inv,.55);msTone(330,.25,'sawtooth',.035);msBurst(msP.x+21,msP.y+40,MS_LEVELS[msLevel].accent,18);msMsg('☾ Habilidad lunar: dash protegido')}
+function msAbility(){if(!msRun){msStart(msLevel);return}if(!msP||msPaused||msP.dead||msP.abil>0)return;msP.abil=1.4;msP.vx=msP.face*540;msP.vy=Math.min(msP.vy,-60);msP.inv=Math.max(msP.inv,.55);msTone(330,.25,'sawtooth',.035);msBurst(msP.x+21,msP.y+40,MS_LEVELS[msLevel].accent,18);msMsg('☾ Habilidad lunar: dash protegido')}
 function msShowTalk(){const box=document.getElementById('msTalk');if(!msTalk){box.hidden=true;return}box.hidden=false;document.getElementById('msTalkName').textContent='💬 '+msTalk.npc.name;document.getElementById('msTalkText').textContent=msTalk.npc.lines[msTalk.i]}
 function msInteract(){
  if(!msRun){msStart(msLevel);return}
@@ -1274,7 +1274,7 @@ function msInteract(){
  msMsg('Camina hasta un objeto ✦, personaje 💬 o puerta 🚪 y toca el botón grande USAR.');
 }
 function msBurst(x,y,color,n){if(msParts.length>220)msParts.splice(0,msParts.length-220);for(let i=0;i<n;i++)msParts.push({x,y,vx:(Math.random()-.5)*260,vy:-Math.random()*240,life:.7,color})}
-function msHurt(fromX){if(msP.inv>0||msP.dead)return;msP.hp--;msP.inv=1.8;msP.vx=(msP.x<fromX?-1:1)*240;msP.vy=-360;msP.combo=0;msTone(150,.25,'sawtooth',.07);msBurst(msP.x+21,msP.y+35,'#ff5577',14);msHud();
+function msHurt(fromX){if(msP.inv>0||msP.dead)return;msP.hp--;msP.inv=1.8;msP.vx=(msP.x<fromX?-1:1)*170;msP.vy=-270;msP.combo=0;msTone(150,.25,'sawtooth',.07);msBurst(msP.x+21,msP.y+35,'#ff5577',14);msHud();
  if(msP.hp<=0){msP.dead=true;msMsg('La sombra te venció esta vez. Reinicia la misión y vuelve a intentarlo.');setTimeout(()=>msStart(msLevel),1400)}}
 function msWin(){
  msRun=false;const pb=document.getElementById('msPlayBtn');if(pb){pb.hidden=false;pb.textContent='▶ JUGAR OTRA VEZ'}const st=msState(),first=!st.done[msLevel];st.done[msLevel]=1;
@@ -1302,46 +1302,46 @@ function msUpdate(dt){
  if(msKeys.attack)msAttack();p.buffer=Math.max(0,(p.buffer||0)-dt);if(p.buffer>0&&(p.ground||p.coyote>0))msJump();
  p.crouch=!!msKeys.down&&p.ground;
  const _zi=p.x<900?0:(p.x<1800?1:2);if(_zi!==msZoneIdx){msZoneIdx=_zi;msMsg(MS_ZONES[_zi]+(_zi===2?' · Activa el último sello y entra al Círculo.':''));msHud(true)}
- // v11: continúa sola + PDF
+ // v12: ritmo suave, gravedad baja, caída lenta + continúa sola/PDF v11
  // Motor fluido tipo Popol Vuh/NEUROGNOSIS: aceleración, fricción exponencial, eje analógico
  let axis=(msKeys.axis||0)+((msKeys.right?1:0)-(msKeys.left?1:0));axis=Math.max(-1,Math.min(1,axis));
- const maxSp=p.crouch?150:385, target=axis*maxSp;
- const accel=p.ground?2600:1800, turn=(axis!==0&&Math.sign(axis)!==Math.sign(p.vx)&&Math.abs(p.vx)>40)?1.9:1;
+ const maxSp=p.crouch?120:285, target=axis*maxSp;
+ const accel=p.ground?1500:1100, turn=(axis!==0&&Math.sign(axis)!==Math.sign(p.vx)&&Math.abs(p.vx)>30)?1.6:1;
  if(axis!==0){p.face=axis>0?1:-1;const dv=target-p.vx,step=accel*turn*dt;p.vx+=Math.max(-step,Math.min(step,dv))}
- else p.vx*=Math.exp(-(p.ground?11:1.6)*dt);
+ else p.vx*=Math.exp(-(p.ground?8:1.2)*dt);
  if(Math.abs(p.vx)<4&&axis===0)p.vx=0;
  // Gravedad asimétrica + salto variable + caída rápida al agachar (fácil y preciso)
- let grav=p.vy<0?(msKeys.jumpHeld?1500:2600):2100;
- if(Math.abs(p.vy)<90&&!p.ground)grav*=.55; // hang en la cúspide
- if(msKeys.down&&!p.ground)grav=3400;
- p.vy+=grav*dt;if(p.vy>900)p.vy=900;
+ let grav=p.vy<0?(msKeys.jumpHeld?950:1650):1250;
+ if(Math.abs(p.vy)<75&&!p.ground)grav*=.5; // hang en la cúspide
+ if(msKeys.down&&!p.ground)grav=2100;
+ p.vy+=grav*dt;const _maxFall=msKeys.down&&!p.ground?650:520;if(p.vy>_maxFall)p.vy=_maxFall;
  p.squash=(p.squash||0)*Math.exp(-10*dt);
- if(p.ground&&Math.abs(p.vx)>300&&(p.trail=(p.trail||0)-dt)<=0){p.trail=.07;msParts.push({x:p.x+21-p.face*16,y:p.y+72,vx:-p.face*40,vy:-30,life:.35,color:'#ffd7ef'})}
+ if(p.ground&&Math.abs(p.vx)>230&&(p.trail=(p.trail||0)-dt)<=0){p.trail=.07;msParts.push({x:p.x+21-p.face*16,y:p.y+72,vx:-p.face*40,vy:-30,life:.35,color:'#ffd7ef'})}
  p.x+=p.vx*dt;p.y+=p.vy*dt;p.x=Math.max(10,Math.min(msWorld-60,p.x));
  for(const d of msDoors){if(!d.open&&p.y+p.h>d.y-118&&Math.abs(p.x+21-d.x)<46){p.x=d.x-21+(p.x+21<d.x?-46:46);p.vx=0;if(!d._hint||performance.now()-d._hint>2500){d._hint=performance.now();msMsg(p.items<d.need?'🔒 '+d.label+': faltan '+(d.need-p.items)+' '+L.item+'.':'🚪 Toca USAR para abrir la '+d.label+'.')}}}
  const wasGround=p.ground;const prevBottom=p.y+p.h-p.vy*dt;p.ground=false;
  for(const pl of msPlats){
-  let py=pl.y+(pl.move?Math.sin(performance.now()/700+pl.ph)*22:0);pl.cy=py;
-  if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=py&&prevBottom<=py+18&&p.vy>=0){if(!wasGround&&p.vy>300)p.squash=.22;p.y=py-p.h;p.vy=0;p.ground=true;p.jumps=0}
+  let py=pl.y+(pl.move?Math.sin(performance.now()/1100+pl.ph)*18:0);pl.cy=py;
+  if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=py&&prevBottom<=py+18&&p.vy>=0){if(!wasGround&&p.vy>220)p.squash=.18;p.y=py-p.h;p.vy=0;p.ground=true;p.jumps=0}
  }
- if(p.ground){p.coyote=.14;p.checkpoint=Math.max(p.checkpoint||70,p.x)}else p.coyote=Math.max(0,(p.coyote||0)-dt);
+ if(p.ground){p.coyote=.18;p.checkpoint=Math.max(p.checkpoint||70,p.x)}else p.coyote=Math.max(0,(p.coyote||0)-dt);
  if(p.y>620){p.x=p.checkpoint||70;p.y=300;p.vx=0;p.vy=0;p.inv=1.4;p.combo=0;msBurst(p.x+21,360,'#ffd7ef',18);msMsg('☾ La Luna te regresa al camino. ¡Sigue!')}
  p.inv=Math.max(0,p.inv-dt);p.atk=Math.max(0,p.atk-dt);p.abil=Math.max(0,p.abil-dt);
- for(const it of msItems){if(!it.got){const dx=p.x+21-it.x,dy=p.y+38-it.y,d=Math.hypot(dx,dy);if(d<190&&d>1){it.x+=dx/d*260*dt;it.y+=dy/d*260*dt}if(d<58){it.got=true;p.items++;p.combo=(p.combo||0)+1;p.score+=100+(p.combo-1)*25;msTone(1040,.18,'sine',.06);msBurst(it.x,it.y,L.accent,16);msMsg('✦ '+L.item+' '+p.items+'/'+L.need+(p.items>=L.need?' · ¡Portal abierto!':''));
+ for(const it of msItems){if(!it.got){const dx=p.x+21-it.x,dy=p.y+38-it.y,d=Math.hypot(dx,dy);if(d<190&&d>1){it.x+=dx/d*200*dt;it.y+=dy/d*200*dt}if(d<58){it.got=true;p.items++;p.combo=(p.combo||0)+1;p.score+=100+(p.combo-1)*25;msTone(1040,.18,'sine',.06);msBurst(it.x,it.y,L.accent,16);msMsg('✦ '+L.item+' '+p.items+'/'+L.need+(p.items>=L.need?' · ¡Portal abierto!':''));
   let g=store.get('wa_g',[]);if(Array.isArray(g)&&!g.some(e=>e.t==='Misión: '+L.name)){g.unshift({t:'Misión: '+L.name,x:'Recolecté '+L.item+' con '+MS_CHARS[msLevel].name+' en Witchcraft Atlas.',d:new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City'}).format(new Date())});store.set('wa_g',g);if(typeof renderG==='function')renderG()}
  }}}
  for(const se of msSeals){if(!se.got&&Math.hypot(p.x+21-se.x,p.y+38-se.y)<82){se.got=true;p.seals=(p.seals||0)+1;p.score+=150;msTone(784,.25,'sine',.06);setTimeout(()=>msTone(1175,.3,'sine',.05),130);msBurst(se.x,se.y-30,'#ffe9a8',26);msMsg('◯ '+se.icon+' '+se.name+' activado · Sellos '+p.seals+'/3'+(p.seals>=3?' · ¡Círculo de los Umbrales completo!':''));msHud(true)}}
  for(const e of msEnemies){if(e.dead)continue;e.x+=e.vx*dt;if(Math.abs(e.x-e.base)>e.range)e.vx*=-1;
-  const ey=e.kind==='bat'?e.y+Math.sin(performance.now()/300+e.base)*22:e.y;
+  const ey=e.kind==='bat'?e.y+Math.sin(performance.now()/450+e.base)*18:e.y;
   if(Math.abs(p.x+21-e.x)<52&&Math.abs(p.y+38-ey)<62){
-   if(p.vy>120&&p.y+58<ey){e.hp--;p.vy=msKeys.jumpHeld?-760:-600;p.jumps=1;p.combo=(p.combo||0)+1;p.score+=80;msBurst(e.x,ey,'#b79cff',16);msTone(240,.18,'square',.05);if(e.hp<=0){e.dead=true;p.score+=120;msMsg(e.kind==='boss'?'👑 ¡Sombra vencida!':'Sombra disipada ✦')}}
+   if(p.vy>120&&p.y+58<ey){e.hp--;p.vy=msKeys.jumpHeld?-600:-480;p.jumps=1;p.combo=(p.combo||0)+1;p.score+=80;msBurst(e.x,ey,'#b79cff',16);msTone(240,.18,'square',.05);if(e.hp<=0){e.dead=true;p.score+=120;msMsg(e.kind==='boss'?'👑 ¡Sombra vencida!':'Sombra disipada ✦')}}
    else msHurt(e.x);
   }}
  for(const sh of msShots){let _t=null,_d=1e9;for(const e of msEnemies){if(e.dead)continue;const d=Math.abs(e.x-sh.x);if(d<_d&&Math.sign(e.x-sh.x)===Math.sign(sh.vx)){_d=d;_t=e}}if(_t&&_d<420)sh.y+=Math.max(-260*dt,Math.min(260*dt,(_t.y-sh.y)*4*dt));sh.x+=sh.vx*dt;sh.life-=dt;msParts.push({x:sh.x,y:sh.y,vx:0,vy:0,life:.22,color:L.accent})
   for(const e of msEnemies){if(!e.dead&&Math.abs(sh.x-e.x)<48&&Math.abs(sh.y-(e.kind==='bat'?e.y:e.y))<58){e.hp--;sh.life=0;p.score+=60;msBurst(e.x,e.y,L.accent,14);msTone(440,.15,'triangle',.06);if(e.hp<=0){e.dead=true;p.score+=120;msMsg(e.kind==='boss'?'👑 ¡Sombra vencida! Ve al portal.':'Sombra disipada ✦')}}}}
  msShots=msShots.filter(s=>s.life>0);
  for(const q of msParts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=500*dt;q.life-=dt}msParts=msParts.filter(q=>q.life>0);
- const _camT=Math.max(0,Math.min(msWorld-960,p.x-400+p.face*90+p.vx*.16));msCam+=(_camT-msCam)*(1-Math.exp(-5.5*dt));if(Math.abs(_camT-msCam)<.5)msCam=_camT;
+ const _camT=Math.max(0,Math.min(msWorld-960,p.x-400+p.face*70+p.vx*.12));msCam+=(_camT-msCam)*(1-Math.exp(-3.8*dt));if(Math.abs(_camT-msCam)<.5)msCam=_camT;
  if(p.items>=L.need&&(p.seals||0)>=3&&(!msBoss||msBoss.dead)&&Math.abs(p.x+21-msGoal.x)<58&&Math.abs(p.y+38-msGoal.y)<95){p.score+=300;msWin();return}
  msHud();
 }
@@ -1493,7 +1493,7 @@ function msDraw(){
 document.querySelectorAll('[data-ms]').forEach(b=>{
  const k=b.dataset.ms;
  const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');msKeys[k]=true;if(k==='jump')msKeys.jumpHeld=true;if(!msRun)msStart(msLevel);if(k==='jump')msJump();if(k==='attack')msAttack();if(k==='ability')msAbility();if(k==='interact')msInteract()};
- const off=e=>{e.preventDefault();b.classList.remove('on');msKeys[k]=false;if(k==='jump'){msKeys.jumpHeld=false;if(msP&&msP.vy<-360)msP.vy=-360}};
+ const off=e=>{e.preventDefault();b.classList.remove('on');msKeys[k]=false;if(k==='jump'){msKeys.jumpHeld=false;if(msP&&msP.vy<-300)msP.vy=-300}};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault());
 });
 (function(){const joy=document.getElementById('msJoy'),knob=document.getElementById('msKnob');if(!joy)return;let id=null;
