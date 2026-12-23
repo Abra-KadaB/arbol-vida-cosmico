@@ -278,7 +278,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <div class="notice" role="note"><b>Sin pagos en esta app:</b> esto es una vitrina informativa. No se cobra, no se pide tarjeta y no se simula ninguna compra. Marcar «Me interesa» solo guarda tu interés en este dispositivo.</div>
 <p id="fxShopNote"></p>
 <table class="fx-table"><caption>Beneficios: Gratis frente a Premium (cuando exista)</caption><thead><tr><th>Beneficio</th><th>Gratis (hoy)</th><th>Premium (futuro)</th></tr></thead><tbody>
-<tr><td>Atlas, 66 hierbas, Luna en vivo, Witch Hunt</td><td>✓ Incluido</td><td>✓ Incluido</td></tr>
+<tr><td>Atlas, 66 hierbas, Luna en vivo, juego de plataformas</td><td>✓ Incluido</td><td>✓ Incluido</td></tr>
 <tr><td>Grimorio y colecciones locales</td><td>✓ Incluido</td><td>✓ Incluido</td></tr>
 <tr><td>Fichas extendidas y rutas guiadas por sabbat</td><td>—</td><td>Previsto</td></tr>
 <tr><td>Respaldo y sincronización entre dispositivos</td><td>— (exportación manual JSON)</td><td>Previsto, requeriría cuenta</td></tr>
@@ -790,7 +790,7 @@ const fxUnlocks=()=>{let u=store.get('wa_unlocks',[]);return Array.isArray(u)?u:
 function fxUnlock(name){let u=fxUnlocks();if(!u.includes(name)){u.push(name);store.set('wa_unlocks',u)}fxRenderCollections()}
 function fxAddStars(n){stars=Math.max(0,stars+n);renderStars();fxRenderLevel();fxRenderAchievements()}
 function fxGo(tab,id){go(tab);requestAnimationFrame(()=>{let el=fx$(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});let h=el.querySelector('h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}})}
-/* --- Niveles (FASE012) --- */
+/* --- Niveles --- */
 const FX_LEVELS=[[0,'Curious Soul'],[100,'Moon Seeker'],[250,'Herb Keeper'],[500,'Ritual Weaver'],[900,'Sabbat Walker'],[1400,'Atlas Guardian'],[2200,'Mistic Solar Adept']];
 function fxLevelInfo(){let i=0;FX_LEVELS.forEach((l,j)=>{if(stars>=l[0])i=j});let cur=FX_LEVELS[i],next=FX_LEVELS[i+1]||null;
  return{n:i+1,name:cur[1],next,pct:next?Math.round((stars-cur[0])/(next[0]-cur[0])*100):100,left:next?next[0]-stars:0}}
@@ -798,7 +798,7 @@ function fxRenderLevel(){let L=fxLevelInfo(),t=fx$('levelTag');
  if(t)t.textContent='Nivel '+String(L.n).padStart(2,'0')+' · '+L.name;
  fx$('fxLevel').textContent='Nivel '+L.n+' · '+L.name+' · ✦ '+stars+' Stardust'+(L.next?' · faltan '+L.left+' para '+L.next[1]:' · nivel máximo de esta versión');
  fx$('fxLevelBar').value=L.pct;levelProgress.value=L.pct}
-/* --- Misiones diarias + racha + regalo (FASE012) --- */
+/* --- Misiones diarias + racha + regalo --- */
 const FX_MISSIONS=[
  {id:'luna',icon:'☾',t:'Observa la Luna de hoy',d:'Lee la fase e iluminación en Hoy Místico y respira un minuto mirando el cielo o su símbolo.',tab:'hoy'},
  {id:'hierba',icon:'🌿',t:'Descubre una hierba',d:'Abre una ficha del Laboratorio y guarda una planta en tu colección.',tab:'lab'},
@@ -832,7 +832,7 @@ function fxGift(){let day=cdmxDay(),g=store.get('wa_gift',{});
  let amount=fxGiftReward(day);store.set('wa_gift',{day,amount});
  let st=fxStats();st.gifts++;fxSaveStats(st);fxAddStars(amount);
  fx$('fxGiftMsg').textContent='✦ +'+amount+' Stardust. ¡Que la Luna te acompañe!';fxRenderGift()}
-/* --- Logros (FASE012) --- */
+/* --- Logros --- */
 function fxAchievements(){let st=fxStats(),g=store.get('wa_g',[]);if(!Array.isArray(g))g=[];
  let herbs=g.filter(e=>String(e.t||'').startsWith('Colección:')).length;
  return[['🌱','Primera misión',st.missions>=1,st.missions+'/1 misiones'],
@@ -845,7 +845,7 @@ function fxAchievements(){let st=fxStats(),g=store.get('wa_g',[]);if(!Array.isAr
  ['✦','Polvo de estrellas',stars>=500,stars+'/500 Stardust']]}
 function fxRenderAchievements(){fx$('fxAchievements').innerHTML=fxAchievements().map(a=>
  `<div class="fx-item ${a[2]?'':'locked'}"><div class="fx-big" aria-hidden="true">${a[0]}</div><b>${a[1]}</b><p>${a[2]?'✓ Logrado':'🔒 '+a[3]}</p></div>`).join('')}
-/* --- Rueda del Año + calendario lunar (FASE007) --- */
+/* --- Rueda del Año + calendario lunar --- */
 const FX_SABBATS=[
  {n:'Samhain',m:10,d:31,icon:'🎃',theme:'Cierre del ciclo, memoria y ancestros (tradición contemporánea).',practice:'Escribe una carta de gratitud a alguien que ya no está; guárdala en tu Grimorio.'},
  {n:'Yule',m:12,d:21,icon:'🌲',theme:'Solsticio de invierno (aprox.): la noche más larga y el retorno de la luz.',practice:'Enciende una vela LED al anochecer y anota una intención para el ciclo que nace.'},
@@ -879,7 +879,7 @@ function fxRenderCal(){let[y,m]=cdmxDay().split('-').map(Number);let base=new Da
   let sab=FX_SABBATS.find(s=>s.m===M+1&&s.d===d);
   cells+=`<div role="gridcell" class="${iso===today?'today':''} ${sab?'sab':''}" aria-label="${d}: ${md.name}, iluminación ${md.ill.toFixed(0)} por ciento${sab?', sabbat '+sab.n:''}${iso===today?', hoy':''}"><b>${d}</b> ${md.icon}<small>${md.ill.toFixed(0)}%${sab?' · '+sab.icon:''}</small></div>`}
  fx$('fxCal').innerHTML=cells}
-/* --- Rituales & Spellcraft seguro + temporizador (FASE009) --- */
+/* --- Rituales & Spellcraft seguro + temporizador --- */
 const FX_RITUALS=[
  {n:'Respiración de Luna',icon:'☾',cat:'Calma',min:3,steps:'Siéntate cómoda. Inhala contando 4, sostén 2, exhala contando 6. Repite visualizando la luz de la Luna entrando y saliendo. Si te mareas, respira normal y detente.'},
  {n:'Vela LED de intención',icon:'🕯',cat:'Enfoque',min:5,steps:'Enciende una vela LED (sin fuego real). Escribe una intención concreta y alcanzable. Mírala mientras respiras y define el primer paso pequeño para hoy.'},
@@ -916,7 +916,7 @@ function fxRitualComplete(){let r=FX_RITUALS[fxRitualSel],done=store.get('wa_rit
  if(first){let st=fxStats();st.rituals++;fxSaveStats(st);fxAddStars(15);
   fx$('fxRitualMsg').textContent='✓ «'+r.n+'» completado · +15 ✦ (una vez al día por ritual).'}
  else fx$('fxRitualMsg').textContent='✓ «'+r.n+'» completado de nuevo hoy (sin Stardust duplicado).'}
-/* --- Memoria (FASE011) --- */
+/* --- Memoria --- */
 const FX_MEM_SYMBOLS=['🌙','🌿','🔮','🕯','⭐','🦉'];
 let fxMemDeck=[],fxMemOpen=[],fxMemMatched=0,fxMemMoves=0,fxMemLock=false;
 function fxMemStart(){fxMemDeck=FX_MEM_SYMBOLS.concat(FX_MEM_SYMBOLS)
@@ -936,7 +936,7 @@ function fxMemFlip(i){if(fxMemLock||fxMemDeck[i]===null||fxMemOpen.includes(i))r
   else fxMemPaint('✓ Pareja de '+sym+' encontrada.')}
  else{fxMemLock=true;fxMemPaint('No coinciden; memoriza su lugar…');
   setTimeout(()=>{fxMemOpen=[];fxMemLock=false;fxMemPaint('Sigue buscando.')},900)}}
-/* --- Ruleta transparente (FASE011) --- */
+/* --- Ruleta transparente --- */
 const FX_WHEEL=[{label:'+5 Stardust',p:40,stars:5},{label:'+10 Stardust',p:25,stars:10},
  {label:'+20 Stardust',p:15,stars:20},{label:'Carta Colección · Luna',p:10,card:'Luna'},
  {label:'+35 Stardust',p:7,stars:35},{label:'Carta Colección · Sol',p:3,card:'Sol'}];
@@ -973,7 +973,7 @@ function fxRenderCollections(){let u=fxUnlocks(),g=store.get('wa_g',[]);if(!Arra
   return `<div class="fx-item ${ok?'':'locked'}"><div class="fx-big" aria-hidden="true">${ok?c[1]:'🔒'}</div><b>${c[0]}</b><p>${ok?'✓ En tu colección':esc(c[2])}</p></div>`}).join('');
  fx$('fxHerbCollection').innerHTML=herbs.length?herbs.map(e=>`<span class="tag">🌿 ${esc(String(e.t).replace('Colección: ',''))}</span>`).join(' ')
   :'<p>Aún no guardas hierbas. Ve al Laboratorio y guarda tu primera ficha.</p>'}
-/* --- Premium / Tienda vitrina sin pagos (FASE014) --- */
+/* --- Premium / Tienda vitrina sin pagos --- */
 const FX_SHOP=[{id:'premium',icon:'☾',n:'Premium Mistic Solar',d:'Fichas extendidas, rutas por sabbat y contenido anticipado, cuando exista. Precio por confirmar; hoy no se vende aquí.'},
  {id:'grimorio',icon:'📖',n:'Grimorio impreso Mistic Solar',d:'Edición física en preparación. Vitrina informativa, sin venta en esta app.'},
  {id:'mazo',icon:'🔮',n:'Mazo oracular Mistic Solar',d:'Proyecto en diseño. Marca tu interés y lo verás reflejado solo en este dispositivo.'},
@@ -984,7 +984,7 @@ function fxRenderShop(){let w=store.get('wa_wishlist',[]);if(!Array.isArray(w))w
 function fxWish(id){let w=store.get('wa_wishlist',[]);if(!Array.isArray(w))w=[];
  let on=w.includes(id);w=on?w.filter(x=>x!==id):w.concat(id);store.set('wa_wishlist',w);fxRenderShop();
  fx$('fxShopMsg').textContent=on?'Interés retirado (solo local).':'💗 Interés guardado solo en este dispositivo. No se hizo ningún cobro ni reserva.'}
-/* --- Admin local + export/import (FASE013) --- */
+/* --- Admin local + export/import --- */
 const FX_KEYS=['wa_profile','wa_g','wa_stars','wa_hunt_day','wa_guest','wa_missions','wa_stats','wa_gift','wa_admin','wa_wishlist','wa_wheel','wa_unlocks','wa_mem_day','wa_ritual_done','wa_streak','wa_circle'];
 function fxAdminToggle(){let b=fx$('fxAdminBody'),open=b.hidden;b.hidden=!open;
  fx$('fxAdminToggle').setAttribute('aria-expanded',String(open));
