@@ -302,7 +302,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <button class="btn" type="button" id="msPauseBtn" onclick="msPause()">⏸ Pausa</button>
 <button class="btn" type="button" onclick="msFull()">⛶ Pantalla completa</button>
 <button class="btn" type="button" id="msSoundBtn" onclick="msSound()">🔊 Sonido</button></div>
-<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v12</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
+<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v13</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
 <div id="msTalk" class="ms-talk" hidden><button class="ms-talkx" id="msTalkX" type="button" aria-label="Cerrar diálogo">✕</button><b id="msTalkName"></b><p id="msTalkText"></p><small>Toca USAR / E para seguir ▸</small></div>
 
 <button class="ms-play" id="msPlayBtn" type="button" onclick="msStart(msLevel)">▶ JUGAR</button>
@@ -340,8 +340,9 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <tr><td>Contenido nuevo anticipado de Mistic Solar</td><td>—</td><td>Previsto</td></tr></tbody></table>
 <div class="fx-grid" id="fxShop"></div><p id="fxShopMsg" role="status" aria-live="polite"></p></div>
 <div class="card" id="fxAdmin"><h3>🛠 Panel Admin local · Mistic Solar</h3>
-<div class="notice danger" role="note"><b>Sin backend y sin seguridad real:</b> este panel edita solo este dispositivo/navegador. Cualquiera con acceso al dispositivo puede abrirlo; no es una cuenta de administradora ni publica nada para otras personas.</div>
+<div class="notice" role="note"><b>🔒 Área protegida con contraseña.</b> Solo Mistic Solar puede abrir este panel. Edita solo este dispositivo/navegador y no publica nada para otras personas.</div>
 <p><button type="button" class="btn" id="fxAdminToggle" aria-expanded="false" onclick="fxAdminToggle()">Abrir panel local</button></p>
+<div id="fxAdminGate" hidden><label for="fxAdminPw">Contraseña de administradora</label><input id="fxAdminPw" type="password" autocomplete="current-password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')fxAdminUnlock()"><p><button type="button" class="btn" onclick="fxAdminUnlock()">🔓 Entrar</button></p><p id="fxAdminGateMsg" role="status" aria-live="polite"></p></div>
 <div id="fxAdminBody" hidden>
 <label for="admTitle">Título del anuncio (pestaña Hoy)</label><input id="admTitle" maxlength="80" placeholder="Ej. Círculo de Luna llena">
 <label for="admText">Texto del anuncio</label><textarea id="admText" rows="3" maxlength="400" placeholder="Texto visible solo en este dispositivo"></textarea>
@@ -1041,20 +1042,33 @@ function fxWish(id){let w=store.get('wa_wishlist',[]);if(!Array.isArray(w))w=[];
  fx$('fxShopMsg').textContent=on?'Interés retirado (solo local).':'💗 Interés guardado solo en este dispositivo. No se hizo ningún cobro ni reserva.'}
 /* --- Admin local + export/import --- */
 const FX_KEYS=['wa_profile','wa_g','wa_stars','wa_hunt_day','wa_guest','wa_missions','wa_stats','wa_gift','wa_admin','wa_wishlist','wa_wheel','wa_unlocks','wa_mem_day','wa_ritual_done','wa_streak','wa_circle'];
-function fxAdminToggle(){let b=fx$('fxAdminBody'),open=b.hidden;b.hidden=!open;
- fx$('fxAdminToggle').setAttribute('aria-expanded',String(open));
- fx$('fxAdminToggle').textContent=open?'Cerrar panel local':'Abrir panel local';if(open)fxAdminFill()}
+let fxAdminUnlocked=false;
+async function fxAdminUnlock(){let pw=fx$('fxAdminPw').value,msg=fx$('fxAdminGateMsg');
+ try{let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wa-admin-v13-mistic-solar:'+pw));
+ let hex=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(hex==='e6b27eb9fa2397e66d4f4e2e93d5be3baa86cea32c7b7cf276177f8c9e4c28fa'){fxAdminUnlocked=true;fx$('fxAdminPw').value='';fx$('fxAdminGate').hidden=true;
+  let b=fx$('fxAdminBody');b.hidden=false;fx$('fxAdminToggle').setAttribute('aria-expanded','true');
+  fx$('fxAdminToggle').textContent='Cerrar panel local';fxAdminFill()}
+ else{msg.textContent='⚠ Contraseña incorrecta.';fx$('fxAdminPw').select()}}
+ catch(e){msg.textContent='⚠ Abre la app desde el enlace seguro para entrar.'}}
+function fxAdminGuard(){if(fxAdminUnlocked)return true;fx$('fxAdminGate').hidden=false;fx$('fxAdminPw').focus();return false}
+function fxAdminToggle(){let b=fx$('fxAdminBody');
+ if(!b.hidden){b.hidden=true;fxAdminUnlocked=false;fx$('fxAdminGate').hidden=true;
+  fx$('fxAdminToggle').setAttribute('aria-expanded','false');fx$('fxAdminToggle').textContent='Abrir panel local';return}
+ if(fxAdminUnlocked){b.hidden=false;fx$('fxAdminToggle').setAttribute('aria-expanded','true');
+  fx$('fxAdminToggle').textContent='Cerrar panel local';fxAdminFill();return}
+ let g=fx$('fxAdminGate');g.hidden=!g.hidden;if(!g.hidden)fx$('fxAdminPw').focus()}
 function fxAdminData(){return Object.assign({title:'',text:'',shop:''},store.get('wa_admin',{}))}
 function fxAdminFill(){let a=fxAdminData();fx$('admTitle').value=a.title;fx$('admText').value=a.text;fx$('admShop').value=a.shop}
 function fxApplyAdmin(){let a=fxAdminData(),card=fx$('fxAnuncioCard');
  card.hidden=!(a.title||a.text);fx$('fxAnuncioTitle').textContent=a.title;fx$('fxAnuncioText').textContent=a.text;
  fx$('fxShopNote').textContent=a.shop}
-function fxAdminSave(){store.set('wa_admin',{title:fx$('admTitle').value.trim().slice(0,80),
+function fxAdminSave(){if(!fxAdminGuard())return;store.set('wa_admin',{title:fx$('admTitle').value.trim().slice(0,80),
  text:fx$('admText').value.trim().slice(0,400),shop:fx$('admShop').value.trim().slice(0,200)});
  fxApplyAdmin();fx$('fxAdminMsg').textContent='✓ Textos guardados solo en este dispositivo.'}
-function fxAdminDefaults(){store.set('wa_admin',{title:'',text:'',shop:''});fxAdminFill();fxApplyAdmin();
+function fxAdminDefaults(){if(!fxAdminGuard())return;store.set('wa_admin',{title:'',text:'',shop:''});fxAdminFill();fxApplyAdmin();
  fx$('fxAdminMsg').textContent='Textos por defecto restaurados.'}
-function fxExport(){let data={};FX_KEYS.forEach(k=>{try{let v=localStorage.getItem(k);if(v!==null)data[k]=v}catch(e){}});
+function fxExport(){if(!fxAdminGuard())return;let data={};FX_KEYS.forEach(k=>{try{let v=localStorage.getItem(k);if(v!==null)data[k]=v}catch(e){}});
  let payload={app:'WITCHCRAFT-ATLAS',version:1,exportedAt:new Date().toISOString(),data};
  let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);
@@ -1069,7 +1083,7 @@ function fxImportData(text){let payload;try{payload=JSON.parse(text)}catch(e){th
  keys.forEach(k=>{if(typeof payload.data[k]!=='string')throw new Error('Dato corrupto en '+k)});
  if(!confirm('Importar reemplazará '+keys.length+' bloque(s) de datos locales de este dispositivo. ¿Continuar?'))return false;
  keys.forEach(k=>localStorage.setItem(k,payload.data[k]));return true}
-function fxImport(){let file=fx$('fxImportFile').files[0],text=fx$('fxImportText').value.trim();
+function fxImport(){if(!fxAdminGuard())return;let file=fx$('fxImportFile').files[0],text=fx$('fxImportText').value.trim();
  let run=t=>{try{if(fxImportData(t)){fx$('fxAdminMsg').textContent='✓ Importado. Recargando…';setTimeout(()=>location.reload(),600)}
   else fx$('fxAdminMsg').textContent='Importación cancelada.'}
   catch(e){fx$('fxAdminMsg').textContent='⚠ '+e.message+'. No se cambió nada.'}};
