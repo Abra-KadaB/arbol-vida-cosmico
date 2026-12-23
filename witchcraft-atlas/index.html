@@ -204,6 +204,8 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 .ms-stage{width:min(100%,980px);margin-inline:auto;aspect-ratio:16/9;max-height:calc(100dvh - 150px)}
 #msCanvas{position:absolute;inset:0;width:100%;height:100%}
 .ms-version{position:absolute;z-index:8;top:8px;right:8px;background:#ff2ea6;color:#fff;font:900 11px sans-serif;padding:5px 9px;border-radius:99px;border:2px solid #fff}
+.ms-talk{position:absolute;left:4%;right:4%;bottom:118px;z-index:8;background:#100d18ee;border:2px solid #d6b36a;border-radius:18px;padding:12px 16px;color:#f1ebdd;box-shadow:0 10px 30px #000a}.ms-talk b{color:#ffb7d5;font-family:serif;font-size:20px}.ms-talk p{margin:5px 0;font-size:18px;line-height:1.35}.ms-talk small{color:#d6b36a}.ms-btn.interact{background:linear-gradient(160deg,#ff8ac2,#7b2dcc);border-color:#ffe9a8}
+
 @media(orientation:portrait) and (max-width:640px){.ms-stage{aspect-ratio:3/3.4;max-height:none}#msCanvas{height:auto;aspect-ratio:16/9}.ms-controls{padding:8px 8px 26px}.ms-joy{width:112px;height:112px}.ms-actions{grid-template-columns:repeat(2,62px);gap:7px}.ms-btn{width:62px;height:62px}.ms-btn.jump{width:72px;height:72px}}
 @media(orientation:landscape) and (max-height:600px){.ms-stage{width:min(100%,calc((100dvh - 96px)*1.7778));max-height:calc(100dvh - 96px);aspect-ratio:16/9}.ms-joy{width:92px;height:92px}.ms-knob{width:44px;height:44px;margin:-22px}.ms-actions{grid-template-columns:repeat(2,54px);gap:6px}.ms-btn{width:54px;height:54px;font-size:20px}.ms-btn.jump{width:62px;height:62px}.ms-controls{padding:6px 10px 20px}.ms-play{min-height:58px;font-size:20px}}
 </style></head><body><a class="skip" href="#main">Saltar al contenido</a>
@@ -248,7 +250,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <p id="fxRitualMsg" role="status" aria-live="polite"></p></div>
 </section><section id="juegos" class="hidden">
 <div class="card"><h2>☾ MISTIC SOLAR · La Corona de la Luna Rosa</h2>
-<p><b>Juego de plataformas</b> como NEUROGNOSIS y Popol Vuh, con los personajes y diseños de <b>Mistic Solar</b>: corre, salta, agáchate, lanza magia, esquiva sombras y completa <b>6 misiones</b>. Al completarlas todas se desbloquea de regalo su <b>Libro místico de actividades en PDF</b>.</p>
+<p><b>Aventura explorable</b> como NEUROGNOSIS y Popol Vuh, con los personajes y diseños de <b>Mistic Solar</b>: camina por el bosque, recoge objetos, <b>habla con otros personajes</b>, <b>abre puertas</b>, salta, lanza magia y completa <b>6 misiones</b>. Al completarlas todas se desbloquea de regalo su <b>Libro místico de actividades en PDF</b>.</p>
 <div class="ms-wrap">
 <div class="ms-missions" id="msMissions" role="group" aria-label="Seis misiones"></div>
 <div class="ms-hud"><span class="tag" id="msHearts">♥♥♥♥♥</span><span class="tag" id="msItems">✦ 0/5</span><span class="tag" id="msScore">★ 0</span><span class="tag" id="msTime">00:00</span>
@@ -256,13 +258,14 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <button class="btn" type="button" id="msPauseBtn" onclick="msPause()">⏸ Pausa</button>
 <button class="btn" type="button" onclick="msFull()">⛶ Pantalla completa</button>
 <button class="btn" type="button" id="msSoundBtn" onclick="msSound()">🔊 Sonido</button></div>
-<div class="ms-stage" id="msStage"><span class="ms-version">NUEVO · FLUIDO v4</span><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
+<div class="ms-stage" id="msStage"><span class="ms-version">NUEVO · BOSQUE VIVO v5</span><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
+<div id="msTalk" class="ms-talk" hidden><b id="msTalkName"></b><p id="msTalkText"></p><small>Toca USAR / E para seguir ▸</small></div>
 <button class="ms-play" id="msPlayBtn" type="button" onclick="msStart(msLevel)">▶ JUGAR</button>
 <div class="ms-controls" aria-label="Controles táctiles">
 <div class="ms-joy" id="msJoy" role="application" aria-label="Palanca: izquierda, derecha, arriba saltar, abajo agacharse"><div class="ms-knob" id="msKnob">☾</div><span class="ms-joylab">PALANCA</span></div>
-<div class="ms-actions"><button class="ms-btn" data-ms="ability" aria-label="Habilidad">☾<small>HABIL.</small></button><button class="ms-btn jump" data-ms="jump" aria-label="Saltar">▲<small>SALTAR</small></button><button class="ms-btn" data-ms="down" aria-label="Agacharse">▼<small>AGACHAR</small></button><button class="ms-btn" data-ms="attack" aria-label="Ataque mágico">✦<small>MAGIA</small></button></div></div></div>
+<div class="ms-actions"><button class="ms-btn interact" data-ms="interact" aria-label="Hablar o abrir puerta">💬<small id="msUseLab">USAR</small></button><button class="ms-btn" data-ms="ability" aria-label="Habilidad">☾<small>HABIL.</small></button><button class="ms-btn jump" data-ms="jump" aria-label="Saltar">▲<small>SALTAR</small></button><button class="ms-btn" data-ms="down" aria-label="Agacharse">▼<small>AGACHAR</small></button><button class="ms-btn" data-ms="attack" aria-label="Ataque mágico">✦<small>MAGIA</small></button></div></div></div>
 <p id="msMsg" role="status" aria-live="polite"></p>
-<small><b>Palanca:</b> ◀ ▶ moverte · ▲ saltar · ▼ agacharte. <b>Botones:</b> SALTAR doble salto · MAGIA ataque · HABIL. dash lunar. Gira el móvil para pantalla completa.</small>
+<small><b>Palanca:</b> ◀ ▶ caminar por el bosque · ▲ saltar · ▼ agacharte. <b>USAR 💬</b> hablar con personajes y abrir puertas · SALTAR doble salto · MAGIA ataque · HABIL. dash lunar. Teclado: E hablar/abrir.</small>
 <div class="ms-gift" id="msGift"><h3>🎁 Libro místico de actividades de Mistic Solar</h3><p id="msGiftText">Completa las 6 misiones para desbloquear tu PDF de regalo.</p>
 <button class="btn" type="button" id="msPdfBtn" onclick="msDownloadPdf()" disabled>🔒 PDF bloqueado · 0/6 misiones</button></div>
 </div></div>
@@ -1140,7 +1143,7 @@ const MS_LEVELS=[
 {name:'5 · Biblioteca Violeta',item:'libro',need:6,sky:['#160f35','#46307a'],ground:'#4a3566',accent:'#b79cff',goal:'Recoge 6 libros violetas'},
 {name:'6 · Corona de la Luna Rosa',item:'sello',need:6,sky:['#100d24','#5e1f52'],ground:'#3a2a55',accent:'#ff8ac2',goal:'Recoge 6 sellos y vence a la Sombra'}];
 let msLevel=0,msRun=false,msPaused=false,msSoundOn=true,msKeys={},msLast=0,msCam=0,msTime0=0,msElapsed=0;
-let msP=null,msPlats=[],msItems=[],msEnemies=[],msShots=[],msParts=[],msGoal=null,msBoss=null,msWorld=2600;
+let msP=null,msPlats=[],msItems=[],msEnemies=[],msShots=[],msParts=[],msGoal=null,msBoss=null,msWorld=2600,msNpcs=[],msDoors=[],msTalk=null,msNear=null;
 function msState(){let s=store.get('wa_ms_platform',{});if(!s||typeof s!=='object')s={};s.done=s.done||{};s.best=s.best||{};return s}
 function msSave(s){store.set('wa_ms_platform',s)}
 function msMsg(t){document.getElementById('msMsg').textContent=t}
@@ -1155,6 +1158,14 @@ function msLayout(lv){
  if(lv>=4)msEnemies.push({x:1950,y:420,vx:-58,hp:2,kind:'shadow',base:1950,range:200,dead:false});
  msBoss=lv===5?{x:2380,y:360,vx:-45,hp:6,kind:'boss',base:2380,range:130,dead:false}:null;
  if(msBoss)msEnemies.push(msBoss);
+ const _npcLines=[
+  ['¡Hola! Camina por el bosque y recoge '+MS_LEVELS[lv].item+' brillantes.','Toca USAR junto a las puertas para abrirlas. ¡La segunda se abre cuando lleves la mitad!'],
+  ['Yo cuido este sendero. Salta con ▲ y usa MAGIA si una sombra se acerca.','Si te pierdes, sigue las lucecitas doradas hasta el portal ☾']];
+ msNpcs=[{x:430,y:402,char:(lv+1)%6,name:MS_CHARS[(lv+1)%6].name,lines:_npcLines[0],talked:false},
+         {x:1740,y:402,char:(lv+3)%6,name:MS_CHARS[(lv+3)%6].name,lines:_npcLines[1],talked:false}];
+ msDoors=[{x:1080,y:470,open:false,openT:0,need:0,label:'Puerta del bosque'},
+          {x:2060,y:470,open:false,openT:0,need:Math.ceil(MS_LEVELS[lv].need/2),label:'Puerta de la Luna'}];
+ msTalk=null;msNear=null;
  msGoal={x:2500,y:360};msShots=[];msParts=[];
 }
 function msStart(lv){
@@ -1162,7 +1173,7 @@ function msStart(lv){
  msP={x:70,y:390,w:42,h:76,vx:0,vy:0,face:1,hp:7,items:0,score:0,ground:false,jumps:0,crouch:false,inv:0,atk:0,abil:0,dead:false,coyote:0,buffer:0,checkpoint:70,combo:0,squash:0,trail:0};
  msCam=0;msRun=true;msPaused=false;msLast=performance.now();msTime0=performance.now();msElapsed=0;const pb=document.getElementById('msPlayBtn');if(pb)pb.hidden=true;
  document.getElementById('msPauseBtn').textContent='⏸ Pausa';
- msMsg(MS_LEVELS[lv].name+' · '+MS_CHARS[lv].name+': '+MS_LEVELS[lv].goal+'.');
+ msShowTalk();msMsg(MS_LEVELS[lv].name+' · Camina por el bosque, habla 💬, abre puertas 🚪 y '+MS_LEVELS[lv].goal.toLowerCase()+'.');
  msRenderMissions();msHud();if(window._msRaf)cancelAnimationFrame(window._msRaf);window._msRaf=requestAnimationFrame(msLoop);
 }
 function msRenderMissions(){
@@ -1193,6 +1204,24 @@ let msAC=null;function msTone(f,d=.12,type='sine',g=.06){if(!msSoundOn)return;tr
 function msJump(){if(!msP||msPaused||msP.dead)return;if(!msRun){msStart(msLevel);return}msP.buffer=.16;if(msP.ground||msP.coyote>0||msP.jumps<2){const first=msP.ground||msP.coyote>0;msP.vy=first?-820:-720;msP.squash=-.18;msP.jumps=first?1:2;msP.ground=false;msP.coyote=0;msP.buffer=0;msTone(520+msP.jumps*120,.14,'sine',.05);msBurst(msP.x+20,msP.y+76,'#d69ab9',8)}}
 function msAttack(){if(!msRun){msStart(msLevel);return}if(!msP||msPaused||msP.dead||msP.atk>0)return;msP.atk=.32;msShots.push({x:msP.x+21+msP.face*24,y:msP.y+30,vx:msP.face*620,life:.9});msTone(880,.16,'triangle',.06)}
 function msAbility(){if(!msRun){msStart(msLevel);return}if(!msP||msPaused||msP.dead||msP.abil>0)return;msP.abil=1.4;msP.vx=msP.face*760;msP.vy=Math.min(msP.vy,-80);msP.inv=Math.max(msP.inv,.55);msTone(330,.25,'sawtooth',.035);msBurst(msP.x+21,msP.y+40,MS_LEVELS[msLevel].accent,18);msMsg('☾ Habilidad lunar: dash protegido')}
+function msShowTalk(){const box=document.getElementById('msTalk');if(!msTalk){box.hidden=true;return}box.hidden=false;document.getElementById('msTalkName').textContent='💬 '+msTalk.npc.name;document.getElementById('msTalkText').textContent=msTalk.npc.lines[msTalk.i]}
+function msInteract(){
+ if(!msRun){msStart(msLevel);return}
+ if(msTalk){msTalk.i++;msTone(740,.1,'sine',.04);
+  if(msTalk.i>=msTalk.npc.lines.length){const n=msTalk.npc;msTalk=null;msShowTalk();
+   if(!n.talked){n.talked=true;msP.score+=50;msP.hp=Math.min(7,msP.hp+1);msMsg('💬 '+n.name+' te dio +50 ★ y un corazón. ¡Sigue explorando!');msHud()}
+   else msMsg('💬 '+n.name+': ¡Buen camino! ☾')}
+  else msShowTalk();return}
+ if(!msP||msPaused||msP.dead)return;
+ const npc=msNpcs.find(n=>Math.abs(msP.x+21-n.x)<95);
+ if(npc){msTalk={npc,i:0};msP.vx=0;msP.face=npc.x>msP.x?1:-1;msShowTalk();msTone(620,.14,'triangle',.05);return}
+ const door=msDoors.find(d=>!d.open&&Math.abs(msP.x+21-d.x)<100);
+ if(door){
+  if(msP.items<door.need){msMsg('🔒 '+door.label+': recoge '+door.need+' '+MS_LEVELS[msLevel].item+' para abrirla ('+msP.items+'/'+door.need+').');msTone(180,.2,'square',.05);return}
+  door.open=true;msP.score+=40;msTone(392,.25,'triangle',.06);setTimeout(()=>msTone(587,.3,'triangle',.06),140);
+  msBurst(door.x,400,'#ffe9a8',22);msMsg('🚪 ¡'+door.label+' abierta! +40 ★');msHud();return}
+ msMsg('Camina hasta un personaje 💬 o una puerta 🚪 y toca USAR.');
+}
 function msBurst(x,y,color,n){if(msParts.length>220)msParts.splice(0,msParts.length-220);for(let i=0;i<n;i++)msParts.push({x,y,vx:(Math.random()-.5)*260,vy:-Math.random()*240,life:.7,color})}
 function msHurt(fromX){if(msP.inv>0||msP.dead)return;msP.hp--;msP.inv=1.8;msP.vx=(msP.x<fromX?-1:1)*240;msP.vy=-360;msP.combo=0;msTone(150,.25,'sawtooth',.07);msBurst(msP.x+21,msP.y+35,'#ff5577',14);msHud();
  if(msP.hp<=0){msP.dead=true;msMsg('La sombra te venció esta vez. Reinicia la misión y vuelve a intentarlo.');setTimeout(()=>msStart(msLevel),1400)}}
@@ -1208,6 +1237,10 @@ function msWin(){
 function msUpdate(dt){
  const p=msP,L=MS_LEVELS[msLevel];
  msElapsed+=dt*1000;
+ for(const d of msDoors)if(d.open&&d.openT<1)d.openT=Math.min(1,d.openT+dt*1.6);
+ msNear=msNpcs.find(n=>Math.abs(p.x+21-n.x)<95)?'💬 HABLAR':(msDoors.find(d=>!d.open&&Math.abs(p.x+21-d.x)<100)?'🚪 ABRIR':'USAR');
+ const _ul=document.getElementById('msUseLab');if(_ul&&_ul.textContent!==msNear)_ul.textContent=msNear;
+ if(msTalk){p.vx=0;msHud();return}
  if(msKeys.attack)msAttack();p.buffer=Math.max(0,(p.buffer||0)-dt);if(p.buffer>0&&(p.ground||p.coyote>0))msJump();
  p.crouch=!!msKeys.down&&p.ground;
  // Motor fluido tipo Popol Vuh/NEUROGNOSIS: aceleración, fricción exponencial, eje analógico
@@ -1225,6 +1258,7 @@ function msUpdate(dt){
  p.squash=(p.squash||0)*Math.exp(-10*dt);
  if(p.ground&&Math.abs(p.vx)>300&&(p.trail=(p.trail||0)-dt)<=0){p.trail=.07;msParts.push({x:p.x+21-p.face*16,y:p.y+72,vx:-p.face*40,vy:-30,life:.35,color:'#ffd7ef'})}
  p.x+=p.vx*dt;p.y+=p.vy*dt;p.x=Math.max(10,Math.min(msWorld-60,p.x));
+ for(const d of msDoors){if(!d.open&&p.y+p.h>d.y-118&&Math.abs(p.x+21-d.x)<46){p.x=d.x-21+(p.x+21<d.x?-46:46);p.vx=0;if(!d._hint||performance.now()-d._hint>2500){d._hint=performance.now();msMsg(p.items<d.need?'🔒 '+d.label+': faltan '+(d.need-p.items)+' '+L.item+'.':'🚪 Toca USAR para abrir la '+d.label+'.')}}}
  const wasGround=p.ground;const prevBottom=p.y+p.h-p.vy*dt;p.ground=false;
  for(const pl of msPlats){
   let py=pl.y+(pl.move?Math.sin(performance.now()/700+pl.ph)*22:0);pl.cy=py;
@@ -1359,6 +1393,25 @@ function msDraw(){
  // disparos y partículas
  for(const sh of msShots){ctx.save();ctx.translate(sh.x,sh.y);ctx.shadowColor=L.accent;ctx.shadowBlur=20;ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.strokeStyle=L.accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-sh.vx*.035,0);ctx.lineTo(0,0);ctx.stroke();ctx.restore()}
  for(const q of msParts){ctx.globalAlpha=Math.max(0,q.life);ctx.fillStyle=q.color;ctx.beginPath();ctx.arc(q.x,q.y,4,0,7);ctx.fill()}ctx.globalAlpha=1;
+ // bosque vivo: árboles, arbustos y letreros
+ for(let i=0;i<14;i++){const tx=120+i*190;ctx.fillStyle='#2a1a12';ctx.fillRect(tx,392,16,80);ctx.fillStyle=i%2?'#1f5d43':'#2e7d55';ctx.beginPath();ctx.arc(tx+8,360,52,0,7);ctx.arc(tx-28,392,36,0,7);ctx.arc(tx+44,392,36,0,7);ctx.fill();ctx.fillStyle='#ffb7d5';for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(tx-30+j*18,350+((j*23+i*7)%45),3.4,0,7);ctx.fill()}}
+ ctx.fillStyle='#1f5d43';for(let i=0;i<20;i++){const bx=60+i*132;ctx.beginPath();ctx.ellipse(bx,466,42,20,0,Math.PI,0);ctx.fill()}
+ // puertas del bosque
+ for(const d of msDoors){ctx.save();ctx.translate(d.x,d.y);
+  ctx.fillStyle='#3a2415';ctx.fillRect(-38,-132,14,132);ctx.fillRect(24,-132,14,132);ctx.fillRect(-44,-142,88,16);
+  ctx.strokeStyle='#d6b36a';ctx.lineWidth=3;ctx.strokeRect(-44,-142,88,16);
+  const ang=d.openT*1.25;ctx.save();ctx.translate(-24,0);ctx.transform(Math.cos(ang),0,-Math.sin(ang)*.35,1,0,0);
+  const dg=ctx.createLinearGradient(0,-126,0,0);dg.addColorStop(0,'#7a4a24');dg.addColorStop(1,'#4a2c14');ctx.fillStyle=dg;ctx.fillRect(0,-126,48,126);
+  ctx.strokeStyle='#2a1a12';ctx.lineWidth=3;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(i*12,-126);ctx.lineTo(i*12,0);ctx.stroke()}
+  ctx.strokeStyle='#d6b36a';ctx.beginPath();ctx.arc(24,-92,15,0,7);ctx.stroke();ctx.fillStyle='#ffe9a8';ctx.font='16px serif';ctx.textAlign='center';ctx.fillText('☾',24,-86);
+  ctx.fillStyle='#d6b36a';ctx.beginPath();ctx.arc(40,-58,5,0,7);ctx.fill();ctx.restore();
+  if(!d.open){ctx.fillStyle='#100d18dd';ctx.beginPath();ctx.roundRect(-52,-172,104,26,12);ctx.fill();ctx.strokeStyle='#d6b36a';ctx.stroke();ctx.fillStyle='#ffe9a8';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText((msP&&msP.items<d.need?'🔒 ':'🚪 ')+'USAR',0,-154)}
+  ctx.restore()}
+ // personajes del bosque (NPC)
+ for(const n of msNpcs){const c=MS_CHARS[n.char];if(c.pet)msDrawPet(c.pet,n.x-52,n.y+58,t);
+  msDrawChar(c,n.x,n.y,1.02,msP&&msP.x<n.x?-1:1,false,false,0,0);
+  ctx.fillStyle='#100d18dd';ctx.beginPath();ctx.roundRect(n.x-62,n.y-104,124,26,12);ctx.fill();ctx.strokeStyle='#d69ab9';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#ffe9a8';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText((n.talked?'✓ ':'💬 ')+n.name,n.x,n.y-86)}
  // mascota y personaje
  if(msP){const c=MS_CHARS[msLevel];if(c.pet)msDrawPet(c.pet,msP.x-38*msP.face,msP.y+58,t);
   msDrawChar(c,msP.x+21,msP.y+38,1.05,msP.face,Math.abs(msP.vx)>35&&msP.ground,msP.crouch,msP.atk,msP.inv);}
@@ -1372,7 +1425,7 @@ function msDraw(){
 /* controles · palanca flotante tipo Popol Vuh + botones grandes multitáctil */
 document.querySelectorAll('[data-ms]').forEach(b=>{
  const k=b.dataset.ms;
- const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');msKeys[k]=true;if(k==='jump')msKeys.jumpHeld=true;if(!msRun)msStart(msLevel);if(k==='jump')msJump();if(k==='attack')msAttack();if(k==='ability')msAbility()};
+ const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');msKeys[k]=true;if(k==='jump')msKeys.jumpHeld=true;if(!msRun)msStart(msLevel);if(k==='jump')msJump();if(k==='attack')msAttack();if(k==='ability')msAbility();if(k==='interact')msInteract()};
  const off=e=>{e.preventDefault();b.classList.remove('on');msKeys[k]=false;if(k==='jump'){msKeys.jumpHeld=false;if(msP&&msP.vy<-360)msP.vy=-360}};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault());
 });
@@ -1395,6 +1448,7 @@ document.addEventListener('keydown',e=>{
  if(k==='arrowup'||k==='w'||k===' '){e.preventDefault();msKeys.jumpHeld=true;if(!e.repeat)msJump()}
  if(k==='j')msKeys.attack=true;
  if(k==='k'&&!e.repeat)msAbility();
+ if((k==='e'||k==='enter')&&!e.repeat)msInteract();
  if(k==='p'&&!e.repeat)msPause();
 });
 document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();
@@ -1412,6 +1466,6 @@ async function msDownloadPdf(){
  setTimeout(()=>URL.revokeObjectURL(url),4000);
  msMsg('🎁 Libro místico de actividades PDF descargado. ¡Felicidades!');
 }
-function msInit(){msLevel=0;msLayout(0);msP={x:70,y:390,w:42,h:76,vx:0,vy:0,face:1,hp:7,items:0,score:0,ground:false,jumps:0,crouch:false,inv:0,atk:0,abil:0,dead:false,coyote:0,buffer:0,checkpoint:70,combo:0,squash:0,trail:0};msRun=false;msRenderMissions();msHud();msDraw();msMsg('▶ Toca JUGAR: palanca para moverte, SALTAR, MAGIA y HABIL.')} msInit();
+function msInit(){msLevel=0;msLayout(0);msP={x:70,y:390,w:42,h:76,vx:0,vy:0,face:1,hp:7,items:0,score:0,ground:false,jumps:0,crouch:false,inv:0,atk:0,abil:0,dead:false,coyote:0,buffer:0,checkpoint:70,combo:0,squash:0,trail:0};msRun=false;msRenderMissions();msHud();msDraw();msMsg('▶ Toca JUGAR: camina por el bosque, USAR para hablar/abrir puertas, SALTAR y MAGIA.')} msInit();
 </script>
 </body></html>
