@@ -302,7 +302,7 @@ button.fx-item{cursor:pointer}button.fx-item:hover{border-color:var(--pink)}
 <button class="btn" type="button" id="msPauseBtn" onclick="msPause()">⏸ Pausa</button>
 <button class="btn" type="button" onclick="msFull()">⛶ Pantalla completa</button>
 <button class="btn" type="button" id="msSoundBtn" onclick="msSound()">🔊 Sonido</button></div>
-<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v10</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
+<div class="ms-stage" id="msStage"><!-- WA-V10-20261223 --><div class="ms-v9" aria-hidden="true">v11</div><canvas id="msCanvas" width="960" height="540" aria-label="Juego de plataformas Mistic Solar: palanca para moverte y botones grandes para saltar, magia y habilidad"></canvas>
 <div id="msTalk" class="ms-talk" hidden><button class="ms-talkx" id="msTalkX" type="button" aria-label="Cerrar diálogo">✕</button><b id="msTalkName"></b><p id="msTalkText"></p><small>Toca USAR / E para seguir ▸</small></div>
 
 <button class="ms-play" id="msPlayBtn" type="button" onclick="msStart(msLevel)">▶ JUGAR</button>
@@ -1284,6 +1284,8 @@ function msWin(){
  msMsg('🏆 ¡Misión completada! '+MS_LEVELS[msLevel].name+' · ★ '+msP.score+(first?' · +25 Stardust':'')+(done>=6?' · 🎁 ¡Libro místico de actividades PDF desbloqueado abajo!':' · '+(msLevel<5?'Siguiente misión desbloqueada.':'')));
  msTone(660,.3,'triangle',.07);setTimeout(()=>msTone(990,.4,'triangle',.07),180);
  msRenderMissions();msDraw();
+ if(msLevel<5){const nx=msLevel+1;msMsg('🏆 ¡Misión completada! Enseguida sigue: '+MS_LEVELS[nx].name+' ▶');setTimeout(()=>{if(!msRun)msStart(nx)},2200)}
+ else{const g=document.getElementById('msGift');if(g)setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'center'}),600)}
 }
 function msUpdate(dt){
  const p=msP,L=MS_LEVELS[msLevel];
@@ -1300,7 +1302,7 @@ function msUpdate(dt){
  if(msKeys.attack)msAttack();p.buffer=Math.max(0,(p.buffer||0)-dt);if(p.buffer>0&&(p.ground||p.coyote>0))msJump();
  p.crouch=!!msKeys.down&&p.ground;
  const _zi=p.x<900?0:(p.x<1800?1:2);if(_zi!==msZoneIdx){msZoneIdx=_zi;msMsg(MS_ZONES[_zi]+(_zi===2?' · Activa el último sello y entra al Círculo.':''));msHud(true)}
- // v10: solo palanca
+ // v11: continúa sola + PDF
  // Motor fluido tipo Popol Vuh/NEUROGNOSIS: aceleración, fricción exponencial, eje analógico
  let axis=(msKeys.axis||0)+((msKeys.right?1:0)-(msKeys.left?1:0));axis=Math.max(-1,Math.min(1,axis));
  const maxSp=p.crouch?150:385, target=axis*maxSp;
@@ -1486,7 +1488,7 @@ function msDraw(){
  ctx.fillStyle='#ffe9a8';ctx.font='bold 22px serif';ctx.textAlign='left';ctx.fillText(L.name,30,40);
  ctx.fillStyle='#f1ebdd';ctx.font='16px sans-serif';ctx.fillText(L.goal,30,60);
 }
-/* v10 · sin movilidad con dedos: solo palanca */
+/* v11 · misión siguiente automática + PDF descarga */
 /* controles · palanca flotante tipo Popol Vuh + botones grandes multitáctil */
 document.querySelectorAll('[data-ms]').forEach(b=>{
  const k=b.dataset.ms;
@@ -1524,15 +1526,24 @@ document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();
  if(k==='arrowdown'||k==='s')msKeys.down=false;if(k==='arrowup'||k==='w'||k===' ')msKeys.jumpHeld=false;
  if(k==='j')msKeys.attack=false;
 });
-const MS_PDF_URL='LIBRO-MISTICO-optimizado.pdf';
 async function msDownloadPdf(){
  const st=msState(),done=Object.keys(st.done).filter(k=>st.done[k]).length;
  if(done<6){alert('Completa las 6 misiones para desbloquear el Libro místico de actividades PDF.');return}
- const url=URL.createObjectURL(await (await fetch(MS_PDF_URL)).blob());
- const a=document.createElement('a');a.href=url;a.download='LIBRO-MISTICO-DE-ACTIVIDADES-Mistic-Solar.pdf';document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),4000);
- msMsg('🎁 Libro místico de actividades PDF descargado. ¡Felicidades!');
+ const btn=document.getElementById('msPdfBtn');btn.disabled=true;
+ try{
+  let blob=null;
+  try{let b64='';for(let i=0;i<8;i++){btn.textContent='⏳ Descargando tu regalo… '+(i+1)+'/8';const r=await fetch('pdf/part-0'+i+'.txt');if(!r.ok)throw new Error('parte '+i);b64+=(await r.text()).trim()}
+   const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   blob=new Blob([bytes],{type:'application/pdf'})}
+  catch(e){const r=await fetch('LIBRO-MISTICO-optimizado.pdf');if(!r.ok)throw e;blob=await r.blob()}
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='LIBRO-MISTICO-DE-ACTIVIDADES-Mistic-Solar.pdf';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  btn.textContent='🎁 Descargar Libro místico de actividades PDF';
+  msMsg('🎁 Libro místico de actividades PDF descargado. ¡Felicidades!');
+ }catch(e){btn.textContent='🎁 Reintentar descarga del PDF';msMsg('No se pudo descargar, revisa tu conexión y toca otra vez el botón del regalo.')}
+ btn.disabled=false;
 }
-function msInit(){msLevel=0;msLayout(0);msP={x:70,y:390,w:42,h:76,vx:0,vy:0,face:1,hp:7,items:0,seals:0,score:0,ground:false,jumps:0,crouch:false,inv:0,atk:0,abil:0,dead:false,coyote:0,buffer:0,checkpoint:70,combo:0,squash:0,trail:0};msRun=false;msRenderMissions();msHud();msDraw();msMsg('▶ Toca JUGAR y luego toca el suelo: camina sola por las 3 zonas, habla, abre puertas y activa los 3 sellos.')} msInit();
+function msInit(){msLevel=0;msLayout(0);msP={x:70,y:390,w:42,h:76,vx:0,vy:0,face:1,hp:7,items:0,seals:0,score:0,ground:false,jumps:0,crouch:false,inv:0,atk:0,abil:0,dead:false,coyote:0,buffer:0,checkpoint:70,combo:0,squash:0,trail:0};msRun=false;msRenderMissions();msHud();msDraw();msMsg('▶ Toca JUGAR y muévete con la palanca: ◀ ▶ lados, ▲ brincar, ▼ agacharte.')} msInit();
 </script>
 </body></html>
