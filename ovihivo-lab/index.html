@@ -286,7 +286,7 @@ dialog::backdrop{background:rgba(3,4,7,.85);backdrop-filter:blur(5px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body><div id="ovi-splash" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;background:#070a12;display:flex;align-items:center;justify-content:center;transition:opacity .6s"><img src="" alt="OVIHIVO LAB" style="width:min(72vw,420px);height:auto"></div><script>(function(){var b=document.querySelector('.brand-logo'),i=document.querySelector('#ovi-splash img');if(b&&i)i.src=b.src;})();setTimeout(function(){var e=document.getElementById('ovi-splash');if(e){e.style.opacity='0';setTimeout(function(){e.remove()},650)}},1400);</script>
 <div class="bg-world" aria-hidden="true"></div>
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
 
@@ -623,7 +623,7 @@ document.getElementById("q").addEventListener("input",function(){state.q=this.va
 document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Escape"&&this.value){this.value="";state.q="";render();}});
 document.querySelectorAll("[data-filter-tier]").forEach(function(a){a.addEventListener("click",function(){state.tier=a.getAttribute("data-filter-tier");render();});});
 (function(){
- var names=["SOPH IA","NEUROGNOSIS 232","ARCANA 22","NUITMERE WORLD","232 ORB","OVIHIVO — Señal Viva"];
+ var names=["NEUROGNOSIS 232","SOPH IA","ARCANA 22","NUITMERE WORLD","232 ORB","OVIHIVO — Señal Viva"];
  var el=document.getElementById("showcase");
  el.innerHTML=names.map(function(n){
   var a=APPS.filter(function(x){return x.name===n;})[0];if(!a)return "";
