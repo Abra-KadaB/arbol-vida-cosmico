@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>JAPH &amp; UMBRA v1.3 — Fase 01: El Despertar del Cosmos</title>
+<title>JAPH &amp; UMBRA v1.4 — Fase 01: El Despertar del Cosmos</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#05030f;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:none}
 #c{position:fixed;inset:0;display:block}
@@ -40,15 +40,15 @@
 @media(pointer:coarse){#joy,.tbtn{display:block}#keys{display:none}#cards{bottom:auto;top:150px;left:12px;flex-direction:column}.card{width:140px;padding:6px 8px}#hot{display:none}#obj{max-width:220px}}
 @media(max-width:700px){#map{width:84px;height:84px}#obj{font-size:12px}}
 </style></head><body>
-<canvas id="c"></canvas><div id="fatal"><div class="box"><h1>JAPH &amp; UMBRA v1.3</h1><p>El juego no pudo iniciar en este celular. Toma captura de este mensaje y envíala a Japh.</p><div id="fatalMsg">Error desconocido</div><p>Prueba cerrar y abrir la app. Si sigue, desinstala e instala v1.3 de nuevo.</p></div></div>
+<canvas id="c"></canvas><div id="fatal"><div class="box"><h1>JAPH &amp; UMBRA v1.4</h1><p>El juego no pudo iniciar en este celular. Toma captura de este mensaje y envíala a Japh.</p><div id="fatalMsg">Error desconocido</div><p>Prueba cerrar y abrir la app. Si sigue, desinstala e instala v1.4 de nuevo.</p></div></div>
 <script>
 window.__JU_STARTED=false;
 window.__JU_FATAL=function(msg){try{var f=document.getElementById('fatal'),m=document.getElementById('fatalMsg');if(m)m.textContent=String(msg||'Error desconocido');if(f)f.style.display='block'}catch(e){}};
 window.addEventListener('error',function(e){window.__JU_FATAL((e.message||'Error JS')+(e.filename?'\n'+e.filename+':'+e.lineno:''))});
 window.addEventListener('unhandledrejection',function(e){window.__JU_FATAL('Promesa rechazada: '+((e.reason&&e.reason.message)||e.reason))});
 setTimeout(function(){if(!window.__JU_STARTED)window.__JU_FATAL('Tiempo de carga agotado: WebGL/Three.js no terminó de iniciar en 10 segundos.')},10000);
-</script><div id="versionBadge">v1.3</div>
-<div id="obj" class="panel"><b>◆ Objetivo · v1.3</b><div>Explora el Primer Umbral</div><div id="obj2">☐ Descubre los misterios (0/9)</div><small id="objHint">Pulsa E para interactuar · Tab cambia personaje</small></div>
+</script><div id="versionBadge">v1.4</div>
+<div id="obj" class="panel"><b>◆ Objetivo · v1.4</b><div>Explora el Primer Umbral</div><div id="obj2">☐ Descubre los misterios (0/9)</div><small id="objHint">Pulsa E para interactuar · Tab cambia personaje</small></div>
 <div id="topr" class="panel"><canvas id="map" width="236" height="236"></canvas><div id="mode">SOLITARIO · JAPH</div></div>
 <div id="cards">
  <div class="card panel" id="cardJ"><div class="nm">☥ Japh <span>Nv. 1</span></div><div class="bar hp"><i style="width:100%"></i></div><div class="bar en"><i id="enJ" style="width:100%"></i></div></div>
@@ -66,17 +66,17 @@ setTimeout(function(){if(!window.__JU_STARTED)window.__JU_FATAL('Tiempo de carga
 <button class="tbtn" id="tJump">⬆</button><button class="tbtn" id="tAct">✦</button><button class="tbtn" id="tRun">CORRER</button>
 
 <div class="overlay" id="menu"><div class="box panel">
-<h1>JAPH &amp; UMBRA</h1><h2>FASE 01 — EL DESPERTAR DEL COSMOS · <span style="background:#ffd76a;color:#171006;padding:2px 12px;border-radius:999px">v1.3</span></h2>
+<h1>JAPH &amp; UMBRA</h1><h2>FASE 01 — EL DESPERTAR DEL COSMOS · <span style="background:#ffd76a;color:#171006;padding:2px 12px;border-radius:999px">v1.4</span></h2>
 <p><b>Stylized Low-Poly 3D · Third-Person Adventure RPG</b><br>
 ☥ <b>Japh</b>: túnica verde/dorada, capucha, máscara multi-ojo, Ankh y espada.<br>
 ☾ <b>Umbra</b>: niño goth de cabello negro y ropa negra.<br>
-Exploren el Primer Umbral: plataforma cósmica, Árbol Cósmico, monolitos, cristales y el Portal cerrado.<br><small><b>v1.3 NUEVA</b> — versión segura para A35: texturas 512, sombras ligeras, rostro de Japh multi-ojo y Eth con dos ojos. Si no ves v1.3, es la instalación anterior.</small></p>
+Exploren el Primer Umbral: plataforma cósmica, Árbol Cósmico, monolitos, cristales y el Portal cerrado.<br><small><b>v1.4 NUEVA</b> — corrección ellipse() para A35: texturas 512, sombras ligeras, rostro de Japh multi-ojo y Eth con dos ojos. Si no ves v1.4, es la instalación anterior.</small></p>
 <button class="btn" id="mSoloJ">▶ SOLITARIO — JAPH<small>Umbra te acompaña · Tab para cambiar</small></button>
 <button class="btn" id="mSoloU">▶ SOLITARIO — UMBRA<small>Japh te acompaña · Tab para cambiar</small></button>
 <button class="btn" id="mCoop">▶ COOPERATIVO LOCAL<small>P1 WASD · P2 Flechas — misma pantalla</small></button>
 <p style="font-size:13px">WASD moverse · ratón arrastrar cámara · Espacio saltar · Shift correr · E interactuar · H saludar · Esc pausa · En celular: joystick y botones.</p>
 </div></div>
-<div class="overlay" id="pause"><div class="box panel"><h1>PAUSA · v1.3</h1>
+<div class="overlay" id="pause"><div class="box panel"><h1>PAUSA · v1.4</h1>
 <button class="btn" id="pResume">▶ Continuar</button>
 <button class="btn" id="pRestart">↻ Reiniciar Fase 01</button>
 <button class="btn" id="pMenu">☰ Menú principal</button></div></div>
@@ -4764,7 +4764,7 @@ three/build/three.module.js:
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const canvas=$('c');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__JU_FATAL('WebGL perdió el contexto gráfico (memoria GPU). Cierra otras apps y reabre v1.3.')});
+const canvas=$('c');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__JU_FATAL('WebGL perdió el contexto gráfico (memoria GPU). Cierra otras apps y reabre v1.4.')});
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false})}catch(err){window.__JU_FATAL('No se pudo crear WebGL: '+(err&&err.message||err));throw err}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;
@@ -4782,7 +4782,7 @@ const tealLight=new THREE.PointLight(0x18e0c8,70,55,1.6);tealLight.position.set(
 
 const M=(c,r=.75,m=0,e=0,ei=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e,emissiveIntensity:ei,flatShading:true});
 
-/* ===== v1.3 TEXTURAS PROCEDURALES SEGURAS (canvas 512 máx, sin archivos) ===== */
+/* ===== v1.4 TEXTURAS PROCEDURALES SEGURAS (canvas 512 máx, sin archivos) ===== */
 let _seed=23293;const rnd=()=>{_seed=(_seed*1664525+1013904223)>>>0;return _seed/4294967296};
 const MAX_ANISO=Math.min(2,renderer.capabilities.getMaxAnisotropy()||1);
 function makeTex(size,draw,rx=1,ry=1){const real=Math.min(size,512);const cv=document.createElement('canvas');cv.width=cv.height=real;
@@ -4866,7 +4866,7 @@ TEX.bark=makeTex(512,(x,S)=>{x.fillStyle='#46304c';x.fillRect(0,0,S,S);
   x.bezierCurveTo(px+(rnd()-.5)*60,S*.3,px+(rnd()-.5)*60,S*.7,px+(rnd()-.5)*40,S);x.stroke()}x.globalAlpha=1},2,2);
 TEX.leaf=makeTex(512,(x,S)=>{x.fillStyle='#35684a';x.fillRect(0,0,S,S);
  for(let i=0;i<2600;i++){x.globalAlpha=.3+rnd()*.55;x.fillStyle=['#1e4630','#4c9a68','#79c48e','#2a5a70','#6a4fd0'][(rnd()*5)|0];
-  x.save();x.translate(rnd()*S,rnd()*S);x.rotate(rnd()*3);x.beginPath();x.ellipse(0,0,4+rnd()*11,2+rnd()*5,0,7);x.fill();x.restore()}
+  x.save();x.translate(rnd()*S,rnd()*S);x.rotate(rnd()*3);x.beginPath();x.ellipse(0,0,4+rnd()*11,2+rnd()*5,0,0,7);x.fill();x.restore()}
  x.globalAlpha=1},2,2);
 TEX.leather=makeTex(512,(x,S)=>{x.fillStyle='#5a3a1e';x.fillRect(0,0,S,S);
  grain(x,S,12000,['#33200f','#7d552e','#96683a'],.08,.3,2);cracks(x,S,26,'#2a180a')},1,1);
