@@ -2,7 +2,7 @@
 
 **Stylized Low-Poly 3D · Third-Person Adventure RPG** · F.232
 
-Primer prototipo jugable 3D. **v1.1**: texturas procedurales de alta resolución (piedra antigua, túnica bordada en dorado, máscara, metal, camiseta/cargo/tenis, cabello, cristales, suelo de runas) con bump/roughness/emissive e iluminación/sombras mejoradas; rostro de Japh fiel a la referencia — máscara gris alargada, ojo central enorme horizontal dorado, muchos ojos arriba y abajo, marcas negras (triángulos, rombo, lágrima, puntos), capucha verde bordada, cuernos oscuros y **Eth verde con dos ojos en dos tallos** al hombro. Japh y Umbra exploran el **Primer Umbral**: una plataforma circular flotante en el cosmos, con nebulosas, Árbol Cósmico, anillos planetarios, monolitos, cristales, runas y el Portal de geometría sagrada (cerrado en esta fase).
+Primer prototipo jugable 3D. **v1.2**: marcador v1.2 visible en menú/HUD, rostro de Japh grande con textura facial pintada multi-ojo y ojos 3D sobresalientes, Eth con dos ojos grandes, bordado dorado a escala grande, plataforma/runas de alto contraste, cristales/portal más luminosos y estampado grande de Umbra. Si al abrir no se ve v1.2, desinstalar la versión anterior e instalar esta. Japh y Umbra exploran el **Primer Umbral**: una plataforma circular flotante en el cosmos, con nebulosas, Árbol Cósmico, anillos planetarios, monolitos, cristales, runas y el Portal de geometría sagrada (cerrado en esta fase).
 
 ## Personajes (identidad oficial)
 

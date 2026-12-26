@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>JAPH &amp; UMBRA — Fase 01: El Despertar del Cosmos</title>
+<title>JAPH &amp; UMBRA v1.2 — Fase 01: El Despertar del Cosmos</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#05030f;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:none}
 #c{position:fixed;inset:0;display:block}
 .panel{background:rgba(8,10,28,.72);border:1px solid rgba(255,205,90,.55);border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#versionBadge{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:30;padding:7px 18px;border-radius:999px;background:#ffd76a;color:#171006;font-weight:950;font-size:22px;letter-spacing:1px;border:3px solid #fff;box-shadow:0 0 24px #ffd76a}
 #obj{position:fixed;left:12px;top:12px;padding:10px 14px;max-width:300px;z-index:5}
 #obj b{color:#ffd76a;font-size:17px}#obj div{font-size:14px;margin-top:2px}#obj small{color:#ffe9a8}
 #topr{position:fixed;right:12px;top:12px;z-index:5;text-align:center;padding:8px}
@@ -38,8 +39,8 @@
 @media(pointer:coarse){#joy,.tbtn{display:block}#keys{display:none}#cards{bottom:auto;top:150px;left:12px;flex-direction:column}.card{width:140px;padding:6px 8px}#hot{display:none}#obj{max-width:220px}}
 @media(max-width:700px){#map{width:84px;height:84px}#obj{font-size:12px}}
 </style></head><body>
-<canvas id="c"></canvas>
-<div id="obj" class="panel"><b>◆ Objetivo</b><div>Explora el Primer Umbral</div><div id="obj2">☐ Descubre los misterios (0/9)</div><small id="objHint">Pulsa E para interactuar · Tab cambia personaje</small></div>
+<canvas id="c"></canvas><div id="versionBadge">v1.2</div>
+<div id="obj" class="panel"><b>◆ Objetivo · v1.2</b><div>Explora el Primer Umbral</div><div id="obj2">☐ Descubre los misterios (0/9)</div><small id="objHint">Pulsa E para interactuar · Tab cambia personaje</small></div>
 <div id="topr" class="panel"><canvas id="map" width="236" height="236"></canvas><div id="mode">SOLITARIO · JAPH</div></div>
 <div id="cards">
  <div class="card panel" id="cardJ"><div class="nm">☥ Japh <span>Nv. 1</span></div><div class="bar hp"><i style="width:100%"></i></div><div class="bar en"><i id="enJ" style="width:100%"></i></div></div>
@@ -57,17 +58,17 @@
 <button class="tbtn" id="tJump">⬆</button><button class="tbtn" id="tAct">✦</button><button class="tbtn" id="tRun">CORRER</button>
 
 <div class="overlay" id="menu"><div class="box panel">
-<h1>JAPH &amp; UMBRA</h1><h2>FASE 01 — EL DESPERTAR DEL COSMOS · v1.1</h2>
+<h1>JAPH &amp; UMBRA</h1><h2>FASE 01 — EL DESPERTAR DEL COSMOS · <span style="background:#ffd76a;color:#171006;padding:2px 12px;border-radius:999px">v1.2</span></h2>
 <p><b>Stylized Low-Poly 3D · Third-Person Adventure RPG</b><br>
 ☥ <b>Japh</b>: túnica verde/dorada, capucha, máscara multi-ojo, Ankh y espada.<br>
 ☾ <b>Umbra</b>: niño goth de cabello negro y ropa negra.<br>
-Exploren el Primer Umbral: plataforma cósmica, Árbol Cósmico, monolitos, cristales y el Portal cerrado.<br><small>v1.1 — texturas realistas low-poly y rostro de Japh fiel a la referencia (muchos ojos, Eth con dos ojos).</small></p>
+Exploren el Primer Umbral: plataforma cósmica, Árbol Cósmico, monolitos, cristales y el Portal cerrado.<br><small><b>v1.2 NUEVA</b> — rostro de Japh grande multi-ojo, Eth con dos ojos grandes, bordado dorado y runas de alto contraste. Si no ves v1.2, es la instalación anterior.</small></p>
 <button class="btn" id="mSoloJ">▶ SOLITARIO — JAPH<small>Umbra te acompaña · Tab para cambiar</small></button>
 <button class="btn" id="mSoloU">▶ SOLITARIO — UMBRA<small>Japh te acompaña · Tab para cambiar</small></button>
 <button class="btn" id="mCoop">▶ COOPERATIVO LOCAL<small>P1 WASD · P2 Flechas — misma pantalla</small></button>
 <p style="font-size:13px">WASD moverse · ratón arrastrar cámara · Espacio saltar · Shift correr · E interactuar · H saludar · Esc pausa · En celular: joystick y botones.</p>
 </div></div>
-<div class="overlay" id="pause"><div class="box panel"><h1>PAUSA</h1>
+<div class="overlay" id="pause"><div class="box panel"><h1>PAUSA · v1.2</h1>
 <button class="btn" id="pResume">▶ Continuar</button>
 <button class="btn" id="pRestart">↻ Reiniciar Fase 01</button>
 <button class="btn" id="pMenu">☰ Menú principal</button></div></div>
@@ -4767,12 +4768,12 @@ const rimLight=new THREE.DirectionalLight(0x8a5cff,1.1);rimLight.position.set(-2
 const fillLight=new THREE.DirectionalLight(0x9be8ff,.45);fillLight.position.set(-18,12,28);scene.add(fillLight);
 const sun=new THREE.DirectionalLight(0xffe6b0,2.4);sun.position.set(28,42,18);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-34;sun.shadow.camera.right=34;sun.shadow.camera.top=34;sun.shadow.camera.bottom=-34;sun.shadow.bias=-0.00035;sun.shadow.normalBias=.035;sun.shadow.radius=4;scene.add(sun);
-const portalLight=new THREE.PointLight(0x9a5cff,180,55,1.8);portalLight.position.set(0,7,-21);scene.add(portalLight);
-const tealLight=new THREE.PointLight(0x18e0c8,90,45,1.8);tealLight.position.set(-16,6,8);scene.add(tealLight);
+const portalLight=new THREE.PointLight(0xb47cff,360,70,1.6);portalLight.position.set(0,7,-21);scene.add(portalLight);
+const tealLight=new THREE.PointLight(0x18e0c8,190,55,1.6);tealLight.position.set(-16,6,8);scene.add(tealLight);
 
 const M=(c,r=.75,m=0,e=0,ei=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e,emissiveIntensity:ei,flatShading:true});
 
-/* ===== v1.1 TEXTURAS PROCEDURALES (canvas, alta resolución, sin archivos) ===== */
+/* ===== v1.2 TEXTURAS PROCEDURALES (canvas, alta resolución, sin archivos) ===== */
 let _seed=23293;const rnd=()=>{_seed=(_seed*1664525+1013904223)>>>0;return _seed/4294967296};
 const MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 function makeTex(size,draw,rx=1,ry=1){const cv=document.createElement('canvas');cv.width=cv.height=size;
@@ -4809,15 +4810,11 @@ TEX.stoneD=makeTex(1024,(x,S)=>{x.fillStyle='#3d4266';x.fillRect(0,0,S,S);
  grain(x,S,14000,['#171b34','#6b74a0','#9aa2c4','#37e6ff'],.05,.26,2.3);cracks(x,S,48,'#10142c')},3,3);
 TEX.robe=makeTex(1024,(x,S)=>{weave(x,S,'#3d6634','#5d8a4c','#243f20');
  x.strokeStyle='rgba(217,168,60,.92)';x.lineWidth=5;
- for(let r=0;r<4;r++)for(let c=0;c<4;c++){const cx=c*256+128,cy=r*256+128;
-  x.beginPath();x.moveTo(cx,cy-72);x.lineTo(cx+58,cy);x.lineTo(cx,cy+72);x.lineTo(cx-58,cy);x.closePath();x.stroke();
-  x.beginPath();x.arc(cx,cy,30,0,7);x.stroke();
-  x.beginPath();x.moveTo(cx,cy-30);x.lineTo(cx,cy+30);x.moveTo(cx-30,cy);x.lineTo(cx+30,cy);x.stroke();
-  [[-92,-92],[92,-92],[-92,92],[92,92]].forEach(d=>{x.beginPath();x.arc(cx+d[0],cy+d[1],13,0,7);x.stroke()})}
+ for(let r=0;r<2;r++)for(let c=0;c<2;c++){const cx=c*512+256,cy=r*512+256;
+  x.lineWidth=18;x.strokeStyle='#ffe27a';x.beginPath();x.moveTo(cx,cy-190);x.lineTo(cx+155,cy);x.lineTo(cx,cy+190);x.lineTo(cx-155,cy);x.closePath();x.stroke();x.lineWidth=12;x.beginPath();x.arc(cx,cy,82,0,7);x.stroke();x.beginPath();x.moveTo(cx,cy-82);x.lineTo(cx,cy+82);x.moveTo(cx-82,cy);x.lineTo(cx+82,cy);x.stroke();[[-205,-205],[205,-205],[-205,205],[205,205]].forEach(d=>{x.beginPath();x.arc(cx+d[0],cy+d[1],34,0,7);x.stroke()})}
  x.strokeStyle='rgba(255,215,106,.75)';x.lineWidth=3;
- for(let i=0;i<=4;i++){x.beginPath();x.moveTo(i*256,0);x.lineTo(i*256,S);x.stroke();
-  x.beginPath();x.moveTo(0,i*256);x.lineTo(S,i*256);x.stroke()}
- grain(x,S,1800,['#ffd76a','#1e3419'],.06,.2,1.6)},2,2);
+ for(let i=0;i<=2;i++){x.lineWidth=10;x.beginPath();x.moveTo(i*512,0);x.lineTo(i*512,S);x.stroke();x.beginPath();x.moveTo(0,i*512);x.lineTo(S,i*512);x.stroke()}
+ grain(x,S,1800,['#ffd76a','#1e3419'],.06,.2,1.6)},1,1);
 TEX.robeD=makeTex(512,(x,S)=>{weave(x,S,'#2c4f2a','#446b3c','#182c16');
  x.strokeStyle='rgba(217,168,60,.65)';x.lineWidth=4;
  for(let i=0;i<4;i++){x.beginPath();x.arc(64+i*128,256,42,0,7);x.stroke();
@@ -4869,8 +4866,8 @@ TEX.shoe=makeTex(512,(x,S)=>{weave(x,S,'#17171f','#33333f','#08080d');
  x.strokeStyle='rgba(230,236,248,.55)';x.lineWidth=4;x.setLineDash([12,8]);
  x.strokeRect(26,26,S-52,S-52);x.setLineDash([])},1,1);
 TEX.shirtPrint=makeTex(512,(x,S)=>{weave(x,S,'#14141c','#2b2b38','#07070c');
- x.globalAlpha=.9;x.fillStyle='#c8ccd8';x.font='900 74px Georgia,serif';x.textAlign='center';
- x.fillText('UMBRA',256,150);x.font='900 44px Georgia,serif';x.fillStyle='#8a93a8';x.fillText('☾ 232 ☥',256,214);
+ x.globalAlpha=.9;x.fillStyle='#c8ccd8';x.font='900 118px Georgia,serif';x.textAlign='center';
+ x.fillText('UMBRA',256,145);x.font='900 72px Georgia,serif';x.fillStyle='#8a93a8';x.fillText('☾ 232 ☥',256,235);
  for(let i=0;i<26;i++){x.globalAlpha=.16+rnd()*.3;x.fillStyle=['#9aa2b4','#565e70','#d8dce8'][(rnd()*3)|0];
   x.beginPath();x.ellipse(90+rnd()*332,250+rnd()*210,18+rnd()*62,12+rnd()*44,rnd()*3,0,7);x.fill()}
  x.globalAlpha=.95;x.strokeStyle='#d8dce8';x.lineWidth=7;x.beginPath();x.arc(256,356,72,0,7);x.stroke();
@@ -4879,21 +4876,40 @@ TEX.eth=makeTex(512,(x,S)=>{x.fillStyle='#57963a';x.fillRect(0,0,S,S);
  grain(x,S,9000,['#2f5c20','#7cc45a','#a8dc84','#3f742c'],.1,.38,3);
  for(let i=0;i<420;i++){x.globalAlpha=.35;x.fillStyle='#2f5c20';x.beginPath();
   x.arc(rnd()*S,rnd()*S,2+rnd()*6,0,7);x.fill()}x.globalAlpha=1},1,1);
-TEX.groundRunes=makeTex(1024,(x,S)=>{x.fillStyle='#565e80';x.fillRect(0,0,S,S);
+TEX.groundRunes=makeTex(1024,(x,S)=>{x.fillStyle='#232845';x.fillRect(0,0,S,S);
  grain(x,S,18000,['#2e3350','#8a92b4','#c8cee8','#37e6ff'],.05,.26,2.4);cracks(x,S,40,'#20243e');
  const c=S/2;x.strokeStyle='rgba(255,215,106,.95)';
- [.16,.3,.46,.68,.88,.97].forEach((r,i)=>{x.lineWidth=i%2?5:9;x.beginPath();x.arc(c,c,c*r,0,7);x.stroke()});
+ [.16,.3,.46,.68,.88,.97].forEach((r,i)=>{x.shadowColor='#ffd76a';x.shadowBlur=18;x.lineWidth=i%2?10:18;x.beginPath();x.arc(c,c,c*r,0,7);x.stroke()});
  x.strokeStyle='rgba(55,230,255,.8)';x.lineWidth=5;
  [0,Math.PI].forEach(a=>{x.beginPath();for(let i=0;i<=3;i++){const t=a+i/3*Math.PI*2;
   const px=c+Math.cos(t)*c*.68,py=c+Math.sin(t)*c*.68;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});
  const glyphs='☥☾☉◆✦♆♄♃♂♀☿△○◇✧';
  x.textAlign='center';x.textBaseline='middle';
- [[.8,44,'#ffd76a'],[.56,34,'#9be8ff'],[.37,28,'#ffd76a']].forEach(ring=>{
+ [[.8,72,'#ffe27a'],[.56,58,'#5ff2ff'],[.37,46,'#ffe27a']].forEach(ring=>{
   const n=Math.round(ring[0]*36);x.font='bold '+ring[1]+'px serif';x.fillStyle=ring[2];
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2;x.save();
    x.translate(c+Math.cos(a)*c*ring[0],c+Math.sin(a)*c*ring[0]);x.rotate(a+Math.PI/2);
    x.fillText(glyphs[i%glyphs.length],0,0);x.restore()}});
- x.fillStyle='#ffd76a';x.font='bold 120px serif';x.fillText('☥',c,c)},1,1);
+ x.fillStyle='#ffd76a';x.font='bold 190px serif';x.fillText('☥',c,c)},1,1);
+
+TEX.face=makeTex(1024,(x,S)=>{x.clearRect(0,0,S,S);
+ const g=x.createRadialGradient(430,360,60,512,512,620);g.addColorStop(0,'#eef1f2');g.addColorStop(.55,'#b9c0c6');g.addColorStop(1,'#747e87');
+ x.fillStyle=g;x.beginPath();x.ellipse(512,512,390,500,0,0,7);x.fill();
+ x.lineWidth=18;x.strokeStyle='#454e57';x.stroke();x.save();x.beginPath();x.ellipse(512,512,390,500,0,0,7);x.clip();
+ grain(x,S,9000,['#6f777e','#ffffff','#98a0a6'],.08,.28,2.4);cracks(x,S,24,'#59626a');
+ function paintedEye(cx,cy,w,h,iris){x.fillStyle='#fff4dc';x.beginPath();x.ellipse(cx,cy,w,h,0,0,7);x.fill();
+  x.lineWidth=Math.max(8,h*.22);x.strokeStyle='#252525';x.stroke();
+  x.fillStyle=iris;x.beginPath();x.arc(cx,cy,h*.78,0,7);x.fill();x.fillStyle='#090909';x.beginPath();x.arc(cx,cy,h*.38,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(cx-h*.28,cy-h*.3,h*.17,0,7);x.fill()}
+ paintedEye(512,470,330,105,'#d9a83c'); /* central enorme */
+ paintedEye(455,300,150,48,'#6a8a3a');paintedEye(420,185,82,30,'#333322');paintedEye(650,285,72,28,'#d9a83c');
+ paintedEye(350,650,118,44,'#b08a34');paintedEye(670,675,108,42,'#c9962e');paintedEye(540,790,66,28,'#6a8a3a');
+ x.fillStyle='#111';function tri(cx,cy,s){x.beginPath();x.moveTo(cx,cy-s);x.lineTo(cx+s,cy+s);x.lineTo(cx-s,cy+s);x.closePath();x.fill();x.fillRect(cx-5,cy+s,10,s*1.2)}
+ tri(330,585,42);tri(705,600,40);
+ x.save();x.translate(565,725);x.rotate(Math.PI/4);x.fillRect(-38,-38,76,76);x.restore();
+ x.beginPath();x.ellipse(735,765,20,48,0,0,7);x.fill();
+ [[455,850],[512,875],[570,850],[485,925],[545,925]].forEach(d=>{x.beginPath();x.arc(d[0],d[1],14,0,7);x.fill()});
+ x.strokeStyle='#111';x.lineWidth=10;[250,775].forEach(cx=>{x.beginPath();x.arc(cx,350,42,.4,5.4);x.stroke()});x.restore()},1,1);
 const PBR=(tex,o={})=>new THREE.MeshStandardMaterial({map:tex.map,bumpMap:tex.bump,bumpScale:o.bump??.035,
  roughness:o.r??.82,metalness:o.m??0,emissive:o.e??0,emissiveIntensity:o.ei??0,
  emissiveMap:o.emissiveMap?tex.map:null,flatShading:o.flat??true,color:o.c??0xffffff});
@@ -4908,9 +4924,9 @@ white:M(0xffffff,.5),metal:PBR(TEX.metal,{r:.24,m:.9,bump:.015,flat:false}),
 leather:PBR(TEX.leather,{r:.82,bump:.05,flat:false}),shoe:PBR(TEX.shoe,{r:.88,bump:.04,flat:false}),
 bark:PBR(TEX.bark,{r:.97,bump:.1}),leaf:PBR(TEX.leaf,{r:.94,bump:.07}),
 eth:PBR(TEX.eth,{r:.72,bump:.06,flat:false}),
-violet:PBR(TEX.crystal,{c:0xb99aff,r:.22,e:0x5a2cff,ei:.95,emissiveMap:true,bump:.03}),
-teal:PBR(TEX.crystal,{c:0x7ff2e2,r:.22,e:0x00a88f,ei:.9,emissiveMap:true,bump:.03}),
-pink:PBR(TEX.crystal,{c:0xffa8cc,r:.22,e:0xc2186b,ei:.85,emissiveMap:true,bump:.03})};
+violet:PBR(TEX.crystal,{c:0xb99aff,r:.22,e:0x5a2cff,ei:2.4,emissiveMap:true,bump:.03}),
+teal:PBR(TEX.crystal,{c:0x7ff2e2,r:.22,e:0x00a88f,ei:2.2,emissiveMap:true,bump:.03}),
+pink:PBR(TEX.crystal,{c:0xffa8cc,r:.22,e:0xc2186b,ei:2.1,emissiveMap:true,bump:.03})};
 function mesh(geo,mat,x=0,y=0,z=0,parent){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;if(parent)parent.add(o);return o}
 const BOX=(w,h,d)=>new THREE.BoxGeometry(w,h,d),SPH=(r,a=10,b=8)=>new THREE.SphereGeometry(r,a,b),
 CYL=(a,b,h,s=10)=>new THREE.CylinderGeometry(a,b,h,s),CONE=(r,h,s=9)=>new THREE.ConeGeometry(r,h,s),
@@ -4966,7 +4982,7 @@ const portal=new THREE.Group();portal.position.set(0,0,-21.5);world.add(portal);
  const r3=mesh(TOR(2.8,.1,8,6),MAT.violet,0,5.2,-.2,portal);
  spinners.push({o:r2,ax:'z',v:.35},{o:r3,ax:'z',v:-.5});
  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;mesh(SPH(.24,8,6),i%2?MAT.teal:MAT.gold,Math.cos(a)*4.1,5.2+Math.sin(a)*4.1,.35,portal)}
- const disc=mesh(new THREE.CircleGeometry(3.3,40),new THREE.MeshBasicMaterial({color:0x6a3cff,transparent:true,opacity:.34,side:THREE.DoubleSide}),0,5.2,-.1,portal);
+ const disc=mesh(new THREE.CircleGeometry(3.3,40),new THREE.MeshBasicMaterial({color:0x6a3cff,transparent:true,opacity:.62,side:THREE.DoubleSide}),0,5.2,-.1,portal);
  disc.castShadow=false;spinners.push({o:disc,ax:'z',v:.12});
  const ak=ankh(1.5);ak.position.set(0,10.6,0);portal.add(ak);floaters.push({o:ak,y:10.6,ph:0,amp:.25});
  mesh(BOX(11,.5,3.4),MAT.stone,0,.25,1.2,portal);
@@ -5023,7 +5039,7 @@ crystal(-10,12,MAT.teal,'Cristal Turquesa','Vibra como agua quieta. Al tocarlo, 
 crystal(11,13,MAT.violet,'Cristal Violeta','Dentro se mueve una nebulosa pequeña. Umbra sonríe: «Esa galaxia nos está mirando.»');
 crystal(0,-8,MAT.pink,'Cristal del Corazón','Late despacio, al ritmo de dos corazones que exploran juntos. Energía restaurada.');
 interactives.push({x:0,z:-18.6,r:4.2,title:'El Portal Cerrado',desc:'☥ La geometría sagrada gira, pero el Portal duerme. En la Fase 01 no se cruza: se despierta el cosmos, se conoce el Umbral. La puerta abrirá cuando ambos estén listos.',found:false,
- act(){burst(0,5.2,-20.5,0xffd76a);portalLight.intensity=340;setTimeout(()=>portalLight.intensity=180,1400)}});
+ act(){burst(0,5.2,-20.5,0xffd76a);portalLight.intensity=650;setTimeout(()=>portalLight.intensity=360,1400)}});
 (function altar(){const g=new THREE.Group();g.position.set(0,0,17);world.add(g);
  mesh(CYL(2.2,2.7,.7,10),MAT.stone,0,.35,0,g);mesh(CYL(1.3,1.7,.8,8),MAT.stoneD,0,1.05,0,g);
  const ak=ankh(1.15);ak.position.set(0,2.7,0);g.add(ak);floaters.push({o:ak,y:2.7,ph:2,amp:.2});spinners.push({o:ak,ax:'y',v:.6});
@@ -5055,29 +5071,30 @@ function buildJaph(){const g=new THREE.Group();const P={};
  const belt=mesh(TOR(.6,.11,10,28),MAT.leather,0,1.62,0,g);belt.rotation.x=Math.PI/2;
  const buckle=mesh(CYL(.2,.2,.08,5),MAT.gold,0,1.62,.62,g);buckle.rotation.x=Math.PI/2;
  /* capucha + cuernos oscuros (referencia real de Japh) */
- const hood=mesh(SPH(.8,20,15),MAT.greenD,0,3.02,-.14,g);hood.scale.set(1.02,1.22,1);
- const hoodTrim=mesh(TOR(.62,.075,10,32),MAT.gold,0,3.0,.36,g);hoodTrim.scale.set(.94,1.28,1);
+ const hood=mesh(SPH(.96,22,16),MAT.greenD,0,3.08,-.2,g);hood.scale.set(1.05,1.28,1);
+ const hoodTrim=mesh(TOR(.76,.1,10,36),MAT.gold,0,3.06,.42,g);hoodTrim.scale.set(.96,1.34,1);
  [-1,1].forEach(s=>{const horn=mesh(CONE(.23,1.0,9),PBR(TEX.bark,{c:0x55556e,r:.82,bump:.08}),s*.62,3.86,-.1,g);
   horn.rotation.z=-s*.62;horn.scale.z=.72;
   const horn2=mesh(CONE(.15,.62,8),PBR(TEX.bark,{c:0x44445c,r:.85,bump:.08}),s*.8,3.58,-.12,g);horn2.rotation.z=-s*1.05});
  /* MÁSCARA GRIS ALARGADA multi-ojo, fiel a la referencia:
     ojo central ENORME horizontal dorado, ojos arriba y abajo de varios tamaños */
- const mask=mesh(SPH(.6,24,18),MAT.mask,0,2.96,.3,g);mask.scale.set(.88,1.34,.7);
- const chin=mesh(CONE(.34,.72,14),MAT.mask,0,2.28,.42,g);chin.rotation.x=Math.PI;chin.scale.z=.62;
- const brow=mesh(SPH(.52,18,12),MAT.mask,0,3.34,.52,g);brow.scale.set(1.02,.42,.55); /* pliegue sobre el ojo central */
+ const mask=mesh(SPH(.76,26,20),MAT.mask,0,3.0,.34,g);mask.scale.set(.92,1.42,.72);
+ const facePlate=mesh(new THREE.CircleGeometry(.72,40),new THREE.MeshStandardMaterial({map:TEX.face.map,transparent:true,roughness:.55,polygonOffset:true,polygonOffsetFactor:-2}),0,3.02,.86,g);facePlate.scale.set(.98,1.42,1);facePlate.castShadow=false;
+ const chin=mesh(CONE(.42,.85,16),MAT.mask,0,2.18,.48,g);chin.rotation.x=Math.PI;chin.scale.z=.62;
+ const brow=mesh(SPH(.66,20,14),MAT.mask,0,3.48,.62,g);brow.scale.set(1.05,.42,.55); /* pliegue sobre el ojo central */
  function almondEye(x,y,z,w,h,iris){const eg=new THREE.Group();eg.position.set(x,y,z);g.add(eg);
   const white=mesh(SPH(.5,18,12),M(0xf2e8d8,.42),0,0,0,eg);white.scale.set(w,h,.16);
   const lid=mesh(TOR(.5,.045,8,24),M(0x6f6660,.7),0,0,.045,eg);lid.scale.set(w,h,1);
   const ir=mesh(SPH(.5,18,12),M(iris,.28,0,iris,.5),0,0,.075,eg);ir.scale.set(h*.92,h*.92,.12);
   const pu=mesh(SPH(.5,12,9),MAT.black,0,0,.14,eg);pu.scale.set(h*.42,h*.42,.08);
   const gl=mesh(SPH(.5,8,6),MAT.white,h*.34,h*.36,.17,eg);gl.scale.set(h*.16,h*.16,.05);return eg}
- almondEye(0,3.08,.78,.86,.34,0xc9962e);              /* OJO CENTRAL ENORME horizontal dorado */
- almondEye(-.08,3.56,.68,.42,.17,0x6a8a3a);           /* ojo grande arriba */
- almondEye(-.2,3.84,.56,.24,.1,0x3a3a2a);             /* ojo pequeño arriba */
- almondEye(.34,3.62,.58,.2,.09,0xd9a83c);
- almondEye(-.3,2.62,.72,.34,.15,0xb08a34);            /* ojos abajo */
- almondEye(.32,2.7,.7,.3,.14,0xc9962e);
- almondEye(.12,2.42,.68,.18,.08,0x6a8a3a);
+ almondEye(0,3.1,1.0,1.08,.43,0xc9962e);              /* OJO CENTRAL ENORME horizontal dorado */
+ almondEye(-.1,3.66,.92,.55,.22,0x6a8a3a);           /* ojo grande arriba */
+ almondEye(-.24,3.98,.8,.32,.14,0x3a3a2a);             /* ojo pequeño arriba */
+ almondEye(.42,3.72,.82,.28,.13,0xd9a83c);
+ almondEye(-.38,2.62,.94,.46,.2,0xb08a34);            /* ojos abajo */
+ almondEye(.4,2.7,.92,.42,.19,0xc9962e);
+ almondEye(.14,2.36,.88,.26,.12,0x6a8a3a);
  /* marcas negras: triángulos, rombo, lágrima y puntos */
  function mark(x,y,z,s,rot){const d=mesh(CONE(s,s*1.7,3),MAT.black,x,y,z,g);d.rotation.x=Math.PI/2;d.rotation.z=rot||0;d.scale.z=.28;return d}
  mark(-.3,2.86,.76,.13,0);mark(.38,2.94,.72,.12,0);
@@ -5106,12 +5123,12 @@ function buildJaph(){const g=new THREE.Group();const P={};
   mesh(CYL(.17,.15,.55,8),MAT.greenD,0,-.26,0,l);mesh(BOX(.3,.18,.52),MAT.leather,0,-.56,.1,l);return l}
  P.legL=leg(-1);P.legR=leg(1);
  /* ETH: criatura verde de ojo en tallo, al hombro */
- const eth=new THREE.Group();eth.position.set(-.82,2.42,.18);g.add(eth);P.eth=eth;
- const ethBody=mesh(SPH(.36,16,12),MAT.eth,0,0,0,eth);ethBody.scale.set(1,.92,.95);
+ const eth=new THREE.Group();eth.position.set(-.95,2.55,.28);g.add(eth);P.eth=eth;
+ const ethBody=mesh(SPH(.5,18,14),MAT.eth,0,0,0,eth);ethBody.scale.set(1,.92,.95);
  for(let i=0;i<14;i++){const a=rnd()*6.28;mesh(SPH(.07+rnd()*.06,8,6),MAT.eth,Math.cos(a)*.3,(rnd()-.5)*.5,Math.sin(a)*.3,eth)}
  /* ETH con DOS ojos: dos tallos, un ojo en cada uno */
- [[-.2,.62,.1,-.42,1.25],[.14,.72,-.04,.3,1.0]].forEach(st=>{
-  const stalk=mesh(CYL(.045,.07,.62,9),MAT.eth,st[0]*.55,st[1]*.62,st[2]*.5,eth);stalk.rotation.z=st[3];
+ [[-.3,.88,.16,-.45,2.15],[.22,1.0,.02,.32,1.8]].forEach(st=>{
+  const stalk=mesh(CYL(.065,.095,.9,10),MAT.eth,st[0]*.55,st[1]*.62,st[2]*.5,eth);stalk.rotation.z=st[3];
   eye(eth,st[0],st[1],st[2],st[4],0x2a6a2a)});
  g.traverse(o=>{if(o.isMesh)o.castShadow=true});
  return {group:g,parts:P,name:'Japh'}}
@@ -5125,7 +5142,7 @@ function buildUmbra(){const g=new THREE.Group();const P={};
  P.legL=leg(-1);P.legR=leg(1);
  /* torso camiseta negra con gráfico */
  const torso=mesh(CYL(.5,.44,.95,18),MAT.black,0,1.72,0,g);
- const graphic=mesh(BOX(.62,.72,.05),MAT.shirt,0,1.72,.46,g);
+ const graphic=mesh(BOX(.84,.9,.06),MAT.shirt,0,1.74,.48,g);
  const akG=ankh(.34,M(0xcfd4e8,.5,.4));akG.position.set(0,1.74,.52);g.add(akG);
  const belt=mesh(TOR(.47,.07,8,20),M(0x22222e,.8),0,1.24,0,g);belt.rotation.x=Math.PI/2;
  for(let i=0;i<6;i++){const link=mesh(TOR(.07,.025,6,12),MAT.metal,.42,1.18-i*.11,.3-i*.02,g);link.rotation.y=.5} /* cadena */
