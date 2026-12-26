@@ -2,11 +2,11 @@
 
 **Stylized Low-Poly 3D · Third-Person Adventure RPG** · F.232
 
-Primer prototipo jugable 3D. **v1.2**: marcador v1.2 visible en menú/HUD, rostro de Japh grande con textura facial pintada multi-ojo y ojos 3D sobresalientes, Eth con dos ojos grandes, bordado dorado a escala grande, plataforma/runas de alto contraste, cristales/portal más luminosos y estampado grande de Umbra. Si al abrir no se ve v1.2, desinstalar la versión anterior e instalar esta. Japh y Umbra exploran el **Primer Umbral**: una plataforma circular flotante en el cosmos, con nebulosas, Árbol Cósmico, anillos planetarios, monolitos, cristales, runas y el Portal de geometría sagrada (cerrado en esta fase).
+Primer prototipo jugable 3D. **v1.3 segura para A35/WebView**: marcador v1.3 visible, texturas canvas máx. 512 (antes 1024 duplicadas en bump), sombras 1024, pixelRatio máx. 1.35, anisotropía máx. 2, sin ACES/emissiveMap/backdrop-blur, pantalla de error visible si JS/WebGL falla. Mantiene rostro de Japh multi-ojo, Eth con dos ojos y contraste. Si al abrir no se ve v1.3, desinstalar la anterior e instalar esta. Japh y Umbra exploran el **Primer Umbral**: una plataforma circular flotante en el cosmos, con nebulosas, Árbol Cósmico, anillos planetarios, monolitos, cristales, runas y el Portal de geometría sagrada (cerrado en esta fase).
 
 ## Personajes (identidad oficial)
 
-- **☥ Japh** — túnica verde/dorada, capucha, máscara multi-ojo, Ankh Dorado, espada y Eth (criatura verde de ojo en tallo) al hombro.
+- **☥ Japh** — túnica verde/dorada, capucha, máscara multi-ojo, Ankh Dorado, espada y Eth (criatura verde con dos ojos en tallos) al hombro.
 - **☾ Umbra** — niño de 13 años, cabello negro goth despeinado, ropa negra, pulseras de picos y cadena.
 
 Modelos 3D estilizados construidos por geometría low-poly detallada con animación procedural (idle, caminar, correr, saltar, girar, interactuar, saludar). No son modelos GLB fotorrealistas.
@@ -43,6 +43,6 @@ En celular: joystick virtual + botones saltar / acción / correr, arrastrar lado
 
 ## Ejecutar
 
-Abre `index.html` en un navegador, o instala el APK `JAPH-UMBRA-FASE1-v1.1.apk` (Android, WebView).
+Abre `index.html` en un navegador, o instala el APK `JAPH-UMBRA-FASE1-v1.3.apk` (Android, WebView).
 
 F.232 — Dos protagonistas. Un universo desconocido. Infinitas posibilidades.

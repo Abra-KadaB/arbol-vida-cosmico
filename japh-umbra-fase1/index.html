@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>JAPH &amp; UMBRA v1.2 — Fase 01: El Despertar del Cosmos</title>
+<title>JAPH &amp; UMBRA v1.3 — Fase 01: El Despertar del Cosmos</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#05030f;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:none}
 #c{position:fixed;inset:0;display:block}
-.panel{background:rgba(8,10,28,.72);border:1px solid rgba(255,205,90,.55);border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.panel{background:rgba(8,10,28,.72);border:1px solid rgba(255,205,90,.55);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#fatal{display:none;position:fixed;inset:0;z-index:99;background:#16051f;color:#fff;padding:28px;font-family:system-ui,sans-serif}#fatal .box{max-width:640px;margin:8vh auto;background:#2a0a35;border:2px solid #ffd76a;border-radius:18px;padding:24px}#fatal h1{color:#ffd76a}#fatalMsg{white-space:pre-wrap;word-break:break-word;background:#0008;padding:14px;border-radius:10px}
 #versionBadge{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:30;padding:7px 18px;border-radius:999px;background:#ffd76a;color:#171006;font-weight:950;font-size:22px;letter-spacing:1px;border:3px solid #fff;box-shadow:0 0 24px #ffd76a}
 #obj{position:fixed;left:12px;top:12px;padding:10px 14px;max-width:300px;z-index:5}
 #obj b{color:#ffd76a;font-size:17px}#obj div{font-size:14px;margin-top:2px}#obj small{color:#ffe9a8}
@@ -39,8 +40,15 @@
 @media(pointer:coarse){#joy,.tbtn{display:block}#keys{display:none}#cards{bottom:auto;top:150px;left:12px;flex-direction:column}.card{width:140px;padding:6px 8px}#hot{display:none}#obj{max-width:220px}}
 @media(max-width:700px){#map{width:84px;height:84px}#obj{font-size:12px}}
 </style></head><body>
-<canvas id="c"></canvas><div id="versionBadge">v1.2</div>
-<div id="obj" class="panel"><b>◆ Objetivo · v1.2</b><div>Explora el Primer Umbral</div><div id="obj2">☐ Descubre los misterios (0/9)</div><small id="objHint">Pulsa E para interactuar · Tab cambia personaje</small></div>
+<canvas id="c"></canvas><div id="fatal"><div class="box"><h1>JAPH &amp; UMBRA v1.3</h1><p>El juego no pudo iniciar en este celular. Toma captura de este mensaje y envíala a Japh.</p><div id="fatalMsg">Error desconocido</div><p>Prueba cerrar y abrir la app. Si sigue, desinstala e instala v1.3 de nuevo.</p></div></div>
+<script>
+window.__JU_STARTED=false;
+window.__JU_FATAL=function(msg){try{var f=document.getElementById('fatal'),m=document.getElementById('fatalMsg');if(m)m.textContent=String(msg||'Error desconocido');if(f)f.style.display='block'}catch(e){}};
+window.addEventListener('error',function(e){window.__JU_FATAL((e.message||'Error JS')+(e.filename?'\n'+e.filename+':'+e.lineno:''))});
+window.addEventListener('unhandledrejection',function(e){window.__JU_FATAL('Promesa rechazada: '+((e.reason&&e.reason.message)||e.reason))});
+setTimeout(function(){if(!window.__JU_STARTED)window.__JU_FATAL('Tiempo de carga agotado: WebGL/Three.js no terminó de iniciar en 10 segundos.')},10000);
+</script><div id="versionBadge">v1.3</div>
+<div id="obj" class="panel"><b>◆ Objetivo · v1.3</b><div>Explora el Primer Umbral</div><div id="obj2">☐ Descubre los misterios (0/9)</div><small id="objHint">Pulsa E para interactuar · Tab cambia personaje</small></div>
 <div id="topr" class="panel"><canvas id="map" width="236" height="236"></canvas><div id="mode">SOLITARIO · JAPH</div></div>
 <div id="cards">
  <div class="card panel" id="cardJ"><div class="nm">☥ Japh <span>Nv. 1</span></div><div class="bar hp"><i style="width:100%"></i></div><div class="bar en"><i id="enJ" style="width:100%"></i></div></div>
@@ -58,17 +66,17 @@
 <button class="tbtn" id="tJump">⬆</button><button class="tbtn" id="tAct">✦</button><button class="tbtn" id="tRun">CORRER</button>
 
 <div class="overlay" id="menu"><div class="box panel">
-<h1>JAPH &amp; UMBRA</h1><h2>FASE 01 — EL DESPERTAR DEL COSMOS · <span style="background:#ffd76a;color:#171006;padding:2px 12px;border-radius:999px">v1.2</span></h2>
+<h1>JAPH &amp; UMBRA</h1><h2>FASE 01 — EL DESPERTAR DEL COSMOS · <span style="background:#ffd76a;color:#171006;padding:2px 12px;border-radius:999px">v1.3</span></h2>
 <p><b>Stylized Low-Poly 3D · Third-Person Adventure RPG</b><br>
 ☥ <b>Japh</b>: túnica verde/dorada, capucha, máscara multi-ojo, Ankh y espada.<br>
 ☾ <b>Umbra</b>: niño goth de cabello negro y ropa negra.<br>
-Exploren el Primer Umbral: plataforma cósmica, Árbol Cósmico, monolitos, cristales y el Portal cerrado.<br><small><b>v1.2 NUEVA</b> — rostro de Japh grande multi-ojo, Eth con dos ojos grandes, bordado dorado y runas de alto contraste. Si no ves v1.2, es la instalación anterior.</small></p>
+Exploren el Primer Umbral: plataforma cósmica, Árbol Cósmico, monolitos, cristales y el Portal cerrado.<br><small><b>v1.3 NUEVA</b> — versión segura para A35: texturas 512, sombras ligeras, rostro de Japh multi-ojo y Eth con dos ojos. Si no ves v1.3, es la instalación anterior.</small></p>
 <button class="btn" id="mSoloJ">▶ SOLITARIO — JAPH<small>Umbra te acompaña · Tab para cambiar</small></button>
 <button class="btn" id="mSoloU">▶ SOLITARIO — UMBRA<small>Japh te acompaña · Tab para cambiar</small></button>
 <button class="btn" id="mCoop">▶ COOPERATIVO LOCAL<small>P1 WASD · P2 Flechas — misma pantalla</small></button>
 <p style="font-size:13px">WASD moverse · ratón arrastrar cámara · Espacio saltar · Shift correr · E interactuar · H saludar · Esc pausa · En celular: joystick y botones.</p>
 </div></div>
-<div class="overlay" id="pause"><div class="box panel"><h1>PAUSA · v1.2</h1>
+<div class="overlay" id="pause"><div class="box panel"><h1>PAUSA · v1.3</h1>
 <button class="btn" id="pResume">▶ Continuar</button>
 <button class="btn" id="pRestart">↻ Reiniciar Fase 01</button>
 <button class="btn" id="pMenu">☰ Menú principal</button></div></div>
@@ -4756,9 +4764,10 @@ three/build/three.module.js:
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const canvas=$('c'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const canvas=$('c');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__JU_FATAL('WebGL perdió el contexto gráfico (memoria GPU). Cierra otras apps y reabre v1.3.')});
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false})}catch(err){window.__JU_FATAL('No se pudo crear WebGL: '+(err&&err.message||err));throw err}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07041c);scene.fog=new THREE.FogExp2(0x120a33,.0075);
 const camera=new THREE.PerspectiveCamera(55,1,0.1,500);
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
@@ -4767,22 +4776,21 @@ scene.add(new THREE.HemisphereLight(0xcdbdff,0x24351f,1.05));
 const rimLight=new THREE.DirectionalLight(0x8a5cff,1.1);rimLight.position.set(-24,18,-30);scene.add(rimLight);
 const fillLight=new THREE.DirectionalLight(0x9be8ff,.45);fillLight.position.set(-18,12,28);scene.add(fillLight);
 const sun=new THREE.DirectionalLight(0xffe6b0,2.4);sun.position.set(28,42,18);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-34;sun.shadow.camera.right=34;sun.shadow.camera.top=34;sun.shadow.camera.bottom=-34;sun.shadow.bias=-0.00035;sun.shadow.normalBias=.035;sun.shadow.radius=4;scene.add(sun);
-const portalLight=new THREE.PointLight(0xb47cff,360,70,1.6);portalLight.position.set(0,7,-21);scene.add(portalLight);
-const tealLight=new THREE.PointLight(0x18e0c8,190,55,1.6);tealLight.position.set(-16,6,8);scene.add(tealLight);
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-34;sun.shadow.camera.right=34;sun.shadow.camera.top=34;sun.shadow.camera.bottom=-34;sun.shadow.bias=-0.00035;sun.shadow.normalBias=.035;scene.add(sun);
+const portalLight=new THREE.PointLight(0xb47cff,120,70,1.6);portalLight.position.set(0,7,-21);scene.add(portalLight);
+const tealLight=new THREE.PointLight(0x18e0c8,70,55,1.6);tealLight.position.set(-16,6,8);scene.add(tealLight);
 
 const M=(c,r=.75,m=0,e=0,ei=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e,emissiveIntensity:ei,flatShading:true});
 
-/* ===== v1.2 TEXTURAS PROCEDURALES (canvas, alta resolución, sin archivos) ===== */
+/* ===== v1.3 TEXTURAS PROCEDURALES SEGURAS (canvas 512 máx, sin archivos) ===== */
 let _seed=23293;const rnd=()=>{_seed=(_seed*1664525+1013904223)>>>0;return _seed/4294967296};
-const MAX_ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-function makeTex(size,draw,rx=1,ry=1){const cv=document.createElement('canvas');cv.width=cv.height=size;
- const x=cv.getContext('2d');draw(x,size);
+const MAX_ANISO=Math.min(2,renderer.capabilities.getMaxAnisotropy()||1);
+function makeTex(size,draw,rx=1,ry=1){const real=Math.min(size,512);const cv=document.createElement('canvas');cv.width=cv.height=real;
+ const x=cv.getContext('2d');if(real!==size)x.scale(real/size,real/size);draw(x,size);
  const map=new THREE.CanvasTexture(cv);map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(rx,ry);
- map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=MAX_ANISO;
- const bump=new THREE.CanvasTexture(cv);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(rx,ry);bump.anisotropy=MAX_ANISO;
- return {map,bump}}
-function grain(x,S,n,cols,aMin,aMax,rMax){for(let i=0;i<n;i++){x.globalAlpha=aMin+rnd()*(aMax-aMin);
+ map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=MAX_ANISO;map.generateMipmaps=true;map.minFilter=THREE.LinearMipmapLinearFilter;
+ return {map,bump:map}}
+function grain(x,S,n,cols,aMin,aMax,rMax){n=Math.min(n,3200);for(let i=0;i<n;i++){x.globalAlpha=aMin+rnd()*(aMax-aMin);
  x.fillStyle=cols[(rnd()*cols.length)|0];const r=.6+rnd()*rMax;x.beginPath();
  x.arc(rnd()*S,rnd()*S,r,0,7);x.fill()}x.globalAlpha=1}
 function cracks(x,S,n,col){x.strokeStyle=col;x.lineWidth=1.4;for(let i=0;i<n;i++){let px=rnd()*S,py=rnd()*S;
@@ -4867,7 +4875,7 @@ TEX.shoe=makeTex(512,(x,S)=>{weave(x,S,'#17171f','#33333f','#08080d');
  x.strokeRect(26,26,S-52,S-52);x.setLineDash([])},1,1);
 TEX.shirtPrint=makeTex(512,(x,S)=>{weave(x,S,'#14141c','#2b2b38','#07070c');
  x.globalAlpha=.9;x.fillStyle='#c8ccd8';x.font='900 118px Georgia,serif';x.textAlign='center';
- x.fillText('UMBRA',256,145);x.font='900 72px Georgia,serif';x.fillStyle='#8a93a8';x.fillText('☾ 232 ☥',256,235);
+ x.fillText('UMBRA',256,145);x.font='900 72px Georgia,serif';x.fillStyle='#8a93a8';x.fillText('232',256,235);
  for(let i=0;i<26;i++){x.globalAlpha=.16+rnd()*.3;x.fillStyle=['#9aa2b4','#565e70','#d8dce8'][(rnd()*3)|0];
   x.beginPath();x.ellipse(90+rnd()*332,250+rnd()*210,18+rnd()*62,12+rnd()*44,rnd()*3,0,7);x.fill()}
  x.globalAlpha=.95;x.strokeStyle='#d8dce8';x.lineWidth=7;x.beginPath();x.arc(256,356,72,0,7);x.stroke();
@@ -4879,18 +4887,18 @@ TEX.eth=makeTex(512,(x,S)=>{x.fillStyle='#57963a';x.fillRect(0,0,S,S);
 TEX.groundRunes=makeTex(1024,(x,S)=>{x.fillStyle='#232845';x.fillRect(0,0,S,S);
  grain(x,S,18000,['#2e3350','#8a92b4','#c8cee8','#37e6ff'],.05,.26,2.4);cracks(x,S,40,'#20243e');
  const c=S/2;x.strokeStyle='rgba(255,215,106,.95)';
- [.16,.3,.46,.68,.88,.97].forEach((r,i)=>{x.shadowColor='#ffd76a';x.shadowBlur=18;x.lineWidth=i%2?10:18;x.beginPath();x.arc(c,c,c*r,0,7);x.stroke()});
+ [.16,.3,.46,.68,.88,.97].forEach((r,i)=>{x.shadowColor='#ffd76a';x.shadowBlur=0;x.lineWidth=i%2?10:18;x.beginPath();x.arc(c,c,c*r,0,7);x.stroke()});
  x.strokeStyle='rgba(55,230,255,.8)';x.lineWidth=5;
  [0,Math.PI].forEach(a=>{x.beginPath();for(let i=0;i<=3;i++){const t=a+i/3*Math.PI*2;
   const px=c+Math.cos(t)*c*.68,py=c+Math.sin(t)*c*.68;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});
- const glyphs='☥☾☉◆✦♆♄♃♂♀☿△○◇✧';
+ const glyphs='◆▲●■✦△○◇+x*';
  x.textAlign='center';x.textBaseline='middle';
  [[.8,72,'#ffe27a'],[.56,58,'#5ff2ff'],[.37,46,'#ffe27a']].forEach(ring=>{
   const n=Math.round(ring[0]*36);x.font='bold '+ring[1]+'px serif';x.fillStyle=ring[2];
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2;x.save();
    x.translate(c+Math.cos(a)*c*ring[0],c+Math.sin(a)*c*ring[0]);x.rotate(a+Math.PI/2);
    x.fillText(glyphs[i%glyphs.length],0,0);x.restore()}});
- x.fillStyle='#ffd76a';x.font='bold 190px serif';x.fillText('☥',c,c)},1,1);
+ x.strokeStyle='#ffd76a';x.lineWidth=34;x.beginPath();x.arc(c,c-95,62,0,7);x.stroke();x.beginPath();x.moveTo(c,c-33);x.lineTo(c,c+190);x.moveTo(c-105,c+35);x.lineTo(c+105,c+35);x.stroke()},1,1);
 
 TEX.face=makeTex(1024,(x,S)=>{x.clearRect(0,0,S,S);
  const g=x.createRadialGradient(430,360,60,512,512,620);g.addColorStop(0,'#eef1f2');g.addColorStop(.55,'#b9c0c6');g.addColorStop(1,'#747e87');
@@ -4912,7 +4920,7 @@ TEX.face=makeTex(1024,(x,S)=>{x.clearRect(0,0,S,S);
  x.strokeStyle='#111';x.lineWidth=10;[250,775].forEach(cx=>{x.beginPath();x.arc(cx,350,42,.4,5.4);x.stroke()});x.restore()},1,1);
 const PBR=(tex,o={})=>new THREE.MeshStandardMaterial({map:tex.map,bumpMap:tex.bump,bumpScale:o.bump??.035,
  roughness:o.r??.82,metalness:o.m??0,emissive:o.e??0,emissiveIntensity:o.ei??0,
- emissiveMap:o.emissiveMap?tex.map:null,flatShading:o.flat??true,color:o.c??0xffffff});
+ emissiveMap:null,flatShading:o.flat??true,color:o.c??0xffffff});
 
 const MAT={stone:PBR(TEX.stone,{r:.96,bump:.09}),stoneD:PBR(TEX.stoneD,{r:.97,bump:.1}),
 gold:PBR(TEX.gold,{r:.34,m:.82,e:0x664400,ei:.32,bump:.025,flat:false}),
@@ -5331,7 +5339,7 @@ function frame(){requestAnimationFrame(frame);
   else if(s.ax==='pulse')s.o.material.opacity=.32+Math.sin(t*2.4)*.16});
  floaters.forEach(f=>f.o.position.y=f.y+Math.sin(t*1.1+f.ph)*f.amp);
  particles.rotation.y+=dt*.012;particles.position.y=Math.sin(t*.5)*.35;
- portalLight.intensity=170+Math.sin(t*2)*28;
+ portalLight.intensity=105+Math.sin(t*2)*18;
  for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.t+=dt;const pos=b.pts.geometry.attributes.position;
   for(let j=0;j<b.v.length;j++){pos.array[j*3]+=b.v[j][0]*dt;pos.array[j*3+1]+=b.v[j][1]*dt;pos.array[j*3+2]+=b.v[j][2]*dt;
    b.v[j][1]-=4.5*dt}pos.needsUpdate=true;b.pts.material.opacity=1-b.t/1.15;
@@ -5364,7 +5372,7 @@ function frame(){requestAnimationFrame(frame);
  camera.lookAt(camTarget);
  mapT-=dt;if(mapT<=0){drawMap();mapT=.12}
  renderer.render(scene,camera)}
-updateHUD();frame();
+updateHUD();window.__JU_STARTED=true;frame();
 /* gancho de QA (no visible): permite verificar estado en pruebas */
 window.__JU={players,interactives,start,interact,jump,swap,get mode(){return mode},get found(){return found}};
 </script></body></html>
