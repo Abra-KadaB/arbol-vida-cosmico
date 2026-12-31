@@ -1,0 +1,26 @@
+{
+ "name": "Mistic Solar",
+ "short_name": "Mistic Solar",
+ "description": "Calendario lunar 2027, Diagrama Lunar, Witchcraft Atlas y Biblioteca PDF de Mistic Solar.",
+ "lang": "es",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#160a2e",
+ "theme_color": "#2a0a4a",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}
